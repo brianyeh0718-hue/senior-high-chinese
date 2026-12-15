@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一點六米寬的樓梯｜高中國文第三冊第九課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06142b; --panel:#0b2147; --panel2:#0f2c5c; --line:rgba(120,190,255,.18);
+  --ink:#e8f1ff; --mute:#9fb6d9; --cyan:#36e0ff; --yellow:#ffd84d; --pink:#ff7aa8;
+  --orange:#ff9f43; --green:#3ee08f; --red:#ff5a5a; --radius:16px;
+  --tools-w:250px; --rail-w:60px; --side:var(--tools-w);
+}
+body.tools-min{--side:var(--rail-w)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(80,150,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(80,150,255,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6;
+  padding-left:var(--side); transition:padding-left .2s;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+
+/* ---------- Hero & nav ---------- */
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/slides/slide01.jpg) center 85%/cover;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 75%);mask-image:linear-gradient(180deg,#000 45%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,43,.1),rgba(6,20,43,.95))}
+.hero-in{position:relative;z-index:1;padding:40px 24px 28px;max-width:1200px;width:100%;margin:0 auto}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:14px}
+.hero h1{margin:6px 0 4px;font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 24px rgba(54,224,255,.35)}
+.hero p{margin:0;color:var(--mute);font-size:17px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,20,43,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap}
+nav.top a{color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;background:var(--panel)}
+nav.top a:hover,nav.top a.on{border-color:var(--cyan);color:var(--cyan)}
+nav.top a b{color:var(--yellow);margin-right:6px}
+@media(max-width:700px){nav.top .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px}nav.top .in::-webkit-scrollbar{display:none}nav.top a{white-space:nowrap}main{padding:8px 16px 80px}}
+
+main{max-width:1200px;margin:0 auto;padding:8px 24px 80px}
+
+/* ---------- Units ---------- */
+.unit{scroll-margin-top:64px;padding:36px 0 12px;border-bottom:1px dashed var(--line)}
+.unit-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.tag{flex:none;font-weight:900;font-size:22px;color:#06142b;background:var(--yellow);border-radius:12px;padding:6px 12px;box-shadow:0 0 18px rgba(255,216,77,.35)}
+.unit-head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.25}
+.unit-head ul{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.unit-head li{margin:2px 0}
+.grid-a{display:grid;grid-template-columns:3fr 1fr;gap:18px;align-items:start}
+.grid-b{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.grid-a,.grid-b{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--cyan);display:flex;align-items:center;gap:8px;letter-spacing:.05em}
+.card h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#06142b;font-size:13px;font-weight:900}
+
+/* ---------- Carousel ---------- */
+.carousel{outline:none}
+.car-stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y}
+.car-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
+.car-stage img.on{opacity:1}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:none;border-radius:10px;background:rgba(6,20,43,.6);font-size:34px;line-height:1;opacity:.75}
+.car-btn:hover{opacity:1;background:rgba(54,224,255,.35)}
+.car-btn.prev{left:8px}.car-btn.next{right:8px}
+.car-fs{position:absolute;top:8px;right:8px;border:none;border-radius:8px;background:rgba(6,20,43,.6);padding:4px 10px;font-size:18px}
+.car-stage:fullscreen{border-radius:0}
+.car-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:none;background:rgba(159,182,217,.35);padding:0}
+.dot.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.count{color:var(--mute);font-size:14px}
+
+/* ---------- Infographic crop ---------- */
+.info-crop{width:100%;border-radius:12px;background-repeat:no-repeat;cursor:zoom-in;border:1px solid var(--line);background-color:#f6f3ec;transition:transform .2s}
+.info-crop:hover{transform:scale(1.02)}
+.cap{color:var(--mute);font-size:13px;margin-top:6px;text-align:center}
+
+/* ---------- Interactive ---------- */
+.viz svg{width:100%;height:auto;display:block;background:rgba(3,12,28,.55);border-radius:12px;border:1px solid var(--line);touch-action:none}
+.viz .lbl{fill:var(--ink);font-size:15px;font-weight:700;paint-order:stroke;stroke:#06142b;stroke-width:4px}
+.viz .sm{font-size:13px;font-weight:500}
+sup.ex{font-size:.72em;line-height:0;position:relative;top:-.05em;margin-left:.04em;font-weight:inherit}
+.handle{cursor:grab;fill:#fff;stroke:var(--cyan);stroke-width:3}
+.handle:hover{fill:var(--cyan)}
+.readout{margin-top:10px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px}
+.readout .big{font-size:20px;font-weight:700}
+.y{color:var(--yellow)}.c{color:var(--cyan)}.p{color:var(--pink)}.o{color:var(--orange)}.g{color:var(--green)}.r{color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button,.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;font-size:14px}
+.seg button.on,.btn.pri{background:var(--cyan);color:#06142b;border-color:var(--cyan);font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl input[type=range]{accent-color:var(--cyan);width:150px;vertical-align:middle}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+
+/* ---------- Quiz ---------- */
+.q{padding:10px 0;border-bottom:1px dashed var(--line)}
+.qt{margin:0 0 8px;font-size:16px}
+.qt b{color:var(--yellow);margin-right:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:7px 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+.opt span{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--panel2);font-size:12px;font-weight:700}
+.opt:hover{border-color:var(--cyan)}
+.answered .opt{cursor:default}
+.opt.right{border-color:var(--green);background:rgba(62,224,143,.18)}
+.opt.wrong{border-color:var(--red);background:rgba(255,90,90,.18)}
+.exp{margin:6px 0 0;font-size:14px;display:none}
+.exp.ok{display:block;color:var(--green)}.exp.no{display:block;color:#ffb3b3}
+.q-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.score{font-weight:700;color:var(--yellow)}
+
+/* ---------- YouTube ---------- */
+.yt-player{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.yt-player iframe{width:100%;height:100%;border:0;display:block}
+.yt-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.yt-bar a{color:var(--cyan);font-size:14px}
+
+/* ---------- Review ---------- */
+.review-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+.full-info{width:100%;border-radius:12px;cursor:zoom-in;display:block}
+video{width:100%;border-radius:12px;background:#000;display:block}
+
+/* ---------- Lightbox / big overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(2,8,20,.88);display:none;place-items:center;padding:20px}
+.overlay.on{display:grid}
+.overlay img{max-width:96vw;max-height:94vh;border-radius:10px}
+#bigShow .bignum{font-size:min(38vw,60vh);font-weight:900;line-height:1;color:var(--yellow);text-shadow:0 0 60px rgba(255,216,77,.5);font-variant-numeric:tabular-nums}
+#bigShow .bigsub{text-align:center;color:var(--mute);font-size:22px;margin-top:10px}
+#bigShow.alarm .bignum{color:var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- Tools panel ---------- */
+/* 左側直式工具列：固定在左邊、整個高度；頁面內容用 body 的 padding-left 讓位，所以不會被遮住。
+   收合時變成 60px 寬的圖示列（body.tools-min）。 */
+.tools{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:1000;background:rgba(11,33,71,.98);border-right:1px solid rgba(54,224,255,.45);box-shadow:4px 0 24px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:width .2s}
+.tools-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;background:linear-gradient(180deg,#123a78,#0e2d5f);user-select:none;font-weight:700;white-space:nowrap}
+.tools-head button{border:none;background:rgba(255,255,255,.14);border-radius:8px;width:34px;height:30px;font-size:16px;flex:none}
+.tools-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px}
+.tool-tabs{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px}
+.tool-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:15px;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap}
+.tool-tabs i{font-style:normal;font-size:20px;line-height:1}
+.tool-tabs button.on{background:var(--cyan);color:#06142b;font-weight:700;border-color:var(--cyan)}
+.tools.min .tools-head{justify-content:center;padding:12px 0}
+.tools.min .tools-head .lbl,.tools.min .tool-tabs span,.tools.min .tool-pane{display:none!important}
+.tools.min .tools-body{padding:10px 8px}
+.tools.min .tool-tabs button{justify-content:center;padding:10px 0}
+.tool-pane{display:none}.tool-pane.on{display:block}
+.trow{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.trow input[type=number]{width:70px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#06142b;color:var(--ink)}
+.tbtn{flex:1;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 4px;font-size:14px}
+.tbtn.on{border-color:var(--cyan);color:var(--cyan)}
+.tbig{width:100%;border:none;border-radius:12px;padding:10px;font-size:17px;font-weight:900;background:linear-gradient(90deg,var(--yellow),#ffb84d);color:#06142b;margin:6px 0}
+.tbig.stop{background:linear-gradient(90deg,var(--pink),var(--red));color:#fff}
+.lot-num{text-align:center;font-size:72px;font-weight:900;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums;min-height:80px}
+.lot-hist{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;font-size:13px}
+.lot-hist span{background:var(--panel2);border-radius:6px;padding:1px 7px}
+.lot-info{font-size:13px;color:var(--mute)}
+.chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.timer-disp{text-align:center;font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--cyan);line-height:1.15}
+.timer-disp.alarm{color:var(--red);animation:blink .5s steps(2) infinite}
+.swatches{display:flex;gap:8px;margin:8px 0}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+#ink{position:fixed;inset:0;z-index:900;pointer-events:none}
+#ink.active{pointer-events:auto;cursor:crosshair}
+body.inking .tools{box-shadow:inset 0 0 0 3px var(--pink),4px 0 24px rgba(0,0,0,.35)}
+@media(max-width:700px){:root{--tools-w:210px;--rail-w:52px}}
+.info-strip{margin-bottom:18px}
+.stack{display:grid;gap:18px;align-content:start}
+.info-strip .info-crop{max-width:1100px;margin:0 auto}
+/* ---------- Mind map ---------- */
+.mm-root{text-align:center;margin:0 auto 16px;max-width:420px;padding:12px 18px;border-radius:14px;background:linear-gradient(90deg,#36e0ff,#7aa8ff);color:#06142b;font-weight:900;font-size:22px;box-shadow:0 0 24px rgba(54,224,255,.35)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.mm-br{border:1px solid var(--line);border-top:4px solid var(--bc);border-radius:14px;background:rgba(3,12,28,.5);padding:10px 12px}
+.mm-br h4{margin:0 0 8px;color:var(--bc);font-size:17px}
+.mm-br details{margin:6px 0;border-left:2px solid var(--bc);padding-left:10px}
+.mm-br summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+.mm-br summary::-webkit-details-marker{display:none}
+.mm-br summary::before{content:'▸ ';color:var(--bc)}
+.mm-br details[open]>summary::before{content:'▾ '}
+.mm-leaf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.mm-leaf span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+/* ---------- Flashcards ---------- */
+.fc-wrap{max-width:760px;margin:0 auto}
+.fc{perspective:1200px;cursor:pointer;height:280px;outline:none}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:24px 28px;text-align:center;font-size:clamp(18px,2.6vw,26px);font-weight:700;line-height:1.5;overflow:auto}
+.fc-front{background:linear-gradient(160deg,#123a78,#0b2147);border:2px solid var(--cyan)}
+.fc-back{background:linear-gradient(160deg,#1b4d3a,#0b2a24);border:2px solid var(--green);transform:rotateY(180deg);font-weight:500}
+.fc-tag{position:absolute;top:10px;left:14px;font-size:13px;color:var(--mute);font-weight:500}
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.fc-stat{color:var(--mute);font-size:14px;text-align:center;margin-top:8px}
+@media(max-width:700px){.fc{height:320px}}
+
+/* ---------- 國文第九課專用 ---------- */
+.tag{background:#ff8f6b;box-shadow:0 0 18px rgba(255,143,107,.35)}
+.viz svg .zone{cursor:pointer;transition:filter .2s}
+.viz svg .zone:hover{filter:brightness(1.25)}
+.viz svg .hl{filter:drop-shadow(0 0 6px #ffd84d) drop-shadow(0 0 2px #ffd84d)}
+.tour-step{display:grid;gap:4px}
+.tour-step .ttl{font-size:19px;font-weight:900;color:var(--yellow)}
+.tour-step .row{font-size:15px}
+.tour-step .row b{display:inline-block;min-width:3.2em;color:var(--cyan)}
+.sorter{display:grid;gap:8px}
+.sort-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(3,12,28,.5);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sort-item .st{flex:1 1 220px;font-size:15px}
+.sort-item .sb{display:flex;gap:6px;flex-wrap:wrap}
+.sort-item .sb button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:13px}
+.sort-item.ok{border-color:var(--green);background:rgba(62,224,143,.12)}
+.sort-item.no{border-color:var(--red);background:rgba(255,90,90,.12)}
+.sort-item .fb{flex-basis:100%;font-size:13px;color:var(--mute);display:none}
+.sort-item.ok .fb,.sort-item.no .fb{display:block}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pairs .col h4{margin:0;font-size:14px;text-align:center;padding:4px;border-radius:8px}
+.pairs .col.cl h4{background:#40566f}.pairs .col.cr h4{background:#8d2a2a}
+.pi{border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:8px 10px;font-size:14px;text-align:left}
+.pi.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,216,77,.4)}
+.pi.done{border-color:var(--green);background:rgba(62,224,143,.14);cursor:default}
+.pi.bad{animation:shake .35s}
+.pi .pn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#06142b;font-size:12px;font-weight:900;margin-right:6px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.imgc{border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:12px;padding:10px;text-align:center;min-height:150px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.imgc .ic{font-size:34px;line-height:1}
+.imgc .nm{font-weight:900;color:var(--yellow)}
+.imgc .lit,.imgc .sym{font-size:13px}
+.imgc .sym{display:none;color:var(--green)}
+.imgc.open{border-color:var(--green)}
+.imgc.open .sym{display:block}
+.imgc.open .lit{color:var(--mute)}
+.roles{display:grid;gap:10px}
+.role-card{background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.role-card .who{font-size:20px;font-weight:900}
+.role-card p{margin:6px 0 0}
+.role-card .q{color:var(--yellow)}
+textarea.wr{width:100%;min-height:150px;border-radius:10px;border:1px solid var(--line);background:#06142b;color:var(--ink);padding:10px;font:inherit;font-size:16px;line-height:1.7;resize:vertical}
+.wr-out mark{background:rgba(255,90,90,.35);color:inherit;border-radius:4px;padding:0 2px}
+.wr-out mark.num{background:rgba(62,224,143,.3)}
+.wr-preview{margin-top:8px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.8;min-height:2em;white-space:pre-wrap}
+.yt-wait{aspect-ratio:16/9;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;background:rgba(3,12,28,.5)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">高中國文 第三冊（翰林版）· 第九課</div>
+    <h1>一點六米寬的樓梯</h1>
+    <p>顧玉玲 · 報導文學 ｜ 一 題解與作者 ｜ 二 兩道樓梯 ｜ 三 寫作手法 ｜ 四 主旨與思辨</p>
+  </div>
+</header>
+
+<nav class="top"><div class="in">
+  <a href="../" title="回到第三冊目錄"><b>⌂</b>第三冊</a>
+  <a href="#s1"><b>一</b>題解與作者</a>
+  <a href="#s2"><b>二</b>兩道樓梯</a>
+  <a href="#s3"><b>三</b>寫作手法</a>
+  <a href="#s4"><b>四</b>主旨與思辨</a>
+  <a href="#mind"><b>🧠</b>心智圖</a>
+  <a href="#cards"><b>🃏</b>學習卡</a>
+  <a href="#review"><b>★</b>總複習</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 一 ================= -->
+<section class="unit" id="s1">
+  <div class="unit-head"><span class="tag">一</span><div>
+    <h2>題解與作者：報導文學與顧玉玲</h2>
+    <ul><li>報導文學＝真人真事＋實地採訪查證＋文學筆法；作者可以有立場，但必須以事實為基礎</li><li>顧玉玲長期在台灣國際勞工協會（TIWA）陪伴移工；篇名的「一點六米」是精確數字，對照移工僅容一人的窄鐵梯</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s1" role="img" aria-label="資訊圖表：報導文學與作者簡介"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v1tabs"><button class="on" data-m="width">一點六米有多寬？</button><button data-m="sort">新聞報導還是報導文學？</button></div>
+      <div id="v1width">
+        <div class="seg" id="v1pre"><button data-w="0.6">鐵扶梯（約 0.6 米）</button><button data-w="1.6" class="on">一點六米樓梯</button><button data-w="1.0">教室門（約 1 米）</button></div>
+        <svg id="v1" viewBox="0 0 520 300"></svg>
+        <div class="ctrl"><label>樓梯寬度 = <b id="v1wv"></b> 米 <input type="range" id="v1w" min="0.5" max="2.4" step="0.1" value="1.6"></label></div>
+        <div class="readout" id="v1out"></div>
+        <p class="hint">由上往下看樓梯：每個圓代表一個人的肩寬（約 0.5 米）。拉動寬度，看看可以幾個人並肩走。上課時也可以在地上貼膠帶，實際走走看。</p>
+      </div>
+      <div id="v1sort" hidden>
+        <p class="hint" style="margin:0 0 8px">下面每一句說的是哪一種寫作？按下選項就會看到解析。</p>
+        <div class="sorter" id="v1list"></div>
+        <div class="ctrl"><span class="score" id="v1score"></span><button class="btn" id="v1again">重新作答</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="2,3,4"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 二 ================= -->
+<section class="unit" id="s2">
+  <div class="unit-head"><span class="tag">二</span><div>
+    <h2>課文精讀：兩道樓梯</h2>
+    <ul><li>移工的空間：僅容一人的鐵扶梯、34 人的宿舍、三間廁所、衣櫥擋住陽光；因欠薪而蒐證、申訴、申請勞檢</li><li>逃生門後：一點六米寬的紅毯樓梯通往約十五坪的會客室；結尾移工在紅地毯上拍照——苦中作樂，也是無聲的反諷</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s2" role="img" aria-label="資訊圖表：空間對照，兩道樓梯" style="max-width:640px;margin:0 auto"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：跟著作者走一趟</h3>
+      <div class="seg" id="v2steps"><button data-k="0" class="on">① 窄鐵梯</button><button data-k="1">② 宿舍</button><button data-k="2">③ 一樓協調會</button><button data-k="3">④ 逃生門</button><button data-k="4">⑤ 紅毯樓梯與會客室</button><button data-k="5">⑥ 結尾</button></div>
+      <svg id="v2" viewBox="0 0 520 340"></svg>
+      <div class="ctrl"><button class="btn" id="v2prev">‹ 上一站</button><button class="btn pri" id="v2next">下一站 ›</button><span class="hint" style="margin:0">也可以直接點圖上的位置</span></div>
+      <div class="readout" id="v2out"></div>
+      <p class="hint">示意圖：位置與比例是為了教學而簡化，不是依課文實際格局繪製。</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="5,6,7,8,9"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 三 ================= -->
+<section class="unit" id="s3">
+  <div class="unit-head"><span class="tag">三</span><div>
+    <h2>寫作手法：對照、白描、反諷、意象</h2>
+    <ul><li>空間對照是全文骨架：作者不說「貧富差距很大」，而是把兩個空間並排，讓讀者自己感受（展示，而不是說教）</li><li>反諷：逃生門通往私人會客室、「有文化」的老闆拖欠薪資、移工在不屬於自己的紅地毯上當明星</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s3" role="img" aria-label="資訊圖表：核心意象"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v3tabs"><button class="on" data-m="pair">對照配對</button><button data-m="img">意象解碼</button><button data-m="show">展示還是說教？</button></div>
+      <div id="v3pair">
+        <p class="hint" style="margin:0 0 8px">先點左邊移工的空間，再點右邊和它形成對照的老闆空間。</p>
+        <div class="pairs"><div class="col cl"><h4>移工的空間</h4><div id="v3L" class="col"></div></div><div class="col cr"><h4>老闆的空間</h4><div id="v3R" class="col"></div></div></div>
+        <div class="readout" id="v3pout"></div>
+        <div class="ctrl"><button class="btn" id="v3preset">重新配對</button></div>
+      </div>
+      <div id="v3img" hidden>
+        <p class="hint" style="margin:0 0 8px">先請學生說說每個意象「字面上」是什麼，再點卡片看它「象徵」什麼。</p>
+        <div class="imgs" id="v3cards"></div>
+        <div class="ctrl"><button class="btn" id="v3openAll">全部翻開</button><button class="btn" id="v3closeAll">全部蓋上</button></div>
+      </div>
+      <div id="v3show" hidden>
+        <p class="hint" style="margin:0 0 8px">以下是示範句（不是課文原句）。哪些是用具體畫面「展示」，哪些是直接「說教」下結論？</p>
+        <div class="sorter" id="v3list"></div>
+        <div class="ctrl"><span class="score" id="v3score"></span><button class="btn" id="v3again">重新作答</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="10,11"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 四 ================= -->
+<section class="unit" id="s4">
+  <div class="unit-head"><span class="tag">四</span><div>
+    <h2>主旨與思辨：空間的寬度就是權利的差距</h2>
+    <ul><li>主旨：以兩道樓梯的對照，呈現勞資在居住、勞動條件與權利上的落差，反諷以「文化」自我包裝卻漠視人權，並肯定移工依法抗爭的勇氣</li><li>移工是有行動力的權利主體，不只是被同情的對象；作者關心的是結構與制度，而不只是老闆個人品德</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s4" role="img" aria-label="資訊圖表：主旨"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v4tabs"><button class="on" data-m="role">換個位置看樓梯</button><button data-m="write">寫作練習：同一扇門的兩側</button></div>
+      <div id="v4role">
+        <div class="seg" id="v4who"></div>
+        <div class="roles" id="v4card"></div>
+        <p class="hint">分組討論：每組抽一個角色，用「我站在＿＿＿，看到這道樓梯時想到……」說一句話，再比較不同位置的看法。</p>
+      </div>
+      <div id="v4write" hidden>
+        <p class="hint" style="margin:0 0 8px">以「同一扇門的兩側」寫約 200 字的觀察短文：用具體數字與細節對照，<b>不要出現直接評論的句子</b>。下方會即時標出評論字眼（紅）與數字（綠）。</p>
+        <textarea class="wr" id="v4txt" placeholder="例：門的這一邊，十二張上下鋪擠在……"></textarea>
+        <div class="ctrl"><button class="btn" id="v4demo">放一段示範</button><button class="btn" id="v4clear">清空</button></div>
+        <div class="readout" id="v4out"></div>
+        <div class="wr-preview wr-out" id="v4prev"></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="12,13"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s4"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Mind map ================= -->
+<section class="unit" id="mind">
+  <div class="unit-head"><span class="tag">🧠</span><div>
+    <h2>本課心智圖</h2>
+    <ul><li>NotebookLM 產生的概念架構（中文版）：點小標題可展開或收合</li><li>上課可先全部收合，請學生猜每個分支下面有什麼，再逐一打開</li></ul>
+  </div></div>
+  <div class="card">
+    <div class="fc-bar" style="justify-content:flex-start;margin:0 0 12px"><button class="btn pri" id="mmOpen">全部展開</button><button class="btn" id="mmClose">全部收合</button></div>
+    <div id="mindmap"></div>
+  </div>
+</section>
+
+<!-- ================= Flashcards ================= -->
+<section class="unit" id="cards">
+  <div class="unit-head"><span class="tag">🃏</span><div>
+    <h2>學習卡</h2>
+    <ul><li>點卡片（或按空白鍵）翻面看答案；← → 切換上一張、下一張</li><li>標記「我會了／再複習」，可以只練還不熟的卡片；標記只存在這台電腦的瀏覽器</li></ul>
+  </div></div>
+  <div class="card"><div class="fc-wrap">
+    <div class="seg" id="fcFilter"><button class="on" data-f="all">全部</button><button data-f="todo">只練「再複習」與未標記</button></div>
+    <div class="fc" id="fc" tabindex="0" role="button" aria-label="學習卡，點一下翻面"><div class="fc-in">
+      <div class="fc-face fc-front"><span class="fc-tag" id="fcTagF"></span><div id="fcFront"></div></div>
+      <div class="fc-face fc-back"><span class="fc-tag" id="fcTagB"></span><div id="fcBack"></div></div>
+    </div></div>
+    <div class="fc-bar">
+      <button class="btn" id="fcPrev">‹ 上一張</button><button class="btn pri" id="fcFlip">翻面</button><button class="btn" id="fcNext">下一張 ›</button>
+      <button class="btn" id="fcShuffle">🔀 洗牌</button>
+    </div>
+    <div class="fc-bar">
+      <button class="btn" id="fcKnow" style="border-color:var(--green)">✔ 我會了</button><button class="btn" id="fcAgain" style="border-color:var(--orange)">↻ 再複習</button><button class="btn" id="fcReset">清除標記</button>
+    </div>
+    <div class="fc-stat" id="fcStat"></div>
+  </div></div>
+</section>
+
+<!-- ================= Review ================= -->
+<section class="unit" id="review">
+  <div class="unit-head"><span class="tag">★</span><div>
+    <h2>總複習</h2>
+    <ul><li>封面、本課重點總整理、形成性評量 10 題（附答案）、NotebookLM 教學影片，以及完整資訊圖表</li></ul>
+  </div></div>
+  <div class="review-grid">
+    <div>
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報：重點總整理與形成性評量</h3><div class="carousel" data-slides="1,13,14,15"></div></div>
+      <div class="card" style="margin-top:18px"><h3><span class="n">▶</span>NotebookLM 教學影片</h3>
+        <div class="yt-player"><iframe src="https://www.youtube.com/embed/jwsWvQZ2Tjk?rel=0&amp;playsinline=1" title="空間偵探：一點六米的差距" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="yt-bar"><span class="hint" style="margin:0">若無法播放，請改在 YouTube 觀看</span><a href="https://youtu.be/jwsWvQZ2Tjk" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      </div>
+    </div>
+    <div class="card"><h3><span class="n">4</span>完整資訊圖表</h3><img class="full-info" src="assets/infographic.jpg" alt="一點六米寬的樓梯完整資訊圖表"><div class="cap">點一下放大</div></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= Tools ================= -->
+<aside class="tools" id="tools">
+  <div class="tools-head" id="toolsHead"><span class="lbl">🧰 教學工具</span><button id="toolsMin" title="收合成工具列">«</button></div>
+  <div class="tools-body">
+    <div class="tool-tabs">
+      <button class="on" data-t="lot" title="抽籤"><i>🎲</i><span>抽籤</span></button><button data-t="timer" title="計時器"><i>⏱</i><span>計時</span></button><button data-t="pen" title="畫筆"><i>✏️</i><span>畫筆</span></button>
+    </div>
+
+    <div class="tool-pane on" data-p="lot">
+      <div class="trow">座號 <input type="number" id="lotFrom" value="1" min="1"> 到 <input type="number" id="lotTo" value="30" min="1"></div>
+      <label class="chk"><input type="checkbox" id="lotNoRep" checked> 抽過的不重複</label>
+      <div class="lot-num" id="lotNum">?</div>
+      <button class="tbig" id="lotGo">🎲 開始抽籤</button>
+      <div class="lot-info" id="lotInfo">已抽：</div>
+      <div class="lot-hist" id="lotHist"></div>
+      <div class="trow"><button class="tbtn" id="lotReset">清除紀錄</button><label class="chk" style="flex:1"><input type="checkbox" id="lotBig" checked> 放大顯示</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="timer">
+      <div class="timer-disp" id="tDisp">03:00</div>
+      <div class="trow">
+        <button class="tbtn" data-s="30">30秒</button><button class="tbtn" data-s="60">1分</button><button class="tbtn" data-s="180">3分</button><button class="tbtn" data-s="300">5分</button><button class="tbtn" data-s="600">10分</button>
+      </div>
+      <div class="trow">
+        <button class="tbtn" data-d="-60">−1分</button><button class="tbtn" data-d="-10">−10秒</button><button class="tbtn" data-d="10">+10秒</button><button class="tbtn" data-d="60">+1分</button>
+      </div>
+      <button class="tbig" id="tStart">▶ 開始</button>
+      <div class="trow"><button class="tbtn" id="tReset">↺ 重設</button><button class="tbtn" id="tBig">⛶ 放大</button><label class="chk"><input type="checkbox" id="tSound" checked> 鈴聲</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="pen">
+      <button class="tbig" id="penToggle">✏️ 開始畫筆</button>
+      <div class="swatches" id="penColors"></div>
+      <div class="trow">粗細 <input type="range" id="penSize" min="2" max="24" value="5" style="flex:1;accent-color:var(--cyan)"></div>
+      <div class="trow" id="penModes"><button class="tbtn on" data-m="pen">畫筆</button><button class="tbtn" data-m="hl">螢光筆</button><button class="tbtn" data-m="er">橡皮擦</button></div>
+      <div class="trow"><button class="tbtn" id="penUndo">↶ 復原</button><button class="tbtn" id="penClear">🗑 全部清除</button></div>
+      <p class="hint">畫的內容會跟著頁面捲動。按 Esc 結束畫筆。</p>
+    </div>
+  </div>
+</aside>
+
+<canvas id="ink"></canvas>
+<div class="overlay" id="lightbox"><img alt="放大圖"></div>
+<div class="overlay" id="bigShow"><div><div class="bignum" id="bigNum"></div><div class="bigsub" id="bigSub">點任意處關閉</div></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(g,x,y,s,cls='lbl',anchor='middle'){const t=el('text',{x,y,class:cls,'text-anchor':anchor,'dominant-baseline':'middle'},g);t.textContent=s;return t;}
+const D=Math.PI/180;
+function norm(d){while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;return d;}
+function arcD(P,Q,R,r,sector){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);const d=norm(Math.atan2(R.y-P.y,R.x-P.x)-a1);const a2=a1+d;
+  const x1=P.x+r*Math.cos(a1),y1=P.y+r*Math.sin(a1),x2=P.x+r*Math.cos(a2),y2=P.y+r*Math.sin(a2);
+  const s=`A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  return sector?`M${P.x},${P.y} L${x1.toFixed(1)},${y1.toFixed(1)} ${s} Z`:`M${x1.toFixed(1)},${y1.toFixed(1)} ${s}`;}
+function midDir(P,Q,R){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);return a1+norm(Math.atan2(R.y-P.y,R.x-P.x)-a1)/2;}
+function ang(P,Q,R){return Math.abs(norm(Math.atan2(Q.y-P.y,Q.x-P.x)-Math.atan2(R.y-P.y,R.x-P.x)))/D;}
+function dist(P,Q){return Math.hypot(P.x-Q.x,P.y-Q.y);}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function drag(svg,h,onMove){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);
+  const mv=ev=>onMove(svgPt(svg,ev));const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f0=v=>Math.round(v), f1=v=>(Math.round(v*10)/10).toString();
+
+/* ================= Carousel ================= */
+function buildCarousel(root){
+  const ids=root.dataset.slides.split(',').map(Number);
+  root.innerHTML=`<div class="car-stage">${ids.map((n,i)=>`<img src="assets/slides/slide${String(n).padStart(2,'0')}.jpg" alt="簡報第 ${n} 頁" class="${i?'':'on'}" draggable="false">`).join('')}
+    <button class="car-btn prev" aria-label="上一張">‹</button><button class="car-btn next" aria-label="下一張">›</button>
+    <button class="car-fs" title="全螢幕播放">⛶</button></div>
+    <div class="car-bar"><div class="dots">${ids.map((n,i)=>`<button class="dot ${i?'':'on'}" aria-label="第 ${i+1} 張"></button>`).join('')}</div><span class="count">1 / ${ids.length}</span></div>`;
+  let i=0;const st=$('.car-stage',root),imgs=$$('img',root),dots=$$('.dot',root),cnt=$('.count',root);
+  const go=k=>{i=(k+ids.length)%ids.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));cnt.textContent=`${i+1} / ${ids.length}`;};
+  $('.prev',root).onclick=()=>go(i-1);$('.next',root).onclick=()=>go(i+1);
+  dots.forEach((d,j)=>d.onclick=()=>go(j));
+  root.tabIndex=0;
+  const key=e=>{if(e.key==='ArrowLeft'){go(i-1);e.preventDefault();}if(e.key==='ArrowRight'){go(i+1);e.preventDefault();}};
+  root.addEventListener('keydown',key);
+  document.addEventListener('keydown',e=>{if(document.fullscreenElement===st)key(e);});
+  $('.car-fs',root).onclick=()=>{document.fullscreenElement?document.exitFullscreen():st.requestFullscreen&&st.requestFullscreen();};
+  let sx=null;st.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX;});
+  st.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null;});
+}
+$$('.carousel').forEach(buildCarousel);
+
+/* ================= Infographic crops ================= */
+const IW=1530,IH=2720;
+const CROPS={s1:[37,380,1458,338],s2:[37,739,1458,1267],s3:[37,2035,1458,425],s4:[37,2466,1458,216]};
+const lb=$('#lightbox');
+function openLB(src){$('img',lb).src=src;lb.classList.add('on');}
+lb.onclick=()=>lb.classList.remove('on');
+$$('.info-crop').forEach(r=>{const[x,y,w,h]=CROPS[r.dataset.crop];
+  r.style.aspectRatio=`${w}/${h}`;r.style.backgroundImage='url(assets/infographic.jpg)';
+  r.style.backgroundSize=`${IW/w*100}% auto`;r.style.backgroundPosition=`${x/(IW-w)*100}% ${y/(IH-h)*100}%`;
+  r.onclick=()=>openLB('assets/infographic.jpg');});
+$('.full-info').onclick=()=>openLB('assets/infographic.jpg');
+
+/* ================= Quiz ================= */
+const QUIZ={
+ s1:[
+  {q:'下列關於「報導文學」的敘述，何者正確？',o:['為了戲劇效果，可以虛構人物','以真人真事為基礎，經採訪查證，再用文學筆法呈現','作者不能有任何立場或關懷','必須在事件發生當天刊出'],a:1,e:'報導文學兼具新聞的真實性與文學的感染力；不能虛構，但作者可以有立場與關懷。'},
+  {q:'作者顧玉玲長期在哪一個團體從事移工運動？',o:['台灣國際勞工協會（TIWA）','主婦聯盟環境保護基金會','董氏基金會','消費者文教基金會'],a:0,e:'顧玉玲長期在台灣國際勞工協會工作，協助移工申訴、組織與爭取權益，所以能進入一般人看不到的現場。'},
+  {q:'篇名用「一點六米」這個精確數字，主要的作用是什麼？',o:['說明建築法規規定的樓梯寬度','指移工宿舍走廊的寬度','建立可信度，並和移工僅容一人的窄鐵梯形成對照','表示作者測量得不夠準確'],a:2,e:'精確數字讓報導可信，也讓不平等可以被「量」出來：一點六米約可三人並肩，移工的鐵梯卻只容一人。'},
+  {q:'台灣在 1992 年公布哪一部法律，正式開放外籍勞工來台工作？',o:['勞動基準法','就業服務法','工會法','入出國及移民法'],a:1,e:'1989 年政府先以專案方式為重大公共工程引進外勞；1992 年公布《就業服務法》，正式開放產業與家庭看護等外籍勞工。'}],
+ s2:[
+  {q:'篇名的「一點六米寬的樓梯」是指哪一道樓梯？',o:['移工每天上下宿舍的鐵扶梯','逃生門後、通往老闆會客室的紅毯樓梯','一樓協調會場旁的樓梯','工廠大門外的階梯'],a:1,e:'移工每天走的是僅容一人的窄鐵梯；一點六米寬、鋪紅地毯的樓梯在逃生門後，通往老闆的會客室。'},
+  {q:'課文對移工宿舍的描寫，下列何者正確？',o:['34 名移工共用三間廁所','每位移工都有獨立套房','宿舍窗戶寬大、陽光充足','浴室裡有 34 個蓮蓬頭'],a:0,e:'宿舍住了 34 名移工，只有三間廁所、四個蓮蓬頭，塑膠衣櫥還擋住了窗口的陽光。'},
+  {q:'移工向勞工主管機關申訴之前，先做了什麼準備？',o:['集體罷工離開工廠','請老闆寫下保證書','蒐集打卡紀錄、薪資單等證據','直接搬進會客室抗議'],a:2,e:'移工先蒐證，再申訴、申請勞動檢查，顯示他們是有權利意識、懂得依法行動的人。'},
+  {q:'結尾移工在紅地毯上拍照，下列解讀何者最恰當？',o:['表示勞資雙方已經和解','苦中作樂的生命力，也是無聲的反諷','作者批評移工不夠嚴肅','老闆主動邀請移工參觀'],a:1,e:'他們是因為抗爭、勞檢才第一次踏上這道樓梯；紅地毯的榮耀原本不屬於他們。'}],
+ s3:[
+  {q:'本文最核心的寫作手法是什麼？',o:['空間對照','倒敘','擬人','誇飾'],a:0,e:'窄鐵梯／寬樓梯、擁擠宿舍／十五坪會客室並排出現，讓讀者自己感受落差。'},
+  {q:'下列哪一句最符合「展示，而不是說教」的寫法？',o:['宿舍裡的移工真是太可憐了','三十四個人，三間廁所','老闆實在太冷酷了','我對這一切感到非常憤怒'],a:1,e:'只給具體數字與畫面，不下結論，讀者自己會算出擁擠的程度；其他三句都是直接評論。'},
+  {q:'「逃生門」在本文中最主要的反諷是什麼？',o:['逃生門的尺寸太小','本應保障住戶安全的出口，卻通往老闆的私人空間，移工無法使用','逃生門上掛著名畫','逃生門通往一樓協調會場'],a:1,e:'保障生命安全的出口被鎖住、被挪用，顯示移工的安全被忽視，資方的空間被優先保障。'},
+  {q:'面對老闆「開工廠的人也要有文化」這句話，作者怎麼處理？',o:['逐句反駁老闆','原樣記錄，讓它和宿舍、欠薪的事實並陳','刪掉不寫','改寫成老闆的懺悔'],a:1,e:'作者不加評論，讓言語與事實的落差自己說話；越冷靜，反諷越刺眼。'}],
+ s4:[
+  {q:'下列哪一項最能說明本文的主旨？',o:['讚美老闆的藝術收藏品味','以空間對照呈現勞資在居住與權利上的落差，關懷移工人權','介紹台灣的建築法規','勸移工要更努力工作'],a:1,e:'兩道樓梯的寬度差距，象徵處境與權利的差距；文章同時肯定移工團結蒐證、依法抗爭的勇氣。'},
+  {q:'下列哪一個理解是正確的？',o:['報導文學作者必須完全沒有立場','本文只是在訴諸悲情、同情移工','移工在文中是會蒐證、申訴的權利主體','一點六米寬的樓梯是移工每天走的樓梯'],a:2,e:'其餘三項都是常見迷思：報導文學可以有立場；本文不只是同情；一點六米的樓梯屬於老闆。'},
+  {q:'作者真正關心的核心問題是什麼？',o:['老闆個人的品德好壞','勞資之間的權力落差與制度問題','古董家具的市場價值','樓梯用了什麼建材'],a:1,e:'作者呈現的是結構問題：把勞工當成「被照顧者」而不是「權利主體」的心態，以及移工難以自保的處境。'},
+  {q:'練習「同一扇門的兩側」時，下列哪一句最符合本課的寫法？',o:['這裡真的很不公平','門的這邊十二張上下鋪，門的那邊一張長沙發','我看了覺得非常難過','老闆是個壞人'],a:1,e:'用具體細節並排對照，不出現評論字眼，讓讀者自己得出結論。'}]
+};
+function buildQuiz(root){
+  const qs=QUIZ[root.dataset.quiz];let score=0,done=0;
+  root.innerHTML=qs.map((it,k)=>`<div class="q" data-k="${k}"><p class="qt"><b>Q${k+1}</b>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div><p class="exp"></p></div>`).join('')
+    +`<div class="q-foot"><span class="score">得分 0 / ${qs.length}</span><button class="btn" data-reset>重新作答</button></div>`;
+  $$('.q',root).forEach(qd=>{const it=qs[qd.dataset.k];
+    $$('.opt',qd).forEach(b=>b.onclick=()=>{if(qd.classList.contains('answered'))return;qd.classList.add('answered');
+      const ok=+b.dataset.j===it.a;b.classList.add(ok?'right':'wrong');$$('.opt',qd)[it.a].classList.add('right');
+      const ex=$('.exp',qd);ex.textContent=(ok?'✔ 答對了！':'✘ 正解是 '+'ABCD'[it.a]+'。')+' '+it.e;ex.classList.add(ok?'ok':'no');
+      if(ok)score++;done++;$('.score',root).textContent=`得分 ${score} / ${qs.length}`+(done===qs.length&&score===qs.length?'  🎉 全對！':'');});});
+  $('[data-reset]',root).onclick=()=>buildQuiz(root);
+}
+$$('.quiz').forEach(buildQuiz);
+/* ================= 共用 ================= */
+function segTabs(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',()=>{$$('button',root).forEach(x=>x.classList.toggle('on',x===b));cb(b);}));}
+const escH=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* 分類題（新聞／報導文學、展示／說教）共用 */
+function buildSorter(list,scoreEl,items,choices){
+  let score=0,done=0;
+  list.innerHTML=items.map((it,k)=>`<div class="sort-item" data-k="${k}"><span class="st">${escH(it.t)}</span><span class="sb">${choices.map(c=>`<button data-c="${c}">${c}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
+  const upd=()=>{scoreEl.textContent=`答對 ${score} / ${items.length}`+(done===items.length&&score===items.length?'  🎉 全對！':'');};
+  $$('.sort-item',list).forEach(row=>{const it=items[row.dataset.k];
+    $$('button',row).forEach(b=>b.onclick=()=>{if(row.classList.contains('ok')||row.classList.contains('no'))return;
+      const ok=b.dataset.c===it.a;row.classList.add(ok?'ok':'no');b.style.fontWeight='900';
+      $('.fb',row).textContent=(ok?'✔ ':'✘ 答案是「'+it.a+'」。')+it.e;if(ok)score++;done++;upd();});});
+  upd();
+}
+
+/* ================= V1：寬度體驗／新聞 vs 報導文學 ================= */
+(function(){
+  const svg=$('#v1'),ws=$('#v1w'),SH=0.5;
+  function draw(){
+    const w=+ws.value;$('#v1wv').textContent=w.toFixed(1);
+    svg.innerHTML='';const S=180;/* 1 米 = 180 px */
+    const W=w*S,x0=(520-W)/2,y0=40,len=210;
+    el('rect',{x:0,y:0,width:520,height:300,fill:'transparent'},svg);
+    /* 牆 */
+    el('rect',{x:x0-10,y:y0,width:10,height:len,fill:'#5b6b80'},svg);
+    el('rect',{x:x0+W,y:y0,width:10,height:len,fill:'#5b6b80'},svg);
+    const red=w>=1.2;
+    el('rect',{x:x0,y:y0,width:W,height:len,fill:red?'#8d2a2a':'#3c4d63',stroke:red?'#d9a441':'#8aa0b8','stroke-width':2},svg);
+    for(let k=1;k<7;k++)el('line',{x1:x0,y1:y0+k*len/7,x2:x0+W,y2:y0+k*len/7,stroke:red?'rgba(217,164,65,.45)':'rgba(200,210,225,.35)','stroke-width':2},svg);
+    const n=Math.max(0,Math.floor((w+0.0001)/SH));
+    const used=n*SH*S,start=x0+(W-used)/2;
+    for(let i=0;i<n;i++){const cx=start+SH*S*(i+.5);
+      el('ellipse',{cx,cy:y0+len/2,rx:SH*S/2-4,ry:20,fill:'#ffd84d',opacity:.9},svg);
+      el('circle',{cx,cy:y0+len/2-2,r:13,fill:'#f5d0a0',stroke:'#5a3a1a','stroke-width':3},svg);}
+    /* 寬度標示 */
+    el('line',{x1:x0,y1:y0+len+22,x2:x0+W,y2:y0+len+22,stroke:'#36e0ff','stroke-width':2},svg);
+    el('line',{x1:x0,y1:y0+len+14,x2:x0,y2:y0+len+30,stroke:'#36e0ff','stroke-width':2},svg);
+    el('line',{x1:x0+W,y1:y0+len+14,x2:x0+W,y2:y0+len+30,stroke:'#36e0ff','stroke-width':2},svg);
+    txt(svg,x0+W/2,y0+len+42,w.toFixed(1)+' 米','lbl');
+    txt(svg,x0+W/2,22,'由上往下看樓梯（每個黃圈＝一個人的肩寬約 0.5 米）','lbl sm');
+    let msg;
+    if(n<=1)msg='<span class="big o">只能一個人走</span>：前面的人停下來，後面的人只能等；遇到有人下樓，兩人必須側身才能錯開。';
+    else if(n===2)msg='<span class="big c">兩個人並肩</span>：一般住家樓梯大約是這個寬度。';
+    else msg=`<span class="big y">${n} 個人並肩</span>：寬敞從容。課文的「一點六米」大約就是三人並肩的寬度。`;
+    $('#v1out').innerHTML=`寬度 <b>${w.toFixed(1)}</b> 米 ÷ 每人約 0.5 米 ⇒ 最多 <b>${n}</b> 人並肩。<br>${msg}<br><span class="hint" style="font-size:14px">對照：移工的鐵扶梯「僅容一人攀爬」；逃生門後的紅毯樓梯寬一點六米。</span>`;
+    $$('#v1pre button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.w-w)<0.05));
+  }
+  ws.oninput=draw;
+  $$('#v1pre button').forEach(b=>b.onclick=()=>{ws.value=b.dataset.w;draw();});
+  draw();
+  const ITEMS=[
+    {t:'必須以真人真事為基礎，不能虛構',a:'兩者都是',e:'新聞報導與報導文學都必須忠於事實。'},
+    {t:'追求時效，事件發生後要儘快刊出',a:'新聞報導',e:'新聞重「快」；報導文學常要長期觀察，寫成可能是幾個月、幾年後。'},
+    {t:'會細膩描寫場景、人物的動作與神情',a:'報導文學',e:'場景與人物刻畫是文學筆法，例如本課對鐵扶梯鏽漬的觸覺描寫。'},
+    {t:'作者長期進入現場，陪伴、觀察當事人',a:'報導文學',e:'顧玉玲長期在 TIWA 陪伴移工，才能寫出宿舍與協調會的現場。'},
+    {t:'寫完要經過查證，人名、數字都要正確',a:'兩者都是',e:'查證是兩者共同的基本功；本課的 34 人、三間廁所都是可查證的事實。'},
+    {t:'用「倒金字塔」結構，第一段就交代人事時地物',a:'新聞報導',e:'倒金字塔是新聞寫作的慣例；報導文學可以用場景開場、製造懸念。'},
+    {t:'運用意象、對照、反諷等手法引發讀者思考',a:'報導文學',e:'例如兩道樓梯的對照、逃生門的反諷。'},
+    {t:'可以清楚呈現作者的關懷與立場',a:'報導文學',e:'報導文學可以有立場，但要用事實與細節說話，而不是喊口號。'}];
+  const go=()=>buildSorter($('#v1list'),$('#v1score'),shuffle(ITEMS),['新聞報導','報導文學','兩者都是']);
+  $('#v1again').onclick=go;go();
+  segTabs($('#v1tabs'),b=>{$('#v1width').hidden=b.dataset.m!=='width';$('#v1sort').hidden=b.dataset.m!=='sort';});
+})();
+
+/* ================= V2：跟著作者走一趟 ================= */
+(function(){
+  const svg=$('#v2');let k=0;
+  const STEPS=[
+    {z:'ladder',t:'① 窄鐵梯',txt:'陳舊、克難的鐵扶梯，僅容一人攀爬；扶手上常摸到鏽漬。',look:'作者用「觸覺」開場，讓讀者跟著一步一步爬上去。',q:'為什麼作者從樓梯寫起，而不是直接寫宿舍裡面？'},
+    {z:'dorm',t:'② 移工宿舍',txt:'工廠空間改裝的宿舍，住了 34 名移工；三間廁所、四個蓮蓬頭，廁所門壞了很久；塑膠衣櫥擋住窗口，陽光進不來。',look:'只列數字與事實，不用「好可憐」之類的形容詞——數字自己會說話。',q:'把這些數字換成「非常擁擠」四個字，效果差在哪裡？'},
+    {z:'floor1',t:'③ 一樓：勞資爭議協調會',txt:'移工被拖欠薪資三個月，旺季超時、加班費未給足；他們先蒐集打卡紀錄與薪資單，再申訴、申請勞動檢查。薪資單上蓋著 34 人的紅色手印。',look:'移工不是只能被同情的弱者，而是會蒐證、會依法爭取權利的人。',q:'「紅色手印」讓你聯想到什麼？為什麼是 34 個？'},
+    {z:'door',t:'④ 逃生門',txt:'勞檢員檢查宿舍時，找到一道逃生門——平時被鎖住，移工無法使用。',look:'本應保障生命安全的出口，卻被鎖住、被挪用：全文第一個反諷。',q:'「逃生」兩個字在這裡有幾層意思？誰才是真正能「逃」的人？'},
+    {z:'stair',t:'⑤ 紅毯樓梯與會客室',txt:'門後是一點六米寬的樓梯，鋪著紅地毯、壁燈亮起，像《愛麗絲夢遊仙境》的入口；上方約十五坪的會客室，掛油畫，擺著陶瓷、青花瓷與仿古木家具。老闆說：開工廠的人也是要有文化。',look:'一牆之隔，一邊是生存，一邊是品味。作者不評論，只把老闆的話原樣記下。',q:'老闆口中的「文化」，和你理解的文化一樣嗎？'},
+    {z:'photo',t:'⑥ 結尾：紅地毯上的明星',txt:'移工們在紅地毯上拍照，像走上星光大道的明星。',look:'苦中作樂的生命力，也是無聲的反諷：他們因為抗爭才第一次踏上這道不屬於他們的樓梯。',q:'如果你是其中一位移工，按下快門時心裡在想什麼？'}];
+  function draw(){
+    svg.innerHTML='';const s=STEPS[k],open=k>=3;
+    const Z={};const zone=(id,g)=>{g.setAttribute('class','zone'+(s.z===id||(id==='stair'&&s.z==='photo')?' hl':''));g.onclick=()=>{k=STEPS.findIndex(x=>x.z===id);draw();};Z[id]=g;return g;};
+    /* 地面與建築外框 */
+    el('rect',{x:0,y:322,width:520,height:18,fill:'#2a3240'},svg);
+    el('rect',{x:60,y:40,width:440,height:282,fill:'none',stroke:'#8aa0b8','stroke-width':2},svg);
+    /* 比例尺（左上空白處） */
+    txt(svg,175,58,'寬度比例尺（同一比例）','lbl sm');
+    el('rect',{x:80,y:74,width:45,height:16,fill:'#8aa0b8'},svg);txt(svg,133,82,'鐵扶梯約 0.6 米：1 人','lbl sm','start');
+    el('rect',{x:80,y:100,width:120,height:16,fill:'#b33a3a',stroke:'#d9a441'},svg);txt(svg,208,108,'1.6 米：3 人','lbl sm','start');
+    /* 一樓 */
+    const f1=zone('floor1',el('g',{},svg));
+    el('rect',{x:62,y:242,width:436,height:78,fill:'#24344b'},f1);
+    el('rect',{x:200,y:282,width:120,height:10,fill:'#6b5a40'},f1);
+    for(let i=0;i<5;i++){el('circle',{cx:214+i*23,cy:272,r:7,fill:'#9fb6d9'},f1);el('circle',{cx:214+i*23,cy:302,r:7,fill:'#9fb6d9'},f1);}
+    el('rect',{x:420,y:262,width:30,height:38,fill:'#f2ead8'},f1);el('circle',{cx:435,cy:286,r:7,fill:'#e03b3b'},f1);
+    txt(f1,110,262,'一樓','lbl sm');txt(f1,260,252,'勞資協調會','lbl sm');txt(f1,435,252,'薪資單','lbl sm');
+    /* 宿舍 */
+    const dm=zone('dorm',el('g',{},svg));
+    el('rect',{x:62,y:142,width:226,height:98,fill:'#3c4d63'},dm);
+    for(let i=0;i<3;i++){const bx=76+i*40;el('rect',{x:bx,y:170,width:34,height:4,fill:'#c9d3e0'},dm);el('rect',{x:bx,y:200,width:34,height:4,fill:'#c9d3e0'},dm);el('rect',{x:bx,y:166,width:3,height:68,fill:'#8aa0b8'},dm);el('rect',{x:bx+31,y:166,width:3,height:68,fill:'#8aa0b8'},dm);}
+    el('rect',{x:214,y:186,width:30,height:48,fill:'#6f7f95'},dm);txt(dm,229,178,'衣櫥','lbl sm');
+    txt(dm,150,155,'宿舍：34 人・3 間廁所','lbl sm');
+    /* 窄鐵梯（建築外左側） */
+    const ld=zone('ladder',el('g',{},svg));
+    el('rect',{x:16,y:150,width:44,height:172,fill:'transparent'},ld);
+    el('line',{x1:26,y1:322,x2:26,y2:160,stroke:'#b0b8c4','stroke-width':3},ld);el('line',{x1:46,y1:322,x2:46,y2:160,stroke:'#b0b8c4','stroke-width':3},ld);
+    for(let y=310;y>165;y-=14)el('line',{x1:26,y1:y,x2:46,y2:y,stroke:'#c06a3a','stroke-width':3},ld);
+    txt(ld,36,146,'鐵梯','lbl sm');
+    /* 門後：紅毯樓梯與會客室 */
+    const st=zone('stair',el('g',{},svg));
+    el('rect',{x:298,y:142,width:200,height:98,fill:open?'#3a2020':'#1a2433'},st);
+    el('rect',{x:298,y:42,width:200,height:98,fill:open?'#4a2b1c':'#1a2433'},st);
+    el('line',{x1:298,y1:141,x2:498,y2:141,stroke:'#8aa0b8','stroke-width':2},st);
+    if(open){
+      for(let i=0;i<8;i++){el('rect',{x:320+i*20,y:226-i*13,width:20,height:14+i*13,fill:i%2?'#b33a3a':'#c94444'},st);}
+      for(let i=0;i<3;i++)el('circle',{cx:330+i*60,cy:160,r:5,fill:'#ffd84d',opacity:.9},st);
+      el('rect',{x:320,y:58,width:40,height:28,fill:'#d9a441'},st);el('rect',{x:324,y:62,width:32,height:20,fill:'#6b8f71'},st);
+      el('rect',{x:380,y:96,width:70,height:22,rx:6,fill:'#a83232'},st);
+      el('ellipse',{cx:470,cy:110,rx:8,ry:12,fill:'#e8eef7',stroke:'#2d5fb3','stroke-width':3},st);
+      el('ellipse',{cx:470,cy:80,rx:7,ry:10,fill:'#e8eef7',stroke:'#2d5fb3','stroke-width':3},st);
+      txt(st,400,52,'會客室（約十五坪）','lbl sm');txt(st,430,232,'1.6 米紅毯樓梯','lbl sm');
+    }else{txt(st,398,145,'？','lbl');txt(st,398,190,'門的另一邊是什麼？','lbl sm');}
+    if(s.z==='photo'){for(let i=0;i<4;i++){const px=344+i*34,py=208-i*22;el('circle',{cx:px,cy:py,r:7,fill:'#ffd84d'},st);el('rect',{x:px+6,y:py-6,width:8,height:6,fill:'#fff'},st);}txt(st,398,175,'📸','lbl');}
+    /* 牆與逃生門 */
+    el('rect',{x:288,y:142,width:8,height:98,fill:'#5b6b80'},svg);
+    const dr=zone('door',el('g',{},svg));
+    if(open){el('rect',{x:288,y:182,width:8,height:58,fill:'#ffd84d',opacity:.85},dr);el('polygon',{points:'296,182 316,176 316,246 296,240',fill:'#6f7f95'},dr);}
+    else{el('rect',{x:284,y:182,width:16,height:58,fill:'#6f7f95',stroke:'#c9d3e0'},dr);el('line',{x1:280,y1:205,x2:304,y2:215,stroke:'#c9d3e0','stroke-width':2,'stroke-dasharray':'3 2'},dr);el('line',{x1:280,y1:215,x2:304,y2:205,stroke:'#c9d3e0','stroke-width':2,'stroke-dasharray':'3 2'},dr);}
+    txt(dr,284,132,open?'逃生門（打開）':'逃生門（鎖住）','lbl sm','end');
+    $('#v2out').innerHTML=`<div class="tour-step"><div class="ttl">${s.t}</div><div class="row"><b>課文</b>${escH(s.txt)}</div><div class="row"><b>觀察</b>${escH(s.look)}</div><div class="row"><b>想想</b><span class="y">${escH(s.q)}</span></div></div>`;
+    $$('#v2steps button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
+  }
+  $$('#v2steps button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw();});
+  $('#v2prev').onclick=()=>{k=(k+STEPS.length-1)%STEPS.length;draw();};
+  $('#v2next').onclick=()=>{k=(k+1)%STEPS.length;draw();};
+  draw();
+})();
+
+/* ================= V3：對照配對／意象解碼／展示還是說教 ================= */
+(function(){
+  const PAIRS=[
+    ['鐵扶梯，僅容一人攀爬','一點六米寬、鋪著紅地毯的樓梯','寬度的差距：一個人默默攀爬 vs. 三人並肩、從容上樓。'],
+    ['34 人擠住的宿舍，三間廁所','約十五坪、只用來待客的會客室','空間的用途：生存所需 vs. 面子與品味。'],
+    ['塑膠衣櫥擋住窗口，陽光進不來','壁燈亮起，牆上掛著油畫','光線的對照：連陽光都被擋住 vs. 特意點亮的燈。'],
+    ['薪資被拖欠三個月','青花瓷、仿古家具，「開工廠也要有文化」','錢花在哪裡：付不出薪水 vs. 買得起收藏——言語與事實的落差。']];
+  let sel=null,cnt=0;
+  function build(){
+    sel=null;cnt=0;
+    const L=shuffle(PAIRS.map((p,i)=>({t:p[0],i}))),R=shuffle(PAIRS.map((p,i)=>({t:p[1],i})));
+    $('#v3L').innerHTML=L.map(x=>`<button class="pi" data-i="${x.i}">${escH(x.t)}</button>`).join('');
+    $('#v3R').innerHTML=R.map(x=>`<button class="pi" data-i="${x.i}">${escH(x.t)}</button>`).join('');
+    $('#v3pout').innerHTML='已配對 0 / 4';
+    $$('#v3L .pi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;$$('#v3L .pi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;});
+    $$('#v3R .pi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;
+      if(!sel){$('#v3pout').innerHTML='請先點左邊「移工的空間」其中一項。';return;}
+      if(sel.dataset.i===b.dataset.i){cnt++;const n=cnt;[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.insertAdjacentHTML('afterbegin',`<span class="pn">${n}</span>`);});
+        $('#v3pout').innerHTML=`<b class="g">✔ 配對成功</b>　${escH(PAIRS[+b.dataset.i][2])}<br>已配對 ${cnt} / 4`+(cnt===4?'　🎉 作者不用說「不公平」，對照本身就說明了一切。':'');sel=null;}
+      else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);$('#v3pout').innerHTML='✘ 這兩項不是同一組對照，再想想：它們比較的是寬度、空間、光線，還是金錢？';}});
+  }
+  $('#v3preset').onclick=build;build();
+  const IMGS=[
+    ['🪜','窄鐵梯','僅容一人、生鏽的鐵扶梯','移工艱難、只能獨自默默承受的處境'],
+    ['🟥','一點六米寬的樓梯','鋪紅地毯、可三人並肩的樓梯','上層社會的寬裕與特權；也暗示「向上」的渴望'],
+    ['🚪','逃生門','火災時逃命用的出口','本應保障安全的出口被鎖住、被挪用——安全與權利被剝奪'],
+    ['🎞️','紅地毯','典禮上明星走的地毯','榮耀與身分；移工踏上去時，形成身分錯置的反諷'],
+    ['🖐️','紅色手印','薪資單上的 34 個手印','勞動的代價（宛如血跡），也是集體的證詞']];
+  $('#v3cards').innerHTML=IMGS.map(m=>`<button class="imgc"><span class="ic">${m[0]}</span><span class="nm">${m[1]}</span><span class="lit">字面：${m[2]}</span><span class="sym">象徵：${m[3]}</span></button>`).join('');
+  $$('#v3cards .imgc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+  $('#v3openAll').onclick=()=>$$('#v3cards .imgc').forEach(c=>c.classList.add('open'));
+  $('#v3closeAll').onclick=()=>$$('#v3cards .imgc').forEach(c=>c.classList.remove('open'));
+  const SH=[
+    {t:'移工的處境真令人心疼。',a:'說教',e:'直接告訴讀者該有什麼感受。'},
+    {t:'三十四雙拖鞋擠在門口，廁所只有三間。',a:'展示',e:'用具體數字與畫面，讓讀者自己感受擁擠。'},
+    {t:'老闆的品味再好，也掩蓋不了他的冷酷。',a:'說教',e:'替讀者下了結論（冷酷）。'},
+    {t:'門一打開，壁燈亮起，紅地毯一路往上鋪。',a:'展示',e:'只寫看到的景象，反差留給讀者發現。'},
+    {t:'這真是一個不公平的社會。',a:'說教',e:'口號式的評論，沒有可以「看見」的細節。'},
+    {t:'薪資單上，三十四個紅色手印排成一列。',a:'展示',e:'意象本身就有力量，不必再加形容詞。'}];
+  const go=()=>buildSorter($('#v3list'),$('#v3score'),shuffle(SH),['展示','說教']);
+  $('#v3again').onclick=go;go();
+  segTabs($('#v3tabs'),b=>{['pair','img','show'].forEach(m=>$('#v3'+m).hidden=b.dataset.m!==m);});
+})();
+
+/* ================= V4：換個位置看樓梯／寫作練習 ================= */
+(function(){
+  const ROLES=[
+    {who:'🧑‍🏭 移工',see:'每天攀爬的是生鏽、僅容一人的鐵扶梯；那道紅毯樓梯，是因為抗爭和勞檢才第一次踏上。',q:'站在紅地毯上拍照時，你心裡的感受可能有哪幾種？'},
+    {who:'🎩 老闆',see:'紅毯樓梯通往自己的會客室與收藏，是「有文化」的證明；宿舍與欠薪，或許從沒放在同一張圖裡看。',q:'他為什麼會以「家長」自居，對移工的申訴感到「失望」？這種心態有什麼問題？'},
+    {who:'🔍 勞檢員',see:'檢查的是宿舍和逃生設施；鎖住的逃生門與門後的空間，是要被記錄的事實。',q:'法律與檢查制度，能縮短兩道樓梯之間的距離嗎？還需要什麼？'},
+    {who:'✍️ 作者（顧玉玲）',see:'站在移工身邊、陪著他們蒐證與申訴，卻選擇用冷靜的文字，只記錄看見的一切。',q:'作者明明有立場，為什麼不直接批評？這樣寫的力量在哪裡？'},
+    {who:'🙋 讀者（你）',see:'你可能在街上、醫院、工地、漁港見過移工，卻很少知道他們住在哪裡、走哪一道樓梯。',q:'你和身邊的移工距離有多遠？有什麼是你可以做的第一步？'}];
+  $('#v4who').innerHTML=ROLES.map((r,i)=>`<button data-r="${i}"${i?'':' class="on"'}>${r.who}</button>`).join('');
+  const show=i=>{const r=ROLES[i];$('#v4card').innerHTML=`<div class="role-card"><div class="who">${r.who}</div><p><b class="c">他看到的樓梯：</b>${escH(r.see)}</p><p class="q"><b>討論：</b>${escH(r.q)}</p></div>`;};
+  segTabs($('#v4who'),b=>show(+b.dataset.r));show(0);
+  const BAD=['不公平','可憐','心疼','過分','可惡','冷酷','難過','憤怒','悲哀','殘忍','我覺得','我認為','真是','非常','好慘','壞人','無情'];
+  const NUM=/[0-9０-９]+(?:\.[0-9]+)?|[一二三四五六七八九十百千兩]+(?=[個張人間坪米公尺雙件盞把條排扇道層位名只列組台臺次天年月本幅])/g;
+  const ta=$('#v4txt');
+  function check(){
+    const s=ta.value,len=[...s.replace(/\s/g,'')].length;
+    let html=escH(s);const hits=[];
+    BAD.forEach(w=>{if(s.includes(w))hits.push(w);});
+    const nums=(s.match(NUM)||[]);
+    html=html.replace(NUM,m=>`<mark class="num">${m}</mark>`);
+    hits.forEach(w=>{html=html.split(escH(w)).join(`<mark>${escH(w)}</mark>`);});
+    $('#v4prev').innerHTML=html||'<span class="hint">（在上面輸入文字，這裡會顯示標記結果）</span>';
+    $('#v4out').innerHTML=`字數 <b>${len}</b>（目標約 200）｜具體數字 <b class="g">${nums.length}</b> 處｜評論字眼 <b class="${hits.length?'r':'g'}">${hits.length}</b> 個`+
+      (hits.length?`<br><span class="r">試著把「${hits.map(escH).join('」「')}」改成看得見的細節，讓讀者自己下結論。</span>`:(len?'<br><span class="g">很好！沒有直接評論。再檢查兩側的細節是否一一對照。</span>':''));
+  }
+  ta.oninput=check;
+  $('#v4demo').onclick=()=>{ta.value='門的這一邊，十二張上下鋪排成兩列，牆角堆著二十四雙鞋，只有一盞日光燈。\n門的那一邊，一張長沙發對著落地窗，茶几上擺著三只青花瓷碗。\n我覺得這真的很不公平。';check();};
+  $('#v4clear').onclick=()=>{ta.value='';check();};
+  check();
+  segTabs($('#v4tabs'),b=>{$('#v4role').hidden=b.dataset.m!=='role';$('#v4write').hidden=b.dataset.m!=='write';});
+})();
+
+/* ================= Mind map ================= */
+const MINDMAP={"name":"一點六米寬的樓梯","children":[{"name":"題解與背景","children":[{"name":"文體：報導文學","children":[{"name":"新聞的真實性"},{"name":"文學的表現手法"},{"name":"深入的實地觀察"}]},{"name":"作者：顧玉玲","children":[{"name":"台灣國際勞工協會（TIWA）運動者"},{"name":"長期投入工人運動"},{"name":"作品：《我們》《回家》"}]},{"name":"移工背景","children":[{"name":"1992 年《就業服務法》"},{"name":"常見困境：居住、薪資、權利"},{"name":"1955 勞工申訴專線"}]}]},{"name":"課文結構與情節","children":[{"name":"一、窄鐵梯與宿舍","children":[{"name":"僅容一人的鐵梯"},{"name":"擁擠宿舍：34 名移工"},{"name":"設施簡陋不足"}]},{"name":"二、勞資爭議與行動","children":[{"name":"薪資遭拖欠"},{"name":"蒐集證據"},{"name":"勞動檢查與紅色手印"}]},{"name":"三、逃生門後","children":[{"name":"一點六米寬的紅毯樓梯"},{"name":"老闆豪華的會客室"},{"name":"老闆自稱「有文化」"}]},{"name":"四、老闆與移工","children":[{"name":"家長式的老闆心態"},{"name":"作者不加評論、原樣記錄"}]},{"name":"五、結尾","children":[{"name":"移工在紅地毯上拍照"},{"name":"苦中作樂的反諷"}]}]},{"name":"寫作手法","children":[{"name":"空間對照","children":[{"name":"窄鐵梯 vs. 一點六米紅毯樓梯"},{"name":"擁擠宿舍 vs. 十五坪會客室"}]},{"name":"精確數字與細節","children":[{"name":"34 人、三間廁所、一點六米"},{"name":"展示而不說教"}]},{"name":"反諷","children":[{"name":"被鎖住的逃生門"},{"name":"「有文化」的老闆漠視人權"}]},{"name":"重要意象","children":[{"name":"窄鐵梯：艱難處境"},{"name":"一點六米樓梯：特權"},{"name":"紅地毯：身分錯置"},{"name":"紅色手印：勞動的代價"}]}]},{"name":"主旨與思辨","children":[{"name":"階級與權利的落差"},{"name":"移工是有行動力的權利主體"},{"name":"居住正義與勞動人權"},{"name":"看見「看不見的勞動者」"}]}]};
+(function(){
+  const box=$('#mindmap');if(!MINDMAP){box.textContent='（心智圖資料尚未載入）';return;}
+  /* log_c b、log_(aᵐ) 這類寫法的底數顯示成下標（b、c 沒有 Unicode 下標字元） */
+  const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML.replace(/_\(([^()]*)\)/g,'<sub>$1</sub>').replace(/_([A-Za-z0-9])/g,'<sub>$1</sub>');};
+  const COLORS=['#ffd84d','#36e0ff','#ff9f43','#3ee08f','#ff7aa8','#b48cff'];
+  const node=n=>n.children&&n.children.length?`<details open><summary>${esc(n.name)}</summary>${
+      n.children.every(c=>!c.children||!c.children.length)?`<div class="mm-leaf">${n.children.map(c=>`<span>${esc(c.name)}</span>`).join('')}</div>`:n.children.map(node).join('')}</details>`
+    :`<div class="mm-leaf"><span>${esc(n.name)}</span></div>`;
+  box.innerHTML=`<div class="mm-root">${esc(MINDMAP.name)}</div><div class="mm-grid">${(MINDMAP.children||[]).map((b,i)=>
+    `<div class="mm-br" style="--bc:${COLORS[i%COLORS.length]}"><h4>${esc(b.name)}</h4>${(b.children||[]).map(node).join('')}</div>`).join('')}</div>`;
+  $('#mmOpen').onclick=()=>$$('#mindmap details').forEach(d=>d.open=true);
+  $('#mmClose').onclick=()=>$$('#mindmap details').forEach(d=>d.open=false);
+})();
+
+/* ================= Flashcards ================= */
+const CARDS_RAW=[{"f":"報導文學（Reportage Literature）的核心定義是什麼？","b":"以真人真事為材料，經實地採訪、觀察與查證，並結合文學筆法（場景描寫、人物刻畫、意象）寫成的作品，兼具新聞的真實性與文學的感染力。"},{"f":"報導文學與一般新聞報導在寫作重心中有何主要差異？","b":"新聞報導重視快速、客觀與完整交代事實；報導文學重視深入長期觀察、呈現人的處境與情感，作者可有立場但需以事實為基礎。"},{"f":"1970年代推動台灣報導文學發展、設立報導文學獎項的主要媒體副刊為何？","b":"《中國時報》人間副刊（時報文學獎設有報導文學類）。"},{"f":"顧玉玲選擇以「一點六米寬的樓梯」作為篇名，其背後的核心設計為何？","b":"用精確數字聚焦於「寬度」，與移工僅容一人的窄梯形成對比；不直接評論，讓寬度的差距象徵處境與權利的差距。"},{"f":"顧玉玲長期投入並曾任理事長的全職移工運動團體簡稱為何？","b":"台灣國際勞工協會（TIWA, Taiwan International Workers\u0027 Association）。"},{"f":"身為「長期陪伴移工的運動者」，顧玉玲在報導文學寫作上有何獨特特色？","b":"能深入宿舍與協調會等隱蔽現場；文字冷靜、細節精準，習慣用具體畫面與事實代替直接評論。"},{"f":"顧玉玲記錄菲律賓移工在台生命故事並獲得台北文學年金的代表著作名稱為何？","b":"《我們：移動與勞動的生命記事》（2008年出版）。"},{"f":"顧玉玲前往越南等地追尋移工回鄉後生活的著作名稱為何？","b":"《回家》（2014年出版）。"},{"f":"顧玉玲曾以哪一篇報導文學作品榮獲第28屆時報文學獎報導文學類首獎？","b":"〈逃〉。"},{"f":"台灣政府正式公布《就業服務法》並正式開放外籍勞工來台的年份為何？","b":"1992 年（1989 年先以專案方式引進重大公共工程外勞）。"},{"f":"目前台灣引進的外籍移工主要來自哪四個東南亞國家？","b":"印尼、越南、菲律賓、泰國。"},{"f":"勞動部設立供移工諮詢與申訴的多語服務專線號碼為何？","b":"1955 勞工諮詢申訴專線。"},{"f":"課文第一部分開頭，作者如何透過「感官描寫」帶領讀者進入移工的生存空間？","b":"以「觸覺」開場，描寫陳舊克難、僅容一人攀爬的鐵扶梯，扶手上常能摸到鏽漬。"},{"f":"課文中移工宿舍內的人數與衛浴設備配置具體數字為何？","b":"住有 34 名移工，配置 3 間廁所（門壞很久未修）與 4 個蓮蓬頭。"},{"f":"移工宿舍環境中，為何陽光無法照進室內？","b":"因為塑膠衣櫥擋住了窗口，導致空間悶熱擁擠。"},{"f":"移工在向主管機關申訴資方拖欠薪資前，主動採取了什麼行動？","b":"蒐集打卡紀錄、薪資單等證據，並申請勞動檢查。"},{"f":"課文中，薪資單上蓋著 34 人的「紅色手印」具有什麼意象象徵？","b":"象徵勞動的代價與集體的證詞，紅色的手印視覺上宛如血跡。"},{"f":"課文中呈現移工主動蒐證申訴的過程，打破了社會大眾對移工的何種常見刻板印象？","b":"打破移工只是「被動受同情者」的印象，展現他們是有組織、懂依法爭取權利的「權利主體」。"},{"f":"勞檢員在檢查宿舍時發現的「逃生門」，門後連接的空間環境為何？","b":"一段寬一點六米、鋪著紅色地毯、亮著壁燈的樓梯。"},{"f":"鋪著紅地毯的一點六米寬樓梯上方，通往老闆的什麼空間？","b":"約十五坪的會客室（內有油畫、陶瓷、青花瓷與仿古木家具收藏）。"},{"f":"課文中資方老闆對於開工廠與個人品味發表了何種言論？","b":"主張「開工廠的人也是要有文化」。"},{"f":"文中「逃生門」的設置構成了什麼強烈的反諷？","b":"逃生門本應保障宿舍住戶生命安全，平時卻被鎖住且通往老闆私人會客室，顯示移工安全被忽視而資方權益被優先保障。"},{"f":"資方老闆自稱「有文化」與其工廠管理事實之間產生了何種反諷？","b":"老闆講究個人藝術收藏與文化面子，卻讓員工居住於極度擁擠的宿舍並拖欠薪資，呈現言行與人權落差的反諷。"},{"f":"面對移工的勞資申訴，資方老闆展現了何種心態？","b":"以「家長」自居，認為移工來台只是為了賺錢，並對移工依法申訴表達「失望」。"},{"f":"面對老闆的辯解，作者顧玉玲採取了怎樣的寫作策略？","b":"作者不加直接評論，原樣記錄老闆的話語，讓話語與拖欠薪資的客觀事實並陳，使落差自然形成反諷。"},{"f":"課文結尾處，移工們在紅地毯上做了什麼舉動？","b":"移工們在紅地毯上拍照，像走上星光大道的明星一樣。"},{"f":"結尾移工在紅地毯上拍照的情節，富含何種深層寓意？","b":"既展現移工在困境中的韌性與苦中作樂，也是無聲的反諷——他們只有在抗爭勞檢時才能踏上這道原本不屬於他們的豪華樓梯。"},{"f":"《一點六米寬的樓梯》最核心的寫作手法為何？","b":"空間對照（將移工的窄鐵梯/擁擠宿舍與老闆的一點六米紅毯寬梯/十五坪會客室並置）。"},{"f":"在空間對照中，移工的「鐵扶梯」與老闆的「一點六米寬樓梯」分別有何特徵對比？","b":"移工梯：陳舊晃動、滿是鏽漬、僅容一人；老闆梯：一點六米寬（可三人並肩）、鋪紅地毯、亮著壁燈。"},{"f":"在空間對照中，移工的「宿舍」與老闆的「會客室」在坪數與居住密度上有何對比？","b":"移工宿舍：34 人擠住、3 間廁所、衣櫥擋日光；老闆會客室：約十五坪大，僅供一人待客與擺放藝術收藏。"},{"f":"報導文學修辭原則中的「Show, don\u0027t tell（展示，而不是告訴）」在本文如何體現？","b":"作者不直接出言批評貧富差距，而是將兩種極端的空間客觀並排呈現，讓讀者自行感受其落差。"},{"f":"課文中「窄鐵梯」象徵著移工何種處境？","b":"象徵移工艱難、空間狹小且必須獨自默默承受的生存處境。"},{"f":"課文中「一點六米寬的樓梯」象徵著什麼？","b":"象徵資方與上層社會的寬裕、特權與資源，以及底層階級向上翻身的渴望與障礙。"},{"f":"課文中「紅地毯」在移工踏上去拍照時產生了何種修辭效果？","b":"紅地毯原象徵榮耀與尊貴身分，移工因勞檢抗爭踏上時形成強烈的「身分錯置反諷」。"},{"f":"作者在本文中採用的敘事視角及其效果為何？","b":"第一人稱「我」的在場觀察視角；因親歷現場而具高度真實感，同時保持情緒克制以確保敘述客觀。"},{"f":"《一點六米寬的樓梯》一文的核心主旨為何？","b":"透過窄鐵梯與紅毯寬梯的空間對照，揭露勞資權利落差，反諷資方包裝文化卻漠視人權，並肯定移工依法抗爭的勇氣。"},{"f":"關於報導文學的常見迷思：「報導文學不能有立場，必須像新聞一樣完全客觀。」此說法有何錯誤？","b":"報導文學必須以真實事實為基礎，但作者可以有明確的觀點與人文關懷，重點在於用事實與對照說話而非喊口號。"},{"f":"關於本文的常見迷思：「這篇文章只是在訴諸悲情、同情弱勢移工。」此說法忽略了什麼？","b":"忽略了移工主動蒐證、依法申訴、申請勞檢的自主行動力；本文將移工視為維護人權的行動主體而非僅是被同情對象。"},{"f":"關於樓梯的常見迷思：「一點六米寬的樓梯是移工宿舍日常使用的樓梯。」此說法錯在哪裡？","b":"移工日常走的是僅容一人的陳舊窄鐵梯；一點六米寬的紅毯樓梯位於逃生門後，通往老闆的會客室。"},{"f":"關於文本批判對象的常見迷思：「這篇文章只是在針對老闆個人品德進行痛罵。」正確的理解為何？","b":"作者呈現的是勞資雙方的結構性權力落差與制度問題，以及雇主將勞工視為「被照顧者」而非「權利主體」的家長心態。"},{"f":"為什麼作者在描寫宿舍時列出精確數字（34人、3間廁所、4個蓮蓬頭）比使用形容詞更有說服力？","b":"數字可被查證且客觀，能讓讀者自行算出擁擠程度，展現真實性並能與資方十五坪空間進行精確量化對照。"},{"f":"在描寫空間對照的寫作練習中，限制「不得出現直接評論句子」的目的為何？","b":"訓練學生運用「細節白描」與「客觀對照」，讓事實與畫面自己說話，達成不點破卻深具感染力的反諷效果。"}];
+/* NotebookLM 學習卡的數學式是 LaTeX，這裡轉成 Unicode 文字顯示。
+   下標（log₂、log_b a）與複雜的上標用標記 \u0001…\u0002（sub）、\u0003…\u0004（sup），顯示時由 cardHTML() 轉成 HTML。 */
+function tex2u(s){
+  const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','−':'⁻','-':'⁻','n':'ⁿ','x':'ˣ','m':'ᵐ','t':'ᵗ','a':'ᵃ','b':'ᵇ','k':'ᵏ','h':'ʰ','i':'ⁱ','u':'ᵘ','v':'ᵛ','y':'ʸ','p':'ᵖ'};
+  const supOK=t=>t.length<=2||/^[−\-+]?\d+$/.test(t);
+  const sup=t=>[...t].every(c=>SUP[c])&&supOK(t)?[...t].map(c=>SUP[c]).join(''):'\u0003'+t+'\u0004';
+  const simple=t=>/^[\w.]+$/.test(t);
+  return s.replace(/\$([^$]+)\$/g,(_,m)=>{
+    m=m.replace(/\\left|\\right/g,'').replace(/\\%/g,'%').replace(/\\mathbb\{R\}/g,'ℝ').replace(/\\mathbb\{Z\}/g,'ℤ')
+     .replace(/\\text\{([^{}]*)\}/g,'$1').replace(/\\Delta/g,'Δ').replace(/\\in\b/g,'∈').replace(/\}\\log/g,'} log').replace(/\\log/g,'log')
+     .replace(/\\neq/g,'≠').replace(/\\le(q)?/g,'≤').replace(/\\ge(q)?/g,'≥').replace(/\\times/g,'×').replace(/\\div/g,'÷')
+     .replace(/\\cdot/g,'·').replace(/\\implies/g,'⇒').replace(/\\Rightarrow/g,'⇒').replace(/\\to/g,'→').replace(/\\infty/g,'∞')
+     .replace(/\\approx/g,'≈').replace(/\\pm/g,'±').replace(/\\,|\\;|\\ /g,' ').replace(/-/g,'−');
+    for(let k=0;k<12;k++){const o=m;
+      m=m.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(_,a,b)=>(simple(a)?a:'('+a+')')+'/'+(simple(b)?b:'('+b+')'))
+         .replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,(_,n,x)=>[...n].map(c=>SUP[c]||c).join('')+'√'+(simple(x)?x:'('+x+')'))
+         .replace(/\\sqrt\{([^{}]*)\}/g,(_,x)=>'√'+(simple(x)?x:'('+x+')'))
+         .replace(/_\{([^{}]*)\}/g,'\u0001$1\u0002').replace(/_([0-9A-Za-z])/g,'\u0001$1\u0002')
+         .replace(/\^\{([^{}]*)\}/g,(_,t)=>sup(t)).replace(/\^([0-9a-z+−])/g,(_,c)=>SUP[c]||'^'+c);
+      if(m===o)break;}
+    return m.replace(/[{}]/g,'').replace(/\\/g,'');
+  });
+}
+/* 先跳脫 HTML（卡片裡有 1 < x < 5 這種字），再把標記換成 <sub>/<sup> */
+const cardHTML=s=>{const d=document.createElement('div');d.textContent=s;
+  return d.innerHTML.replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>').replace(/\u0003/g,'<sup class="ex">').replace(/\u0004/g,'</sup>');};
+const CARDS=CARDS_RAW.map(c=>({f:tex2u(c.f),b:tex2u(c.b)}));
+(function(){
+  const KEY='chi3-l9-cards';let mark={};try{mark=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){mark={};}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mark));}catch(e){}};
+  let order=CARDS.map((_,i)=>i),filter='all',pos=0;
+  const fc=$('#fc');
+  const list=()=>filter==='all'?order:order.filter(i=>mark[i]!=='know');
+  function show(){
+    const L=list();
+    if(!CARDS.length){$('#fcFront').textContent='（學習卡資料尚未載入）';$('#fcStat').textContent='';return;}
+    if(!L.length){$('#fcFront').textContent='🎉 全部都會了！按「清除標記」或切回「全部」再練一次。';$('#fcBack').textContent='';fc.classList.remove('flip');statLine();return;}
+    pos=(pos+L.length)%L.length;const i=L[pos],c=CARDS[i];fc.classList.remove('flip');
+    const tag=`第 ${pos+1} / ${L.length} 張`+(mark[i]==='know'?'　✔ 會了':mark[i]==='again'?'　↻ 再複習':'');
+    $('#fcFront').innerHTML=cardHTML(c.f);$('#fcBack').innerHTML=cardHTML(c.b);$('#fcTagF').textContent=tag;$('#fcTagB').textContent=tag+'　答案';statLine();
+  }
+  function statLine(){const k=Object.values(mark).filter(v=>v==='know').length,a=Object.values(mark).filter(v=>v==='again').length;
+    $('#fcStat').textContent=`共 ${CARDS.length} 張｜我會了 ${k}｜再複習 ${a}｜未標記 ${CARDS.length-k-a}`;}
+  const flip=()=>fc.classList.toggle('flip');
+  fc.onclick=flip;$('#fcFlip').onclick=flip;
+  $('#fcPrev').onclick=()=>{pos--;show();};$('#fcNext').onclick=()=>{pos++;show();};
+  $('#fcShuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;show();};
+  const setMark=v=>{const L=list();if(!L.length)return;mark[L[pos]]=v;save();if(filter==='todo'&&v==='know'){show();}else{pos++;show();}};
+  $('#fcKnow').onclick=()=>setMark('know');$('#fcAgain').onclick=()=>setMark('again');
+  $('#fcReset').onclick=()=>{mark={};save();pos=0;show();};
+  segTabs($('#fcFilter'),b=>{filter=b.dataset.f;pos=0;show();});
+  fc.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){flip();e.preventDefault();}if(e.key==='ArrowRight'){pos++;show();}if(e.key==='ArrowLeft'){pos--;show();}});
+  show();
+})();
+
+/* ================= Tools panel ================= */
+(function(){
+  const tools=$('#tools'),head=$('#toolsHead');
+  /* 收合／展開：收合時只剩左側圖示列，頁面內容自動讓位（body.tools-min） */
+  const MINKEY='lesson-tools-min';
+  function setMin(m){tools.classList.toggle('min',m);document.body.classList.toggle('tools-min',m);
+    const b=$('#toolsMin');b.textContent=m?'»':'«';b.title=m?'展開教學工具':'收合成工具列';
+    try{localStorage.setItem(MINKEY,m?'1':'0');}catch(e){}}
+  let saved=null;try{saved=localStorage.getItem(MINKEY);}catch(e){}
+  setMin(saved!==null?saved==='1':innerWidth<900);
+  $$('.tool-tabs button').forEach(b=>b.onclick=()=>{$$('.tool-tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tool-pane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(tools.classList.contains('min'))setMin(false);});
+  $('#toolsMin').onclick=e=>{e.stopPropagation();setMin(!tools.classList.contains('min'));};
+
+  /* big overlay */
+  const big=$('#bigShow');let bigMode=null;
+  big.onclick=()=>{big.classList.remove('on','alarm');bigMode=null;};
+  function showBig(text,sub,mode){$('#bigNum').textContent=text;$('#bigSub').textContent=sub;big.classList.add('on');bigMode=mode;}
+
+  /* audio */
+  let ac=null;function beep(times=3){if(!$('#tSound').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<times;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(ac.destination);
+      const t0=ac.currentTime+i*0.45;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.4,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.35);o.start(t0);o.stop(t0+0.4);}}catch(e){}}
+
+  /* lottery */
+  let drawn=[],rolling=false;
+  function pool(){const a=+$('#lotFrom').value,b=+$('#lotTo').value,lo=Math.min(a,b),hi=Math.max(a,b);const arr=[];for(let i=lo;i<=hi;i++)if(!$('#lotNoRep').checked||!drawn.includes(i))arr.push(i);return arr;}
+  function hist(){$('#lotHist').innerHTML=drawn.map(n=>`<span>${n}</span>`).join('');$('#lotInfo').textContent=`已抽 ${drawn.length} 位，剩 ${pool().length} 位可抽`;}
+  $('#lotGo').onclick=()=>{if(rolling)return;const p=pool();if(!p.length){$('#lotNum').textContent='抽完';return;}
+    rolling=true;const num=$('#lotNum');const t0=performance.now();
+    const tick=()=>{num.textContent=p[Math.floor(Math.random()*p.length)];if(performance.now()-t0<1300){setTimeout(tick,60+(performance.now()-t0)/12);}
+      else{const pick=p[Math.floor(Math.random()*p.length)];num.textContent=pick;drawn.push(pick);hist();rolling=false;beep(1);
+        if($('#lotBig').checked)showBig(pick,'抽中座號 · 點任意處關閉','lot');}};
+    tick();};
+  $('#lotReset').onclick=()=>{drawn=[];$('#lotNum').textContent='?';hist();};
+  ['lotFrom','lotTo','lotNoRep'].forEach(id=>$('#'+id).onchange=hist);hist();
+
+  /* timer */
+  let total=180,remain=180000,endAt=0,running=false,iv=null;
+  const disp=$('#tDisp'),startBtn=$('#tStart');
+  const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+  function render(){disp.textContent=fmt(remain);if(bigMode==='timer')$('#bigNum').textContent=fmt(remain);}
+  function stop(){running=false;clearInterval(iv);startBtn.textContent=remain>0?'▶ 繼續':'▶ 開始';startBtn.classList.remove('stop');}
+  function set(sec){stop();total=Math.max(0,sec);remain=total*1000;disp.classList.remove('alarm');big.classList.remove('alarm');startBtn.textContent='▶ 開始';render();}
+  startBtn.onclick=()=>{if(running){remain=Math.max(0,endAt-Date.now());stop();render();return;}
+    if(remain<=0)remain=total*1000;if(remain<=0)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+    disp.classList.remove('alarm');big.classList.remove('alarm');
+    running=true;endAt=Date.now()+remain;startBtn.textContent='⏸ 暫停';startBtn.classList.add('stop');
+    iv=setInterval(()=>{remain=Math.max(0,endAt-Date.now());render();if(remain<=0){stop();disp.classList.add('alarm');if(bigMode==='timer'){big.classList.add('alarm');$('#bigSub').textContent='時間到！點任意處關閉';}beep(4);}},200);};
+  $('#tReset').onclick=()=>set(total);
+  $$('[data-s]').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const cur=running?Math.max(0,endAt-Date.now()):remain;const nv=Math.max(0,cur+(+b.dataset.d)*1000);
+    if(running){endAt=Date.now()+nv;remain=nv;}else{remain=nv;total=Math.ceil(nv/1000);}disp.classList.remove('alarm');render();});
+  $('#tBig').onclick=()=>showBig(fmt(remain),running?'計時中 · 點任意處關閉':'點任意處關閉','timer');
+
+  /* pen */
+  const cv=$('#ink'),ctx=cv.getContext('2d');let strokes=[],cur=null,active=false,color='#ff5a5a',mode='pen';
+  const COLORS=['#ff5a5a','#ffd84d','#36e0ff','#3ee08f','#ffffff','#000000'];
+  $('#penColors').innerHTML=COLORS.map((c,i)=>`<button class="sw ${i?'':'on'}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('');
+  $$('#penColors .sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;$$('#penColors .sw').forEach(x=>x.classList.toggle('on',x===b));if(mode==='er')setMode('pen');});
+  function setMode(m){mode=m;$$('#penModes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));}
+  $$('#penModes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);redraw();}
+  function redraw(){ctx.clearRect(0,0,innerWidth,innerHeight);const sx=scrollX,sy=scrollY;
+    for(const s of strokes){if(s.pts.length<1)continue;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.globalCompositeOperation=s.mode==='er'?'destination-out':'source-over';ctx.globalAlpha=s.mode==='hl'?0.35:1;
+      ctx.strokeStyle=s.color;ctx.lineWidth=s.mode==='hl'?s.size*3:(s.mode==='er'?s.size*4:s.size);
+      ctx.beginPath();ctx.moveTo(s.pts[0][0]-sx,s.pts[0][1]-sy);for(const p of s.pts)ctx.lineTo(p[0]-sx,p[1]-sy);if(s.pts.length===1)ctx.lineTo(s.pts[0][0]-sx+0.1,s.pts[0][1]-sy);ctx.stroke();ctx.restore();}}
+  let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;redraw();});};
+  addEventListener('resize',size);addEventListener('scroll',()=>{if(strokes.length)sched();},{passive:true});
+  cv.addEventListener('pointerdown',e=>{if(!active)return;cv.setPointerCapture(e.pointerId);cur={mode,color,size:+$('#penSize').value,pts:[[e.clientX+scrollX,e.clientY+scrollY]]};strokes.push(cur);sched();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push([e.clientX+scrollX,e.clientY+scrollY]);sched();});
+  const end=()=>{cur=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{scrollBy(0,e.deltaY);},{passive:true});
+  function setActive(on){active=on;cv.classList.toggle('active',on);document.body.classList.toggle('inking',on);
+    const b=$('#penToggle');b.textContent=on?'⏹ 結束畫筆':'✏️ 開始畫筆';b.classList.toggle('stop',on);}
+  $('#penToggle').onclick=()=>setActive(!active);
+  $('#penUndo').onclick=()=>{strokes.pop();redraw();};
+  $('#penClear').onclick=()=>{strokes=[];redraw();};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)setActive(false);lb.classList.remove('on');big.classList.remove('on','alarm');bigMode=null;}
+    if((e.ctrlKey||e.metaKey)&&e.key==='z'&&active){strokes.pop();redraw();e.preventDefault();}});
+  size();
+})();
+
+/* ================= Superscript exponents =================
+   把文字裡的 a^(m/n)、2^√2、2^1.41 自動改成真正的上標（HTML 用 <sup>，SVG 用縮小上移的 tspan）。
+   互動圖形每次重畫的文字也會被 MutationObserver 自動轉換。 */
+(function(){
+  const RE=/\^(\((?:[^()]|\([^()]*\))*\)|√?[0-9A-Za-z.]+)/g;
+  const SVGNS='http://www.w3.org/2000/svg';
+  function fix(t){
+    const s=t.nodeValue,p=t.parentNode;if(!s||s.indexOf('^')<0||!p)return;
+    if(p.closest&&p.closest('script,style,textarea,title'))return;
+    const svg=p instanceof SVGElement;const frag=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;
+    const plain=x=>{if(!x)return;if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.textContent=x;frag.appendChild(ts);}else frag.appendChild(document.createTextNode(x));};
+    while((m=RE.exec(s))){
+      plain(s.slice(last,m.index));
+      let e=m[1];if(e[0]==='('&&e[e.length-1]===')')e=e.slice(1,-1);
+      if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.setAttribute('baseline-shift','super');ts.setAttribute('font-size','72%');ts.textContent=e;frag.appendChild(ts);}
+      else{const su=document.createElement('sup');su.className='ex';su.textContent=e;frag.appendChild(su);}
+      last=RE.lastIndex;}
+    if(!last)return;plain(s.slice(last));p.replaceChild(frag,t);
+  }
+  function scan(root){
+    if(root.nodeType===3){fix(root);return;}
+    if(root.nodeType!==1)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf('^')>=0?1:3});
+    const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver(ms=>ms.forEach(mu=>{if(mu.type==='characterData')fix(mu.target);else mu.addedNodes.forEach(scan);}))
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+
+/* nav highlight */
+(function(){const links=$$('nav.top a');const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+  $$('.unit').forEach(s=>io.observe(s));})();
+</script>
+</body>
+</html>
