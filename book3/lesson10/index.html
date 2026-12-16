@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>草莓與灰燼——加害者的日常｜高中國文第三冊第十課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06142b; --panel:#0b2147; --panel2:#0f2c5c; --line:rgba(120,190,255,.18);
+  --ink:#e8f1ff; --mute:#9fb6d9; --cyan:#36e0ff; --yellow:#ffd84d; --pink:#ff7aa8;
+  --orange:#ff9f43; --green:#3ee08f; --red:#ff5a5a; --radius:16px;
+  --tools-w:250px; --rail-w:60px; --side:var(--tools-w);
+}
+body.tools-min{--side:var(--rail-w)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(80,150,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(80,150,255,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6;
+  padding-left:var(--side); transition:padding-left .2s;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+
+/* ---------- Hero & nav ---------- */
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/slides/slide01.jpg) 100% 0%/max(300%,1200px) auto;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 75%);mask-image:linear-gradient(180deg,#000 45%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,43,.1),rgba(6,20,43,.95))}
+.hero-in{position:relative;z-index:1;padding:40px 24px 28px;max-width:1200px;width:100%;margin:0 auto}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:14px}
+.hero h1{margin:6px 0 4px;font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 24px rgba(54,224,255,.35)}
+.hero p{margin:0;color:var(--mute);font-size:17px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,20,43,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap}
+nav.top a{color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;background:var(--panel)}
+nav.top a:hover,nav.top a.on{border-color:var(--cyan);color:var(--cyan)}
+nav.top a b{color:var(--yellow);margin-right:6px}
+@media(max-width:700px){nav.top .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px}nav.top .in::-webkit-scrollbar{display:none}nav.top a{white-space:nowrap}main{padding:8px 16px 80px}}
+
+main{max-width:1200px;margin:0 auto;padding:8px 24px 80px}
+
+/* ---------- Units ---------- */
+.unit{scroll-margin-top:64px;padding:36px 0 12px;border-bottom:1px dashed var(--line)}
+.unit-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.tag{flex:none;font-weight:900;font-size:22px;color:#06142b;background:var(--yellow);border-radius:12px;padding:6px 12px;box-shadow:0 0 18px rgba(255,216,77,.35)}
+.unit-head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.25}
+.unit-head ul{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.unit-head li{margin:2px 0}
+.grid-a{display:grid;grid-template-columns:3fr 1fr;gap:18px;align-items:start}
+.grid-b{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.grid-a,.grid-b{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--cyan);display:flex;align-items:center;gap:8px;letter-spacing:.05em}
+.card h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#06142b;font-size:13px;font-weight:900}
+
+/* ---------- Carousel ---------- */
+.carousel{outline:none}
+.car-stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y}
+.car-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
+.car-stage img.on{opacity:1}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:none;border-radius:10px;background:rgba(6,20,43,.6);font-size:34px;line-height:1;opacity:.75}
+.car-btn:hover{opacity:1;background:rgba(54,224,255,.35)}
+.car-btn.prev{left:8px}.car-btn.next{right:8px}
+.car-fs{position:absolute;top:8px;right:8px;border:none;border-radius:8px;background:rgba(6,20,43,.6);padding:4px 10px;font-size:18px}
+.car-stage:fullscreen{border-radius:0}
+.car-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:none;background:rgba(159,182,217,.35);padding:0}
+.dot.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.count{color:var(--mute);font-size:14px}
+
+/* ---------- Infographic crop ---------- */
+.info-crop{width:100%;border-radius:12px;background-repeat:no-repeat;cursor:zoom-in;border:1px solid var(--line);background-color:#f6f3ec;transition:transform .2s}
+.info-crop:hover{transform:scale(1.02)}
+.cap{color:var(--mute);font-size:13px;margin-top:6px;text-align:center}
+
+/* ---------- Interactive ---------- */
+.viz svg{width:100%;height:auto;display:block;background:rgba(3,12,28,.55);border-radius:12px;border:1px solid var(--line);touch-action:none}
+.viz .lbl{fill:var(--ink);font-size:15px;font-weight:700;paint-order:stroke;stroke:#06142b;stroke-width:4px}
+.viz .sm{font-size:13px;font-weight:500}
+sup.ex{font-size:.72em;line-height:0;position:relative;top:-.05em;margin-left:.04em;font-weight:inherit}
+.handle{cursor:grab;fill:#fff;stroke:var(--cyan);stroke-width:3}
+.handle:hover{fill:var(--cyan)}
+.readout{margin-top:10px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px}
+.readout .big{font-size:20px;font-weight:700}
+.y{color:var(--yellow)}.c{color:var(--cyan)}.p{color:var(--pink)}.o{color:var(--orange)}.g{color:var(--green)}.r{color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button,.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;font-size:14px}
+.seg button.on,.btn.pri{background:var(--cyan);color:#06142b;border-color:var(--cyan);font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl input[type=range]{accent-color:var(--cyan);width:150px;vertical-align:middle}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+
+/* ---------- Quiz ---------- */
+.q{padding:10px 0;border-bottom:1px dashed var(--line)}
+.qt{margin:0 0 8px;font-size:16px}
+.qt b{color:var(--yellow);margin-right:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:7px 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+.opt span{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--panel2);font-size:12px;font-weight:700}
+.opt:hover{border-color:var(--cyan)}
+.answered .opt{cursor:default}
+.opt.right{border-color:var(--green);background:rgba(62,224,143,.18)}
+.opt.wrong{border-color:var(--red);background:rgba(255,90,90,.18)}
+.exp{margin:6px 0 0;font-size:14px;display:none}
+.exp.ok{display:block;color:var(--green)}.exp.no{display:block;color:#ffb3b3}
+.q-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.score{font-weight:700;color:var(--yellow)}
+
+/* ---------- YouTube ---------- */
+.yt-player{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.yt-player iframe{width:100%;height:100%;border:0;display:block}
+.yt-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.yt-bar a{color:var(--cyan);font-size:14px}
+
+/* ---------- Review ---------- */
+.review-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+.full-info{width:100%;border-radius:12px;cursor:zoom-in;display:block}
+video{width:100%;border-radius:12px;background:#000;display:block}
+
+/* ---------- Lightbox / big overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(2,8,20,.88);display:none;place-items:center;padding:20px}
+.overlay.on{display:grid}
+.overlay img{max-width:96vw;max-height:94vh;border-radius:10px}
+#bigShow .bignum{font-size:min(38vw,60vh);font-weight:900;line-height:1;color:var(--yellow);text-shadow:0 0 60px rgba(255,216,77,.5);font-variant-numeric:tabular-nums}
+#bigShow .bigsub{text-align:center;color:var(--mute);font-size:22px;margin-top:10px}
+#bigShow.alarm .bignum{color:var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- Tools panel ---------- */
+/* 左側直式工具列：固定在左邊、整個高度；頁面內容用 body 的 padding-left 讓位，所以不會被遮住。
+   收合時變成 60px 寬的圖示列（body.tools-min）。 */
+.tools{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:1000;background:rgba(11,33,71,.98);border-right:1px solid rgba(54,224,255,.45);box-shadow:4px 0 24px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:width .2s}
+.tools-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;background:linear-gradient(180deg,#123a78,#0e2d5f);user-select:none;font-weight:700;white-space:nowrap}
+.tools-head button{border:none;background:rgba(255,255,255,.14);border-radius:8px;width:34px;height:30px;font-size:16px;flex:none}
+.tools-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px}
+.tool-tabs{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px}
+.tool-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:15px;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap}
+.tool-tabs i{font-style:normal;font-size:20px;line-height:1}
+.tool-tabs button.on{background:var(--cyan);color:#06142b;font-weight:700;border-color:var(--cyan)}
+.tools.min .tools-head{justify-content:center;padding:12px 0}
+.tools.min .tools-head .lbl,.tools.min .tool-tabs span,.tools.min .tool-pane{display:none!important}
+.tools.min .tools-body{padding:10px 8px}
+.tools.min .tool-tabs button{justify-content:center;padding:10px 0}
+.tool-pane{display:none}.tool-pane.on{display:block}
+.trow{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.trow input[type=number]{width:70px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#06142b;color:var(--ink)}
+.tbtn{flex:1;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 4px;font-size:14px}
+.tbtn.on{border-color:var(--cyan);color:var(--cyan)}
+.tbig{width:100%;border:none;border-radius:12px;padding:10px;font-size:17px;font-weight:900;background:linear-gradient(90deg,var(--yellow),#ffb84d);color:#06142b;margin:6px 0}
+.tbig.stop{background:linear-gradient(90deg,var(--pink),var(--red));color:#fff}
+.lot-num{text-align:center;font-size:72px;font-weight:900;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums;min-height:80px}
+.lot-hist{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;font-size:13px}
+.lot-hist span{background:var(--panel2);border-radius:6px;padding:1px 7px}
+.lot-info{font-size:13px;color:var(--mute)}
+.chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.timer-disp{text-align:center;font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--cyan);line-height:1.15}
+.timer-disp.alarm{color:var(--red);animation:blink .5s steps(2) infinite}
+.swatches{display:flex;gap:8px;margin:8px 0}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+#ink{position:fixed;inset:0;z-index:900;pointer-events:none}
+#ink.active{pointer-events:auto;cursor:crosshair}
+body.inking .tools{box-shadow:inset 0 0 0 3px var(--pink),4px 0 24px rgba(0,0,0,.35)}
+@media(max-width:700px){:root{--tools-w:210px;--rail-w:52px}}
+.info-strip{margin-bottom:18px}
+.stack{display:grid;gap:18px;align-content:start}
+.info-strip .info-crop{max-width:1100px;margin:0 auto}
+/* ---------- Mind map ---------- */
+.mm-root{text-align:center;margin:0 auto 16px;max-width:420px;padding:12px 18px;border-radius:14px;background:linear-gradient(90deg,#36e0ff,#7aa8ff);color:#06142b;font-weight:900;font-size:22px;box-shadow:0 0 24px rgba(54,224,255,.35)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.mm-br{border:1px solid var(--line);border-top:4px solid var(--bc);border-radius:14px;background:rgba(3,12,28,.5);padding:10px 12px}
+.mm-br h4{margin:0 0 8px;color:var(--bc);font-size:17px}
+.mm-br details{margin:6px 0;border-left:2px solid var(--bc);padding-left:10px}
+.mm-br summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+.mm-br summary::-webkit-details-marker{display:none}
+.mm-br summary::before{content:'▸ ';color:var(--bc)}
+.mm-br details[open]>summary::before{content:'▾ '}
+.mm-leaf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.mm-leaf span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+/* ---------- Flashcards ---------- */
+.fc-wrap{max-width:760px;margin:0 auto}
+.fc{perspective:1200px;cursor:pointer;height:280px;outline:none}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:24px 28px;text-align:center;font-size:clamp(18px,2.6vw,26px);font-weight:700;line-height:1.5;overflow:auto}
+.fc-front{background:linear-gradient(160deg,#123a78,#0b2147);border:2px solid var(--cyan)}
+.fc-back{background:linear-gradient(160deg,#1b4d3a,#0b2a24);border:2px solid var(--green);transform:rotateY(180deg);font-weight:500}
+.fc-tag{position:absolute;top:10px;left:14px;font-size:13px;color:var(--mute);font-weight:500}
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.fc-stat{color:var(--mute);font-size:14px;text-align:center;margin-top:8px}
+@media(max-width:700px){.fc{height:320px}}
+
+
+/* ---------- 國文第十課專用 ---------- */
+.tag{background:#ff6b81;box-shadow:0 0 18px rgba(255,107,129,.35)}
+.viz svg .zone{cursor:pointer;transition:filter .2s}
+.viz svg .zone:hover{filter:brightness(1.25)}
+.viz svg .hl{filter:drop-shadow(0 0 6px #ffd84d) drop-shadow(0 0 2px #ffd84d)}
+.viz svg .dim{opacity:.35}
+.tour-step{display:grid;gap:4px}
+.tour-step .ttl{font-size:19px;font-weight:900;color:var(--yellow)}
+.tour-step .row{font-size:15px}
+.tour-step .row b{display:inline-block;min-width:3.6em;color:var(--cyan)}
+.sorter{display:grid;gap:8px}
+.sort-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(3,12,28,.5);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sort-item .st{flex:1 1 220px;font-size:15px}
+.sort-item .sb{display:flex;gap:6px;flex-wrap:wrap}
+.sort-item .sb button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:13px}
+.sort-item.ok{border-color:var(--green);background:rgba(62,224,143,.12)}
+.sort-item.no{border-color:var(--red);background:rgba(255,90,90,.12)}
+.sort-item .fb{flex-basis:100%;font-size:13px;color:var(--mute);display:none}
+.sort-item.ok .fb,.sort-item.no .fb{display:block}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pairs .col h4{margin:0;font-size:14px;text-align:center;padding:4px;border-radius:8px}
+.pairs .col.cl h4{background:#8d2a3c}.pairs .col.cr h4{background:#4a5568}
+.pi{border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:8px 10px;font-size:14px;text-align:left}
+.pi.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,216,77,.4)}
+.pi.done{border-color:var(--green);background:rgba(62,224,143,.14);cursor:default}
+.pi.bad{animation:shake .35s}
+.pi .pn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#06142b;font-size:12px;font-weight:900;margin-right:6px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.imgc{border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:12px;padding:10px;text-align:center;min-height:150px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.imgc .ic{font-size:34px;line-height:1}
+.imgc .nm{font-weight:900;color:var(--yellow)}
+.imgc .lit,.imgc .sym{font-size:13px}
+.imgc .sym{display:none;color:var(--green)}
+.imgc.open{border-color:var(--green)}
+.imgc.open .sym{display:block}
+.imgc.open .lit{color:var(--mute)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;background:rgba(3,12,28,.55);border:1px dashed var(--line);border-radius:10px;padding:8px}
+.chain .lk{background:#1b4d3a;border:1px solid var(--green);border-radius:8px;padding:4px 10px;font-size:14px}
+.chain .ar{color:var(--mute)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pool button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;font-size:15px}
+.pool button.bad{animation:shake .35s;border-color:var(--red)}
+.roles{display:grid;gap:10px}
+.role-card{background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.role-card .who{font-size:20px;font-weight:900}
+.role-card p{margin:6px 0 0}
+.role-card .q{color:var(--yellow)}
+textarea.wr{width:100%;min-height:150px;border-radius:10px;border:1px solid var(--line);background:#06142b;color:var(--ink);padding:10px;font:inherit;font-size:16px;line-height:1.7;resize:vertical}
+.wr-out mark{background:rgba(255,90,90,.35);color:inherit;border-radius:4px;padding:0 2px}
+.wr-out mark.sw2{background:rgba(54,224,255,.3)}
+.wr-preview{margin-top:8px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.8;min-height:2em;white-space:pre-wrap}
+.yt-wait{aspect-ratio:16/9;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;background:rgba(3,12,28,.5)}
+.note{font-size:13px;color:var(--mute);border-left:3px solid #ff6b81;padding:4px 10px;margin:0 0 14px;background:rgba(255,107,129,.06);border-radius:0 8px 8px 0}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),var(--dy));opacity:.85}}
+.ash{animation:fall 3.2s linear infinite}
+.grid-b>*,.review-grid>*{min-width:0}
+@media(max-width:700px){.imgs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.pairs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">高中國文 第三冊（翰林版）· 第十課</div>
+    <h1>草莓與灰燼——加害者的日常</h1>
+    <p>房慧真 · 紀實文學 ｜ 一 題解與作者 ｜ 二 圍牆兩側 ｜ 三 寫作手法 ｜ 四 主旨與思辨</p>
+  </div>
+</header>
+
+<nav class="top"><div class="in">
+  <a href="../" title="回到第三冊目錄"><b>⌂</b>第三冊</a>
+  <a href="#s1"><b>一</b>題解與作者</a>
+  <a href="#s2"><b>二</b>圍牆兩側</a>
+  <a href="#s3"><b>三</b>寫作手法</a>
+  <a href="#s4"><b>四</b>主旨與思辨</a>
+  <a href="#mind"><b>🧠</b>心智圖</a>
+  <a href="#cards"><b>🃏</b>學習卡</a>
+  <a href="#review"><b>★</b>總複習</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 一 ================= -->
+<section class="unit" id="s1">
+  <div class="unit-head"><span class="tag">一</span><div>
+    <h2>題解與作者：草莓、灰燼與「日常」</h2>
+    <ul><li>紀實文學＝真實史料＋文學筆法：事實是真的，寫法是文學的</li><li>房慧真曾任《壹週刊》《報導者》記者，主張冷靜「凝視」、不煽情控訴；〈草莓與灰燼〉獲 2016 年度散文獎</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s1" role="img" aria-label="資訊圖表：紀實文學與作者"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v1tabs"><button class="on" data-m="title">篇名解碼</button><button data-m="sort">紀實還是虛構？</button></div>
+      <div id="v1title">
+        <p class="hint" style="margin:0 0 8px">先請學生猜猜每個詞「字面上」是什麼，再點卡片看它在本文「代表」什麼。</p>
+        <div class="imgs" id="v1cards"></div>
+        <div class="ctrl"><button class="btn" id="v1openAll">全部翻開</button><button class="btn" id="v1closeAll">全部蓋上</button></div>
+        <div class="readout">作者自述：她想知道大屠殺時期加害者的「日常」是什麼——<b class="y">那比「邪惡」本身更吸引她</b>。</div>
+      </div>
+      <div id="v1sort" hidden>
+        <p class="hint" style="margin:0 0 8px">寫一篇以奧斯威辛為題的紀實文學，下面哪些做法可以、哪些不可以？</p>
+        <div class="sorter" id="v1list"></div>
+        <div class="ctrl"><span class="score" id="v1score"></span><button class="btn" id="v1again">重新作答</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="2,3"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 二 ================= -->
+<section class="unit" id="s2">
+  <div class="unit-head"><span class="tag">二</span><div>
+    <h2>歷史背景與課文精讀：圍牆兩側</h2>
+    <ul><li>奧斯威辛指揮官魯道夫．霍斯一家住在緊鄰集中營圍牆的別墅：玫瑰、池塘、草莓園，勞力來自牆外的囚犯</li><li>祖母叮嚀「草莓一定要洗乾淨」——因為焚化爐的灰落在草莓上；結尾把灰燼倒帶，回到「一個完整的人」</li></ul>
+  </div></div>
+  <p class="note">課文情節依公開資料整理，細節（人名、數字、順序）請以課本原文為準。</p>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s2" role="img" aria-label="資訊圖表：草莓與灰燼的對照" style="max-width:640px;margin:0 auto"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：圍牆兩側</h3>
+      <div class="seg" id="v2steps"><button data-k="0" class="on">① 庭院的日常</button><button data-k="1">② 草莓要洗乾淨</button><button data-k="2">③ 慈愛與罪愆</button><button data-k="3">④ 高官的家常</button><button data-k="4">⑤ 倒帶</button></div>
+      <svg id="v2" viewBox="0 0 520 340"></svg>
+      <div class="ctrl"><button class="btn" id="v2prev">‹ 上一段</button><button class="btn pri" id="v2next">下一段 ›</button><span class="hint" style="margin:0">也可以直接點圖上的位置</span></div>
+      <div class="readout" id="v2out"></div>
+      <p class="hint">示意圖：為教學而簡化，不是依史實比例繪製；不呈現任何血腥畫面。</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="4,5,6"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 三 ================= -->
+<section class="unit" id="s3">
+  <div class="unit-head"><span class="tag">三</span><div>
+    <h2>寫作手法：對比並置、蒙太奇、象徵、倒敘鏈</h2>
+    <ul><li>蒙太奇：把庭院下午茶與焚化爐黑煙交替剪接，讓「慈愛」與「罪愆」同時出現在同一個人身上</li><li>草莓與灰燼既是對比，也是共生；結尾倒帶，把灰燼一步步還原成人</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s3" role="img" aria-label="資訊圖表：倒帶鏈"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v3tabs"><button class="on" data-m="pair">蒙太奇配對</button><button data-m="img">意象解碼</button><button data-m="chain">倒帶接力</button></div>
+      <div id="v3pair">
+        <p class="hint" style="margin:0 0 8px">先點左邊「草莓」一側的畫面，再點右邊和它剪接在一起的「灰燼」一側畫面。</p>
+        <div class="pairs"><div class="col cl"><h4>🍓 草莓：加害者的日常</h4><div id="v3L" class="col"></div></div><div class="col cr"><h4>⚱️ 灰燼：受害者的處境</h4><div id="v3R" class="col"></div></div></div>
+        <div class="readout" id="v3pout"></div>
+        <div class="ctrl"><button class="btn" id="v3preset">重新配對</button></div>
+      </div>
+      <div id="v3img" hidden>
+        <p class="hint" style="margin:0 0 8px">先說說每個意象「字面上」是什麼，再點卡片看它「象徵」什麼。</p>
+        <div class="imgs" id="v3cards"></div>
+        <div class="ctrl"><button class="btn" id="v3openAll">全部翻開</button><button class="btn" id="v3closeAll">全部蓋上</button></div>
+      </div>
+      <div id="v3chain" hidden>
+        <p class="hint" style="margin:0 0 8px">像電影高速倒帶：從草莓上的灰燼開始，依序點出「往回推」的每一站，直到回到一個完整的人。</p>
+        <div class="chain" id="v3done"></div>
+        <div class="pool" id="v3pool"></div>
+        <div class="readout" id="v3cout"></div>
+        <div class="ctrl"><button class="btn" id="v3reset">重新開始</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="7,8"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 四 ================= -->
+<section class="unit" id="s4">
+  <div class="unit-head"><span class="tag">四</span><div>
+    <h2>主旨與思辨：惡藏在平凡的日常裡</h2>
+    <ul><li>主旨：並置加害者的溫馨生活與受害者化為灰燼的命運，揭示惡藏在日常與服從之中（鄂蘭「平庸之惡」），並為受害者找回尊嚴</li><li>對讀者的提問：我們是否也在安穩的日子裡「洗去他人如洗去灰」？好心鄰居提醒我們：人可以選擇</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s4" role="img" aria-label="資訊圖表：核心主旨"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v4tabs"><button class="on" data-m="role">站在誰的位置？</button><button data-m="write">寫作練習：同時發生的兩個畫面</button></div>
+      <div id="v4role">
+        <div class="seg" id="v4who"></div>
+        <div class="roles" id="v4card"></div>
+        <p class="hint">分組討論：每組抽一個角色，用「我站在＿＿＿，看見那顆草莓時想到……」說一句話，再比較不同位置的看法。</p>
+      </div>
+      <div id="v4write" hidden>
+        <p class="hint" style="margin:0 0 8px">用蒙太奇手法寫約 200 字：一邊是平凡的日常，一邊是同一時間別處正在發生的事，用「同一時間」「此刻」「與此同時」切換鏡頭，<b>不要出現直接評論的句子</b>。下方會即時標出評論字眼（紅）與切換鏡頭的詞（藍）。</p>
+        <textarea class="wr" id="v4txt" placeholder="例：早上七點，我把便當放進書包……"></textarea>
+        <div class="ctrl"><button class="btn" id="v4demo">放一段示範</button><button class="btn" id="v4clear">清空</button></div>
+        <div class="readout" id="v4out"></div>
+        <div class="wr-preview wr-out" id="v4prev"></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="9,10,11"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s4"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Mind map ================= -->
+<section class="unit" id="mind">
+  <div class="unit-head"><span class="tag">🧠</span><div>
+    <h2>本課心智圖</h2>
+    <ul><li>依備課內容整理的概念架構：點小標題可展開或收合</li><li>上課可先全部收合，請學生猜每個分支下面有什麼，再逐一打開</li></ul>
+  </div></div>
+  <div class="card">
+    <div class="fc-bar" style="justify-content:flex-start;margin:0 0 12px"><button class="btn pri" id="mmOpen">全部展開</button><button class="btn" id="mmClose">全部收合</button></div>
+    <div id="mindmap"></div>
+  </div>
+</section>
+
+<!-- ================= Flashcards ================= -->
+<section class="unit" id="cards">
+  <div class="unit-head"><span class="tag">🃏</span><div>
+    <h2>學習卡</h2>
+    <ul><li>點卡片（或按空白鍵）翻面看答案；← → 切換上一張、下一張</li><li>標記「我會了／再複習」，可以只練還不熟的卡片；標記只存在這台電腦的瀏覽器</li></ul>
+  </div></div>
+  <div class="card"><div class="fc-wrap">
+    <div class="seg" id="fcFilter"><button class="on" data-f="all">全部</button><button data-f="todo">只練「再複習」與未標記</button></div>
+    <div class="fc" id="fc" tabindex="0" role="button" aria-label="學習卡，點一下翻面"><div class="fc-in">
+      <div class="fc-face fc-front"><span class="fc-tag" id="fcTagF"></span><div id="fcFront"></div></div>
+      <div class="fc-face fc-back"><span class="fc-tag" id="fcTagB"></span><div id="fcBack"></div></div>
+    </div></div>
+    <div class="fc-bar">
+      <button class="btn" id="fcPrev">‹ 上一張</button><button class="btn pri" id="fcFlip">翻面</button><button class="btn" id="fcNext">下一張 ›</button>
+      <button class="btn" id="fcShuffle">🔀 洗牌</button>
+    </div>
+    <div class="fc-bar">
+      <button class="btn" id="fcKnow" style="border-color:var(--green)">✔ 我會了</button><button class="btn" id="fcAgain" style="border-color:var(--orange)">↻ 再複習</button><button class="btn" id="fcReset">清除標記</button>
+    </div>
+    <div class="fc-stat" id="fcStat"></div>
+  </div></div>
+</section>
+
+<!-- ================= Review ================= -->
+<section class="unit" id="review">
+  <div class="unit-head"><span class="tag">★</span><div>
+    <h2>總複習</h2>
+    <ul><li>封面、本課重點總整理、形成性評量 10 題（附答案）、NotebookLM 教學影片，以及完整資訊圖表</li></ul>
+  </div></div>
+  <div class="review-grid">
+    <div>
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報：重點總整理與形成性評量</h3><div class="carousel" data-slides="1,12,13,14,15"></div></div>
+      <div class="card" style="margin-top:18px"><h3><span class="n">▶</span>NotebookLM 教學影片</h3>
+        <div class="yt-player"><iframe src="https://www.youtube.com/embed/5pJVedFmZ4Y?rel=0&amp;playsinline=1" title="草莓與灰燼：加害者的日常" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="yt-bar"><span class="hint" style="margin:0">若無法播放，請改在 YouTube 觀看</span><a href="https://youtu.be/5pJVedFmZ4Y" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      </div>
+    </div>
+    <div class="card"><h3><span class="n">4</span>完整資訊圖表</h3><img class="full-info" src="assets/infographic.jpg" alt="草莓與灰燼完整資訊圖表"><div class="cap">點一下放大</div></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= Tools ================= -->
+<aside class="tools" id="tools">
+  <div class="tools-head" id="toolsHead"><span class="lbl">🧰 教學工具</span><button id="toolsMin" title="收合成工具列">«</button></div>
+  <div class="tools-body">
+    <div class="tool-tabs">
+      <button class="on" data-t="lot" title="抽籤"><i>🎲</i><span>抽籤</span></button><button data-t="timer" title="計時器"><i>⏱</i><span>計時</span></button><button data-t="pen" title="畫筆"><i>✏️</i><span>畫筆</span></button>
+    </div>
+
+    <div class="tool-pane on" data-p="lot">
+      <div class="trow">座號 <input type="number" id="lotFrom" value="1" min="1"> 到 <input type="number" id="lotTo" value="30" min="1"></div>
+      <label class="chk"><input type="checkbox" id="lotNoRep" checked> 抽過的不重複</label>
+      <div class="lot-num" id="lotNum">?</div>
+      <button class="tbig" id="lotGo">🎲 開始抽籤</button>
+      <div class="lot-info" id="lotInfo">已抽：</div>
+      <div class="lot-hist" id="lotHist"></div>
+      <div class="trow"><button class="tbtn" id="lotReset">清除紀錄</button><label class="chk" style="flex:1"><input type="checkbox" id="lotBig" checked> 放大顯示</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="timer">
+      <div class="timer-disp" id="tDisp">03:00</div>
+      <div class="trow">
+        <button class="tbtn" data-s="30">30秒</button><button class="tbtn" data-s="60">1分</button><button class="tbtn" data-s="180">3分</button><button class="tbtn" data-s="300">5分</button><button class="tbtn" data-s="600">10分</button>
+      </div>
+      <div class="trow">
+        <button class="tbtn" data-d="-60">−1分</button><button class="tbtn" data-d="-10">−10秒</button><button class="tbtn" data-d="10">+10秒</button><button class="tbtn" data-d="60">+1分</button>
+      </div>
+      <button class="tbig" id="tStart">▶ 開始</button>
+      <div class="trow"><button class="tbtn" id="tReset">↺ 重設</button><button class="tbtn" id="tBig">⛶ 放大</button><label class="chk"><input type="checkbox" id="tSound" checked> 鈴聲</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="pen">
+      <button class="tbig" id="penToggle">✏️ 開始畫筆</button>
+      <div class="swatches" id="penColors"></div>
+      <div class="trow">粗細 <input type="range" id="penSize" min="2" max="24" value="5" style="flex:1;accent-color:var(--cyan)"></div>
+      <div class="trow" id="penModes"><button class="tbtn on" data-m="pen">畫筆</button><button class="tbtn" data-m="hl">螢光筆</button><button class="tbtn" data-m="er">橡皮擦</button></div>
+      <div class="trow"><button class="tbtn" id="penUndo">↶ 復原</button><button class="tbtn" id="penClear">🗑 全部清除</button></div>
+      <p class="hint">畫的內容會跟著頁面捲動。按 Esc 結束畫筆。</p>
+    </div>
+  </div>
+</aside>
+
+<canvas id="ink"></canvas>
+<div class="overlay" id="lightbox"><img alt="放大圖"></div>
+<div class="overlay" id="bigShow"><div><div class="bignum" id="bigNum"></div><div class="bigsub" id="bigSub">點任意處關閉</div></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(g,x,y,s,cls='lbl',anchor='middle'){const t=el('text',{x,y,class:cls,'text-anchor':anchor,'dominant-baseline':'middle'},g);t.textContent=s;return t;}
+const D=Math.PI/180;
+function norm(d){while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;return d;}
+function arcD(P,Q,R,r,sector){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);const d=norm(Math.atan2(R.y-P.y,R.x-P.x)-a1);const a2=a1+d;
+  const x1=P.x+r*Math.cos(a1),y1=P.y+r*Math.sin(a1),x2=P.x+r*Math.cos(a2),y2=P.y+r*Math.sin(a2);
+  const s=`A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  return sector?`M${P.x},${P.y} L${x1.toFixed(1)},${y1.toFixed(1)} ${s} Z`:`M${x1.toFixed(1)},${y1.toFixed(1)} ${s}`;}
+function midDir(P,Q,R){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);return a1+norm(Math.atan2(R.y-P.y,R.x-P.x)-a1)/2;}
+function ang(P,Q,R){return Math.abs(norm(Math.atan2(Q.y-P.y,Q.x-P.x)-Math.atan2(R.y-P.y,R.x-P.x)))/D;}
+function dist(P,Q){return Math.hypot(P.x-Q.x,P.y-Q.y);}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function drag(svg,h,onMove){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);
+  const mv=ev=>onMove(svgPt(svg,ev));const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f0=v=>Math.round(v), f1=v=>(Math.round(v*10)/10).toString();
+
+/* ================= Carousel ================= */
+function buildCarousel(root){
+  const ids=root.dataset.slides.split(',').map(Number);
+  root.innerHTML=`<div class="car-stage">${ids.map((n,i)=>`<img src="assets/slides/slide${String(n).padStart(2,'0')}.jpg" alt="簡報第 ${n} 頁" class="${i?'':'on'}" draggable="false">`).join('')}
+    <button class="car-btn prev" aria-label="上一張">‹</button><button class="car-btn next" aria-label="下一張">›</button>
+    <button class="car-fs" title="全螢幕播放">⛶</button></div>
+    <div class="car-bar"><div class="dots">${ids.map((n,i)=>`<button class="dot ${i?'':'on'}" aria-label="第 ${i+1} 張"></button>`).join('')}</div><span class="count">1 / ${ids.length}</span></div>`;
+  let i=0;const st=$('.car-stage',root),imgs=$$('img',root),dots=$$('.dot',root),cnt=$('.count',root);
+  const go=k=>{i=(k+ids.length)%ids.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));cnt.textContent=`${i+1} / ${ids.length}`;};
+  $('.prev',root).onclick=()=>go(i-1);$('.next',root).onclick=()=>go(i+1);
+  dots.forEach((d,j)=>d.onclick=()=>go(j));
+  root.tabIndex=0;
+  const key=e=>{if(e.key==='ArrowLeft'){go(i-1);e.preventDefault();}if(e.key==='ArrowRight'){go(i+1);e.preventDefault();}};
+  root.addEventListener('keydown',key);
+  document.addEventListener('keydown',e=>{if(document.fullscreenElement===st)key(e);});
+  $('.car-fs',root).onclick=()=>{document.fullscreenElement?document.exitFullscreen():st.requestFullscreen&&st.requestFullscreen();};
+  let sx=null;st.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX;});
+  st.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null;});
+}
+$$('.carousel').forEach(buildCarousel);
+
+/* ================= Infographic crops ================= */
+const IW=1530,IH=2720;
+const CROPS={s1:[37,100,1458,590],s2:[37,725,1458,1285],s3:[37,2050,1458,350],s4:[37,2425,1458,230]};
+const lb=$('#lightbox');
+function openLB(src){$('img',lb).src=src;lb.classList.add('on');}
+lb.onclick=()=>lb.classList.remove('on');
+$$('.info-crop').forEach(r=>{const[x,y,w,h]=CROPS[r.dataset.crop];
+  r.style.aspectRatio=`${w}/${h}`;r.style.backgroundImage='url(assets/infographic.jpg)';
+  r.style.backgroundSize=`${IW/w*100}% auto`;r.style.backgroundPosition=`${x/(IW-w)*100}% ${y/(IH-h)*100}%`;
+  r.onclick=()=>openLB('assets/infographic.jpg');});
+$('.full-info').onclick=()=>openLB('assets/infographic.jpg');
+
+/* ================= Quiz ================= */
+const QUIZ={
+ s1:[
+  {q:'下列關於本課文體「紀實文學」的敘述，何者正確？',o:['為了震撼讀者，可以虛構加害者的對白','作者必須親自經歷事件才能寫作','以真實的人、事、史料為材料，再用文學筆法呈現','只能用新聞稿的倒金字塔結構寫成'],a:2,e:'紀實文學打破虛構與非虛構的界線：事實是真的，寫法是文學的；材料可以來自採訪，也可以來自史料與回憶。'},
+  {q:'本課作者房慧真曾在哪兩家媒體擔任記者？',o:['《壹週刊》、《報導者》','《聯合文學》、《印刻文學生活誌》','《國家地理》、《天下雜誌》','《中國時報》、《自由時報》'],a:0,e:'房慧真曾任職《壹週刊》與《報導者》，以深度人物專訪與調查報導聞名。'},
+  {q:'篇名中的「灰燼」主要指什麼？',o:['壁爐裡燒剩的木柴','別墅花園焚燒的落葉','戰爭中被炸毀的城市','集中營焚化爐燒毀的受害者，象徵被抹去的人'],a:3,e:'灰燼從焚化爐煙囪飄出，落在指揮官家院子的草莓上，象徵被焚燒、被抹去的受害者。'},
+  {q:'作者說「草莓」是和死亡完全對立的東西，它在本文主要象徵什麼？',o:['作者童年的回憶','可以延續下去的日常，在非常時期顯得奢侈又諷刺','德國的農業發展','受害者對自由的渴望'],a:1,e:'草莓甜美、平常，象徵可延續的「日常」；當它長在集中營圍牆邊，這份日常就顯得奢侈而諷刺。'},
+  {q:'閱讀下文：「同一座城市裡，有人在大火後第二天發出快訊，交代死傷人數；另一位作者讀了三年的檔案與倖存者回憶，寫出一位消防員下班後如何替女兒梳頭。」後者最接近本課的哪一種寫作取向？',o:['以真實資料為基礎，從平凡日常切入，讓讀者體會事件中人的處境','追求時效，事件發生後要儘快刊出','為了感動讀者，可以替人物補寫沒有說過的話','只列出數據，不描寫任何人物'],a:0,e:'本課從加害者「怎麼過日子」切入，以史料為基礎、用文學筆法呈現，正與後者相同；快訊重時效，屬新聞報導。'},
+  {q:'副題「加害者的日常」和一般大屠殺書寫相比，最大的不同在於哪裡？',o:['只描寫受害者在集中營裡的苦難','以戰爭英雄的視角讚揚勝利','把鏡頭對準加害者種花、採草莓、陪孩子的生活，讓讀者看見惡如何藏在平凡中','主要介紹奧斯威辛的建築結構'],a:2,e:'受害者的苦難常被寫成悲劇，讀者容易只停在同情；寫加害者的日常，才逼人思考「普通人怎麼會做出這種事」。'},
+  {q:'房慧真主張以「凝視」而不是說教來寫作。下列哪一句最符合這種寫法？',o:['納粹真是喪盡天良的惡魔！','院子裡的草莓紅得發亮，祖母說：一定要洗得很乾淨。','每個讀者都應該為這段歷史感到憤怒。','這是人類歷史上最黑暗、最殘酷的一頁。'],a:1,e:'只寫看得見的畫面與人物說的話，不下評語，讓讀者自己發現草莓為什麼要洗——這就是凝視的力量。'},
+  {q:'若把篇名改成「納粹的罪行」，和原題相比，下列分析何者最恰當？',o:['新題目比較生動，更能吸引讀者','兩個題目效果完全相同','原題比較能說明集中營的地理位置','原題用兩個具體物件並置，留下懸念與反差；新題目直接下判斷，失去讓讀者自己發現的過程'],a:3,e:'「草莓與灰燼」是兩個具體意象，讀者讀完才明白兩者如何黏在一起；「罪行」是評價，先替讀者下了結論。'},
+  {q:'楊佳嫻在大學寫作課教這篇文章，說要把它「當作情感教育，也當作倫理教育」。下列推論何者最合理？',o:['這篇文章主要在教學生如何種植草莓','這篇文章的價值只在於提供二戰史料','文章讓讀者在感受震撼之餘，反省什麼是藏在平庸日常中的惡，以及自己的責任','文章要讀者記住集中營的確切數字'],a:2,e:'情感教育是讓人真正感受到；倫理教育是讓人追問「什麼是惡、我該怎麼做」。本文兩者兼具。'}],
+ s2:[
+  {q:'魯道夫．霍斯在歷史上是什麼身分？',o:['倖存者回憶錄的作者','奧斯威辛集中營的指揮官','冒險藏匿猶太人的鄰居','解放集中營的蘇聯軍官'],a:1,e:'魯道夫．霍斯是奧斯威辛的指揮官，與家人住在緊鄰集中營圍牆的別墅；戰後受審，1947 年被處以絞刑。'},
+  {q:'霍斯家別墅庭院裡的玫瑰、池塘與草莓園，是由誰的勞力維護的？',o:['霍斯本人利用假日整理','從德國請來的專業園丁','當地村民自願幫忙','圍牆外集中營的囚犯'],a:3,e:'修剪花草、砌牆、挖池塘的勞力，來自院牆外集中營的囚犯——溫馨的庭院本身就建立在奴役之上。'},
+  {q:'祖母叮嚀院子裡的草莓「一定要洗得很乾淨」，真正的原因是什麼？',o:['焚化爐煙囪飄出的灰落在草莓上','草莓上有很多農藥','院子裡的土壤太髒','怕孩子吃了會過敏'],a:0,e:'一句平常的家常叮嚀，揭開了最恐怖的真相：家人知道灰從哪裡來，卻照樣採、照樣洗、照樣吃。'},
+  {q:'課文寫孩子們穿上條紋衣模仿囚犯玩遊戲，這個細節最主要的效果是什麼？',o:['說明當時兒童服裝的流行','表示孩子們同情囚犯','天真的遊戲與真實的囚衣重疊，令人不寒而慄','交代孩子們將來的職業'],a:2,e:'孩子不懂，大人卻默許；遊戲和牆外真實的囚衣疊在一起，讓讀者感到毛骨悚然。'},
+  {q:'作者寫大屠殺的策劃者希姆萊個子不高、戴小圓眼鏡、長年有腸胃毛病，主要用意是什麼？',o:['替希姆萊的罪行找藉口','說明戰時醫療資源不足','嘲笑加害者的外貌','呈現加害者的普通與瑣碎，說明惡不一定長得像怪物'],a:3,e:'惡可以長得像隔壁的上班族、像有胃病的中年人——這正呼應鄂蘭的「平庸之惡」。'},
+  {q:'屠殺被說成「處理」「結清」之類的工作或商業用語，這種用語反映了什麼？',o:['加害者的專業能力很強','把人變成待處理的數字，讓殺人看起來像一般工作，減輕良心的不安','當時德國的經濟很繁榮','作者對商業術語特別熟悉'],a:1,e:'把屠殺包裝成行政與商業流程，人就變成了「業務量」，執行者也比較不會覺得自己在殺人。'},
+  {q:'結尾倒帶時，最後一站回到哪裡？',o:['藏身在好心鄰居書櫃後暗門裡的那個人','奧斯威辛的焚化爐','霍斯家的草莓園','載滿人的牲口列車'],a:0,e:'從灰燼倒推回去，經過毒氣室、火車、隔離區，最後回到被好心鄰居藏起來、還是一個完整的人的時刻。'},
+  {q:'依本課的敘述，下列「倒帶」的順序何者正確？',o:['隔離區→火車→毒氣室→焚化爐煙囪→草莓上的灰燼','毒氣室→草莓上的灰燼→火車→隔離區→書櫃後的人','草莓上的灰燼→焚化爐煙囪→毒氣室→火車→隔離區→書櫃後的人','火車→隔離區→草莓上的灰燼→毒氣室→書櫃後的人'],a:2,e:'倒帶是把受害者走過的路反過來走一次：從最後的灰，一站站回到最初那個活生生的人。'},
+  {q:'關於本課的歷史背景，下列敘述何者錯誤？',o:['奧斯威辛位於德軍占領下的波蘭','霍斯戰後在紐倫堡獲判無罪，安享晚年','1945 年 1 月 27 日，蘇聯軍隊解放奧斯威辛','大屠殺中約有六百萬猶太人遇害'],a:1,e:'霍斯戰後受審，1947 年在奧斯威辛被處以絞刑；其餘三項都是正確的史實。'}],
+ s3:[
+  {q:'作者把庭院下午茶、慈父陪孩子的畫面，與焚化爐冒煙的畫面交替出現，這種手法稱為什麼？',o:['誇飾','擬人','頂真','蒙太奇（剪接）'],a:3,e:'蒙太奇原是電影術語：把不同畫面剪接在一起，讓觀眾從衝突中產生新的意義。'},
+  {q:'「草莓」與「灰燼」的關係，下列哪一個說法最完整？',o:['兩者毫無關係，只是作者隨意挑選','既是強烈對比，又真的黏在一起，美好生活就建立在他人的死亡上','草莓代表受害者，灰燼代表加害者','兩者都象徵作者的童年回憶'],a:1,e:'灰真的落在草莓上：甜美的日常與被抹去的人，既對立又共生。'},
+  {q:'下列哪一句最符合本文「不控訴、讓畫面說話」的寫法？',o:['我覺得這一家人實在太冷血了。','這是一場人類良知的徹底崩壞。','玫瑰開得正好，煙囪的黑煙越過圍牆，飄向草莓園。','讀者一定會為這段歷史掉淚。'],a:2,e:'只並列玫瑰、黑煙、草莓園三個畫面，不下評語，讀者自己會感到寒意；其餘三句都是直接評論。'},
+  {q:'本文「洗草莓」這個動作，最可能象徵什麼？',o:['洗掉罪惡感，對他人的苦難視而不見','講究衛生的生活習慣','對受害者的懺悔','作者對德國文化的讚美'],a:0,e:'把灰洗掉、照樣吃，就像把他人的存在從心裡洗掉——楊佳嫻追問讀者：我們是否也「洗去他人如洗去灰」？'},
+  {q:'本文把加害者的庭院與受害者的焚化爐並列，運用了映襯（對比）手法。下列文句何者也運用了相同的手法？',o:['白日依山盡，黃河入海流','感時花濺淚，恨別鳥驚心','朱門酒肉臭，路有凍死骨','春蠶到死絲方盡，蠟炬成灰淚始乾'],a:2,e:'杜甫「朱門酒肉臭，路有凍死骨」把富貴人家的奢侈和路邊凍死的窮人並列，和本文並置庭院與焚化爐相同。「白日依山盡」是寫景對偶，「感時花濺淚」是移情，「春蠶到死」是譬喻。'},
+  {q:'結尾作者說：依照能量守恆，煙灰可以還原成血肉、心跳與呼吸。這樣借用科學定律，最主要的用意是什麼？',o:['用物質不滅的道理表達「人的存在不該被抹去」，為受害者找回尊嚴','介紹物理學的基本知識','證明作者讀過理科','暗示受害者會死而復生'],a:0,e:'用最冷靜的科學語言寫最深的哀悼：灰燼原本是一個完整的人，他的存在不能被數字取代。'},
+  {q:'下列關於本文意象的說明，何者錯誤？',o:['圍牆：劃分「我們」與「他們」，也隔開良知','條紋衣：被剝奪名字與尊嚴的身分','書櫃後的暗門：人性的微光、冒險相救的選擇','玫瑰：受害者在集中營裡的希望'],a:3,e:'玫瑰長在指揮官家的庭院，屬於「草莓」那一側的日常與安逸，不是受害者的希望。'},
+  {q:'和第九課〈一點六米寬的樓梯〉相比，下列敘述何者最恰當？',o:['兩篇都是作者親自到現場採訪','兩篇都把兩種處境並置對照；不同的是本課以史料重建歷史現場，第九課是作者在場觀察','兩篇的主題都是移工的勞動權益','兩篇都以作者的強烈控訴作結'],a:1,e:'窄梯／寬梯、草莓／灰燼都是並置對照；顧玉玲是在場的運動者，本課則是透過閱讀史料與回憶重建七、八十年前的現場。'},
+  {q:'作者用電影「高速倒帶」的方式收尾，而不是用一段呼籲或評論作結，效果是什麼？',o:['讓文章更像推理小說','表示作者已經沒有話可說','方便讀者記住集中營的地名','讓讀者重走受害者的路，最後停在一個活生生的人身上，留下沉重而深長的餘韻'],a:3,e:'倒帶本身就是哀悼：讀者一站站往回走，最後看到的不是數字，而是一個被鄰居保護過的人。'}],
+ s4:[
+  {q:'下列哪一項最能說明本文的主旨？',o:['揭示惡藏在平凡日常與服從之中，並提醒讀者別對他人的苦難視而不見','介紹奧斯威辛集中營的建築結構','讚美指揮官一家的園藝品味','說明草莓的栽種方法'],a:0,e:'並置加害者的溫馨生活與受害者的命運，揭示「平庸之惡」，結尾再為受害者找回尊嚴。'},
+  {q:'漢娜．鄂蘭提出的「平庸之惡」，指的是什麼？',o:['只有天生邪惡的人才會犯下大罪','罪行的規模通常很小、不值一提','許多罪行是由不思考、只服從、把屠殺當成工作的普通人完成','邪惡的人外表一定很平凡'],a:2,e:'鄂蘭旁聽納粹官員艾希曼的審判後發現：他不是惡魔，而是一個只管把工作做好、不去思考後果的普通人。'},
+  {q:'有同學說：「加害者都是冷血的怪物，跟我們完全不同。」依本文的觀點，下列回應何者最恰當？',o:['同意，正常人絕不可能參與屠殺','本文呈現加害者也愛家、種花、會生病；正因為是普通人，惡才更可怕，我們也要警惕自己','本文認為加害者都是被逼的，所以沒有責任','加害者是誰並不重要，本文只關心草莓'],a:1,e:'本文刻意寫出加害者的普通，就是要打破「惡人都是怪物」的想像——普通人在服從與不思考中也可能成為加害者。'},
+  {q:'作者不直接批判納粹，有同學因此認為「作者立場不明確」。下列回應何者最恰當？',o:['同意，好的文章一定要直接表態','作者其實同情加害者','紀實文學作者本來就不能有立場','不控訴不等於沒有立場；作者用冷靜的凝視與對比並置表達立場，讓事實自己說話'],a:3,e:'越冷靜，越讓讀者無處可逃，只能自己思考——這比口號式的批判更有力量。'},
+  {q:'結尾「好心鄰居」藏匿受害者的細節，對全文主旨有什麼作用？',o:['說明當時的房屋設計很特別','提醒讀者：在同一個黑暗時代，也有人冒險行善——人可以選擇','證明加害者其實並不知情','表示受害者最後都得救了'],a:1,e:'加害者選擇服從，鄰居選擇冒險相救；「人可以選擇」讓平庸之惡不再是推卸責任的藉口。'},
+  {q:'下列哪一個生活情境，最接近本文所說的「洗去他人如洗去灰」？',o:['颱風天停班停課，大家待在家裡','同學考試考差了，回家認真訂正','下雨天出門記得帶傘','明知班上有人長期被排擠，大家照常說笑，假裝沒看見'],a:3,e:'照常過自己的日子，把別人的痛苦當成看不見的灰洗掉——這正是本文要讀者反省的旁觀心態。'},
+  {q:'閱讀下文：「週末的百貨公司人潮擁擠，新上市的平價衣服一件只要兩百元；同一個早晨，海外某座工廠的女工已經連續工作了十四個小時。」這段文字和本文相比，下列敘述何者正確？',o:['上文只是在介紹購物資訊，和本文無關','上文直接批判消費者，本文則沒有任何立場','兩者都把享受者的日常和付出代價者的處境並置，讓讀者自己看見兩者的關聯','本文沒有使用任何對比手法'],a:2,e:'百貨公司／工廠、草莓園／焚化爐，都是把兩個同時存在的畫面剪接在一起，讓讀者看見安逸背後誰在付出代價。'},
+  {q:'若要替本文加一個副標題，下列何者最貼近主旨？',o:['圍牆內的日子：當惡變得平凡','德國園藝的黃金年代','指揮官的育兒心得','一座集中營的建築史'],a:0,e:'本文以圍牆內的日常為鏡頭，揭示惡如何變得平凡；其他選項只抓到局部細節，或與主旨無關。'},
+  {q:'下列對本文的評析，何者最為適切？',o:['作者藉加害者家常與受害者命運的並置，引導讀者反思服從、良知與旁觀者的責任','本文主要目的在詳細考證奧斯威辛的死亡人數','全文以受害者的第一人稱日記寫成','作者以強烈的控訴與口號作為結尾'],a:0,e:'本文重點在人性與倫理的反思；它不是數字考證，敘述也不是受害者日記，結尾是冷靜的倒帶而非口號。'}]
+};
+function buildQuiz(root){
+  const qs=QUIZ[root.dataset.quiz];let score=0,done=0;
+  root.innerHTML=qs.map((it,k)=>`<div class="q" data-k="${k}"><p class="qt"><b>Q${k+1}</b>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div><p class="exp"></p></div>`).join('')
+    +`<div class="q-foot"><span class="score">得分 0 / ${qs.length}</span><button class="btn" data-reset>重新作答</button></div>`;
+  $$('.q',root).forEach(qd=>{const it=qs[qd.dataset.k];
+    $$('.opt',qd).forEach(b=>b.onclick=()=>{if(qd.classList.contains('answered'))return;qd.classList.add('answered');
+      const ok=+b.dataset.j===it.a;b.classList.add(ok?'right':'wrong');$$('.opt',qd)[it.a].classList.add('right');
+      const ex=$('.exp',qd);ex.textContent=(ok?'✔ 答對了！':'✘ 正解是 '+'ABCD'[it.a]+'。')+' '+it.e;ex.classList.add(ok?'ok':'no');
+      if(ok)score++;done++;$('.score',root).textContent=`得分 ${score} / ${qs.length}`+(done===qs.length&&score===qs.length?'  🎉 全對！':'');});});
+  $('[data-reset]',root).onclick=()=>buildQuiz(root);
+}
+$$('.quiz').forEach(buildQuiz);
+/* ================= 共用 ================= */
+function segTabs(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',()=>{$$('button',root).forEach(x=>x.classList.toggle('on',x===b));cb(b);}));}
+const escH=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* 分類題（新聞／報導文學、展示／說教）共用 */
+function buildSorter(list,scoreEl,items,choices){
+  let score=0,done=0;
+  list.innerHTML=items.map((it,k)=>`<div class="sort-item" data-k="${k}"><span class="st">${escH(it.t)}</span><span class="sb">${choices.map(c=>`<button data-c="${c}">${c}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
+  const upd=()=>{scoreEl.textContent=`答對 ${score} / ${items.length}`+(done===items.length&&score===items.length?'  🎉 全對！':'');};
+  $$('.sort-item',list).forEach(row=>{const it=items[row.dataset.k];
+    $$('button',row).forEach(b=>b.onclick=()=>{if(row.classList.contains('ok')||row.classList.contains('no'))return;
+      const ok=b.dataset.c===it.a;row.classList.add(ok?'ok':'no');b.style.fontWeight='900';
+      $('.fb',row).textContent=(ok?'✔ ':'✘ 答案是「'+it.a+'」。')+it.e;if(ok)score++;done++;upd();});});
+  upd();
+}
+/* ================= V1：篇名解碼／紀實還是虛構 ================= */
+(function(){
+  const T=[
+    ['🍓','草莓','院子裡種的、甜美鮮豔的水果','可以延續下去的「日常」；長在集中營圍牆邊，就顯得奢侈又諷刺'],
+    ['🔗','與','把兩樣東西連在一起的字','兩個極端並排，而且真的黏在一起——既是對比，也是共生'],
+    ['⚱️','灰燼','東西燒完剩下的灰','焚化爐燒掉的人，從煙囪飄出、落在草莓上：被抹去的受害者'],
+    ['🫖','加害者的日常','加害者平常怎麼過日子','鏡頭不對準受害者的苦難，而是對準加害者的家居生活——惡藏在平凡裡']];
+  $('#v1cards').innerHTML=T.map(m=>`<button class="imgc"><span class="ic">${m[0]}</span><span class="nm">${m[1]}</span><span class="lit">字面：${m[2]}</span><span class="sym">本文：${m[3]}</span></button>`).join('');
+  $$('#v1cards .imgc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+  $('#v1openAll').onclick=()=>$$('#v1cards .imgc').forEach(c=>c.classList.add('open'));
+  $('#v1closeAll').onclick=()=>$$('#v1cards .imgc').forEach(c=>c.classList.remove('open'));
+  const ITEMS=[
+    {t:'閱讀指揮官家人的回憶與證詞，重建別墅裡的生活',a:'可以',e:'以真實史料為基礎，正是紀實文學的做法。'},
+    {t:'替指揮官虛構一段他從未說過的懺悔獨白',a:'不可以',e:'紀實文學不能虛構人物的話；寫得再動人也會失去可信度。'},
+    {t:'把庭院下午茶與焚化爐黑煙兩個真實畫面剪接在一起',a:'可以',e:'材料是真的，剪接安排是文學手法——這就是本課的蒙太奇。'},
+    {t:'為了更震撼，把遇害人數寫得比史料多好幾倍',a:'不可以',e:'事實不能改動；誇大數字反而讓整篇作品失去說服力。'},
+    {t:'用草莓、灰燼等意象，帶出事件背後的意義',a:'可以',e:'意象與象徵是文學筆法，只要描寫的物件與事件是真實的。'},
+    {t:'作者冷靜凝視，不在文中直接痛罵加害者',a:'可以',e:'不控訴不等於沒有立場；讓畫面自己說話，是房慧真的寫作態度。'},
+    {t:'把不同人的遭遇拼成一個虛構的主角，假裝是真人真事',a:'不可以',e:'若要合成人物，必須清楚說明；冒充真人真事就是造假。'}];
+  const go=()=>buildSorter($('#v1list'),$('#v1score'),shuffle(ITEMS),['可以','不可以']);
+  $('#v1again').onclick=go;go();
+  segTabs($('#v1tabs'),b=>{$('#v1title').hidden=b.dataset.m!=='title';$('#v1sort').hidden=b.dataset.m!=='sort';});
+})();
+
+/* ================= V2：圍牆兩側 ================= */
+(function(){
+  const svg=$('#v2');let k=0;
+  const STEPS=[
+    {z:['garden','house'],ttl:'① 圍牆內的庭院：加害者的日常',rows:[['鏡頭','玫瑰、池塘、草莓園，祖母把這裡經營成一家人的樂園'],['真相','修剪花草、砌牆、挖池塘的勞力，來自圍牆外集中營的囚犯'],['寫法','先用溫暖明亮的家居細節開場，讀者一開始看到的是「美好人家」']]},
+    {z:['berry','chimney'],ash:true,ttl:'② 草莓一定要洗得很乾淨',rows:[['鏡頭','雷納．霍斯記得祖母說過：院子裡採的草莓，一定要洗得很乾淨'],['真相','焚化爐煙囪飄出的灰，越過圍牆，落在草莓上'],['寫法','一句家常叮嚀揭開最恐怖的真相；「洗掉」灰，也像洗掉罪惡感']]},
+    {z:['house','chimney'],ttl:'③ 慈愛與罪愆：蒙太奇剪接',rows:[['鏡頭','在家是慈愛的父親、體貼的丈夫；孩子穿條紋衣模仿囚犯玩遊戲'],['真相','圍牆外，他是以「效率」著稱的屠殺執行者'],['寫法','溫馨與死亡的畫面交替剪接，讓慈愛與罪愆同時出現在同一人身上']]},
+    {z:['house'],ttl:'④ 高官的家常：平庸之惡',rows:[['鏡頭','大屠殺的策劃者希姆萊：個子不高、戴小圓眼鏡、長年有腸胃毛病'],['真相','屠殺被說成「處理」「結清」，像一份普通的工作'],['寫法','刻意寫出加害者的普通與瑣碎：惡不一定長得像怪物']]},
+    {z:['chimney','rail'],rew:true,ttl:'⑤ 倒帶：回到一個完整的人',rows:[['鏡頭','草莓上的灰 → 煙囪 → 毒氣室 → 牲口列車（八天七夜無水無糧）→ 隔離區'],['終點','藏身在好心鄰居書櫃後暗門裡的那個人'],['寫法','依能量守恆把灰燼還原成血肉與心跳：還受害者尊嚴，也提醒人可以選擇']]}];
+  const CLICK={garden:0,berry:1,house:2,chimney:4,rail:4};
+  function draw(){
+    const s=STEPS[k];svg.innerHTML='';
+    const defs=el('defs',{},svg);
+    const zone=(id)=>{const g=el('g',{class:'zone'+(s.z.includes(id)?' hl':' dim')},svg);g.onclick=()=>{k=CLICK[id];draw();};return g;};
+    /* 天空與地面 */
+    el('rect',{x:0,y:0,width:260,height:340,fill:'#1d3a2a'},svg);
+    el('rect',{x:260,y:0,width:260,height:340,fill:'#2b2f36'},svg);
+    txt(svg,130,18,'圍牆內：指揮官的別墅','lbl sm');txt(svg,390,18,'圍牆外：集中營','lbl sm');
+    /* 別墅 */
+    let g=zone('house');
+    el('rect',{x:40,y:70,width:120,height:70,fill:'#e9dcc4',stroke:'#7a5c3a','stroke-width':2},g);
+    el('polygon',{points:'30,72 100,34 170,72',fill:'#b5523b'},g);
+    el('rect',{x:90,y:105,width:22,height:35,fill:'#6b4a2b'},g);
+    [52,128].forEach(x=>el('rect',{x,y:84,width:20,height:16,fill:'#8fb8d8'},g));
+    txt(g,100,154,'別墅','lbl sm');
+    /* 庭院：玫瑰、池塘、茶桌 */
+    g=zone('garden');
+    el('ellipse',{cx:72,cy:200,rx:42,ry:18,fill:'#3d7fa8'},g);
+    [[160,186],[178,196],[196,184],[214,198],[188,210]].forEach(p=>el('circle',{cx:p[0],cy:p[1],r:7,fill:'#e04866'},g));
+    el('ellipse',{cx:140,cy:232,rx:16,ry:6,fill:'#f4f0e6'},g);
+    txt(g,72,228,'池塘','lbl sm');txt(g,196,222,'玫瑰','lbl sm');
+    /* 草莓園 */
+    g=zone('berry');
+    el('rect',{x:30,y:262,width:200,height:46,rx:8,fill:'#2f5a2f'},g);
+    for(let i=0;i<9;i++)for(let j=0;j<2;j++)el('path',{d:`M${44+i*21} ${274+j*18} q6 -4 12 0 q-2 10 -6 12 q-4 -2 -6 -12z`,fill:'#e8334a'},g);
+    txt(g,130,324,'草莓園','lbl sm');
+    /* 圍牆 */
+    el('rect',{x:254,y:28,width:12,height:312,fill:'#9aa1a9'},svg);
+    for(let y=34;y<340;y+=14)el('line',{x1:254,y1:y,x2:266,y2:y,stroke:'#6c737b','stroke-width':1},svg);
+    /* 煙囪與焚化爐 */
+    g=zone('chimney');
+    el('rect',{x:300,y:110,width:110,height:60,fill:'#6d4b3e',stroke:'#3a2a22','stroke-width':2},g);
+    el('rect',{x:372,y:40,width:22,height:72,fill:'#7c5646'},g);
+    [[383,32,10],[372,20,12],[356,10,13]].forEach(c=>el('circle',{cx:c[0],cy:c[1],r:c[2],fill:'#555',opacity:.8},g));
+    txt(g,355,186,'焚化爐與煙囪','lbl sm');
+    /* 鐵軌與車廂 */
+    g=zone('rail');
+    [262,286].forEach(y=>el('line',{x1:272,y1:y,x2:516,y2:y,stroke:'#888','stroke-width':3},g));
+    for(let x=278;x<516;x+=16)el('line',{x1:x,y1:258,x2:x,y2:290,stroke:'#5a5148','stroke-width':3},g);
+    [300,400].forEach(x=>{el('rect',{x,y:222,width:88,height:40,fill:'#7a4a2e',stroke:'#3a2414','stroke-width':2},g);
+      el('rect',{x:x+34,y:230,width:20,height:24,fill:'#4a2c1a'},g);});
+    txt(g,330,306,'牲口列車','lbl sm');
+    /* 灰燼飄落 */
+    if(s.ash){for(let i=0;i<16;i++){const c=el('circle',{cx:360-i*3,cy:24+i%4*6,r:2.4,fill:'#cfcfcf',class:'ash'},svg);
+      c.style.setProperty('--dx',(-180-(i%5)*22)+'px');c.style.setProperty('--dy',(250+(i%3)*10)+'px');c.style.animationDelay=(i*0.2)+'s';}}
+    /* 倒帶箭頭 */
+    if(s.rew){
+      el('marker',{id:'ar',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},defs).appendChild(el('path',{d:'M0 0L10 5L0 10z',fill:'#ffd84d'}));
+      el('path',{d:'M150 290 C 230 250, 300 60, 380 70 C 470 80, 480 200, 450 240 C 430 270, 480 290, 500 302',fill:'none',stroke:'#ffd84d','stroke-width':3,'stroke-dasharray':'7 6','marker-end':'url(#ar)'},svg);
+      txt(svg,512,326,'→ 隔離區 → 書櫃後的人','lbl sm','end');}
+    $('#v2out').innerHTML=`<div class="tour-step"><div class="ttl">${s.ttl}</div>${s.rows.map(r=>`<div class="row"><b>${r[0]}</b>${escH(r[1])}</div>`).join('')}</div>`;
+    $$('#v2steps button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
+    $('#v2prev').disabled=k===0;$('#v2next').disabled=k===STEPS.length-1;
+  }
+  $$('#v2steps button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw();});
+  $('#v2prev').onclick=()=>{if(k>0){k--;draw();}};
+  $('#v2next').onclick=()=>{if(k<STEPS.length-1){k++;draw();}};
+  draw();
+})();
+
+/* ================= V3：蒙太奇配對／意象解碼／倒帶接力 ================= */
+(function(){
+  const PAIRS=[
+    ['玫瑰、池塘、草莓園','焚化爐、煙囪、毒氣室','空間的對照：一邊是精心經營的樂園，一邊是死亡機器，只隔一道牆。'],
+    ['一家團聚，慈愛的父親','家人被拆散，送上牲口列車','家庭的對照：加害者的家完整溫暖，受害者的家被拆散。'],
+    ['吃得講究，喝下午茶','八天七夜，沒有水和食物','飲食的對照：講究的餐桌 vs. 連水都沒有的車廂。'],
+    ['孩子穿條紋衣玩遊戲','囚犯穿條紋衣被奴役','同一件條紋衣：一邊是遊戲，一邊是被剝奪名字的身分。'],
+    ['洗得很乾淨的草莓','落在草莓上的人骨灰燼','篇名本身：甜美的日常與被抹去的人，真的黏在一起。']];
+  let sel=null,cnt=0;
+  function build(){
+    sel=null;cnt=0;
+    const L=shuffle(PAIRS.map((p,i)=>({t:p[0],i}))),R=shuffle(PAIRS.map((p,i)=>({t:p[1],i})));
+    $('#v3L').innerHTML=L.map(x=>`<button class="pi" data-i="${x.i}">${escH(x.t)}</button>`).join('');
+    $('#v3R').innerHTML=R.map(x=>`<button class="pi" data-i="${x.i}">${escH(x.t)}</button>`).join('');
+    $('#v3pout').innerHTML=`已配對 0 / ${PAIRS.length}`;
+    $$('#v3L .pi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;$$('#v3L .pi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;});
+    $$('#v3R .pi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;
+      if(!sel){$('#v3pout').innerHTML='請先點左邊「草莓」一側的其中一項。';return;}
+      if(sel.dataset.i===b.dataset.i){cnt++;const n=cnt;[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.insertAdjacentHTML('afterbegin',`<span class="pn">${n}</span>`);});
+        $('#v3pout').innerHTML=`<b class="g">✔ 剪接成功</b>　${escH(PAIRS[+b.dataset.i][2])}<br>已配對 ${cnt} / ${PAIRS.length}`+(cnt===PAIRS.length?'　🎉 作者不必說「納粹好殘忍」，剪接本身就讓人不寒而慄。':'');sel=null;}
+      else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);$('#v3pout').innerHTML='✘ 這兩個畫面不是同一組對照。想一想：它們比較的是空間、家庭、飲食、衣服，還是草莓本身？';}});
+  }
+  $('#v3preset').onclick=build;build();
+  const IMGS=[
+    ['🍓','草莓','院子裡種的水果','可延續的日常、甜美的生活；也代表加害者的安逸'],
+    ['⚱️','灰燼','焚化爐燒剩的灰','被燒毀、被抹去的受害者'],
+    ['🚿','洗草莓','把水果洗乾淨','洗掉罪惡感，對他人的苦難視而不見'],
+    ['🧱','圍牆','隔開別墅與集中營的牆','劃分「我們」與「他們」，也隔開了良知'],
+    ['👕','條紋衣','囚犯穿的衣服','被剝奪名字與尊嚴的身分'],
+    ['📚','書櫃後的暗門','藏人的祕密空間','人性的微光：冒險相救的選擇']];
+  $('#v3cards').innerHTML=IMGS.map(m=>`<button class="imgc"><span class="ic">${m[0]}</span><span class="nm">${m[1]}</span><span class="lit">字面：${m[2]}</span><span class="sym">象徵：${m[3]}</span></button>`).join('');
+  $$('#v3cards .imgc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+  $('#v3openAll').onclick=()=>$$('#v3cards .imgc').forEach(c=>c.classList.add('open'));
+  $('#v3closeAll').onclick=()=>$$('#v3cards .imgc').forEach(c=>c.classList.remove('open'));
+  const CHAIN=[['草莓上的灰燼','起點：落在草莓上的灰'],['焚化爐煙囪','灰從這裡飄出來'],['毒氣室','被謊稱是「淋浴」的地方'],['脫光衣服','被剝去最後的尊嚴'],['下火車','抵達集中營、接受「篩選」'],['八天七夜的牲口車廂','沒有水、沒有食物'],['被趕上火車','離開隔離區'],['隔離區','被迫離開家，關進隔離的街區'],['書櫃後的暗門','好心鄰居冒險藏匿的地方：一個完整的人']];
+  let step=0;
+  function reset(){step=0;$('#v3done').innerHTML='<span class="hint" style="margin:0">（依序點下方的卡片）</span>';
+    $('#v3pool').innerHTML=shuffle(CHAIN.map((c,i)=>({t:c[0],i}))).map(x=>`<button data-i="${x.i}">${escH(x.t)}</button>`).join('');
+    $('#v3cout').innerHTML=`第 1 站是哪裡？提示：故事從草莓開始。`;
+    $$('#v3pool button').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.i===step){
+        if(step===0)$('#v3done').innerHTML='';
+        $('#v3done').insertAdjacentHTML('beforeend',(step?'<span class="ar">←</span>':'')+`<span class="lk">${escH(CHAIN[step][0])}</span>`);
+        b.remove();
+        $('#v3cout').innerHTML=`<b class="g">✔ ${escH(CHAIN[step][0])}</b>：${escH(CHAIN[step][1])}`;
+        step++;
+        if(step===CHAIN.length)$('#v3cout').innerHTML+='<br><b class="y">🎞️ 倒帶完成。</b>依能量守恆，煙灰還原成血肉、心跳與呼吸——最後回到一個完整的人。（順序與用字請以課本為準）';
+      }else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);
+        $('#v3cout').innerHTML=step?`✘ 還沒到這一站。想一想：在「${escH(CHAIN[step-1][0])}」之前，受害者經歷了什麼？`:'✘ 倒帶要從最後的畫面開始：落在草莓上的是什麼？';}});}
+  $('#v3reset').onclick=reset;reset();
+  segTabs($('#v3tabs'),b=>{['pair','img','chain'].forEach(m=>$('#v3'+m).hidden=b.dataset.m!==m);});
+})();
+
+/* ================= V4：站在誰的位置／寫作練習 ================= */
+(function(){
+  const ROLES=[
+    {who:'👵 指揮官的家人',see:'庭院是一家人的樂園，草莓要洗乾淨再吃；煙囪冒著煙，日子照常過。',q:'他們知道灰從哪裡來嗎？知道之後，為什麼還能照樣過日子？'},
+    {who:'🧒 孫子雷納．霍斯',see:'長大後才明白祖母那句叮嚀的意思；他回到奧斯威辛，面對家族的歷史。',q:'一個人需要為祖先的罪行負責嗎？「面對」和「負責」有什麼不同？'},
+    {who:'🚂 被送上火車的人',see:'從家、隔離區、車廂到集中營，一路被剝去名字、衣服與尊嚴。',q:'作者為什麼要用倒帶，把他寫回「一個完整的人」，而不是一個數字？'},
+    {who:'📚 好心的鄰居',see:'在書櫃後面挖出暗門，冒著生命危險藏起受迫害的人。',q:'同一個時代，為什麼有人服從、有人冒險行善？是什麼讓人做出不同的選擇？'},
+    {who:'🙋 讀者（你）',see:'吃著甜美的草莓，滑過一則又一則遠方的悲劇新聞。',q:'你的生活中，有沒有哪些「灰」被你不知不覺地洗掉了？可以做的第一步是什麼？'}];
+  $('#v4who').innerHTML=ROLES.map((r,i)=>`<button data-r="${i}"${i?'':' class="on"'}>${r.who}</button>`).join('');
+  const show=i=>{const r=ROLES[i];$('#v4card').innerHTML=`<div class="role-card"><div class="who">${r.who}</div><p><b class="c">他看見的：</b>${escH(r.see)}</p><p class="q"><b>討論：</b>${escH(r.q)}</p></div>`;};
+  segTabs($('#v4who'),b=>show(+b.dataset.r));show(0);
+  const BAD=['不公平','可憐','心疼','過分','可惡','冷酷','冷血','難過','憤怒','悲哀','殘忍','邪惡','我覺得','我認為','真是','非常','好慘','壞人','無情','太過分'];
+  const SW=['同一時間','與此同時','同時','此刻','這時','另一邊','另一頭','牆的另一邊'];
+  const ta=$('#v4txt');
+  function check(){
+    const s=ta.value,len=[...s.replace(/\s/g,'')].length;
+    let html=escH(s);const hits=BAD.filter(w=>s.includes(w));
+    const sws=SW.filter(w=>s.includes(w));
+    /* 先標長詞，避免「同時」蓋掉「同一時間」之外的詞 */
+    sws.sort((a,b)=>b.length-a.length).forEach(w=>{html=html.split(escH(w)).join(`\u0001${escH(w)}\u0002`);});
+    html=html.replace(/\u0001([^\u0002]*)\u0002/g,'<mark class="sw2">$1</mark>');
+    hits.forEach(w=>{html=html.split(escH(w)).join(`<mark>${escH(w)}</mark>`);});
+    $('#v4prev').innerHTML=html||'<span class="hint">（在上面輸入文字，這裡會顯示標記結果）</span>';
+    $('#v4out').innerHTML=`字數 <b>${len}</b>（目標約 200）｜切換鏡頭的詞 <b class="c">${sws.length}</b> 種｜評論字眼 <b class="${hits.length?'r':'g'}">${hits.length}</b> 個`+
+      (hits.length?`<br><span class="r">試著把「${hits.map(escH).join('」「')}」改成看得見的畫面，讓讀者自己下結論。</span>`:(len?(sws.length?'<br><span class="g">很好！沒有直接評論，也有切換鏡頭。再檢查兩個畫面是否真的同時發生。</span>':'<br><span class="o">沒有評論字眼，很好！試著加上「同一時間」「此刻」等詞，讓兩個畫面剪接得更清楚。</span>'):''));
+  }
+  ta.oninput=check;
+  $('#v4demo').onclick=()=>{ta.value='早上七點，我把媽媽洗好的草莓裝進便當盒，蓋子上還有水珠。\n同一時間，地球另一端的果園裡，十二歲的男孩已經彎腰採了三個小時，手指被莖上的細毛刮出紅痕。\n我覺得這真的很不公平。';check();};
+  $('#v4clear').onclick=()=>{ta.value='';check();};
+  check();
+  segTabs($('#v4tabs'),b=>{$('#v4role').hidden=b.dataset.m!=='role';$('#v4write').hidden=b.dataset.m!=='write';});
+})();
+/* ================= Mind map ================= */
+const MINDMAP={"name":"草莓與灰燼——加害者的日常","children":[
+ {"name":"題解與作者","children":[
+  {"name":"文體：紀實文學","children":[{"name":"真實史料"},{"name":"文學筆法"},{"name":"打破虛構與非虛構的界線"}]},
+  {"name":"篇名與副題","children":[{"name":"草莓＝可延續的日常"},{"name":"灰燼＝被抹去的受害者"},{"name":"加害者的日常"}]},
+  {"name":"作者：房慧真","children":[{"name":"《壹週刊》《報導者》記者"},{"name":"凝視不控訴"},{"name":"2016 年度散文獎"}]}]},
+ {"name":"歷史背景","children":[
+  {"name":"納粹大屠殺","children":[{"name":"約六百萬猶太人遇害"},{"name":"隔離區、牲口列車、毒氣室"}]},
+  {"name":"奧斯威辛","children":[{"name":"最大的集中營兼滅絕營"},{"name":"1945 年 1 月 27 日解放"}]},
+  {"name":"人物","children":[{"name":"指揮官魯道夫．霍斯"},{"name":"孫子雷納．霍斯"},{"name":"希姆萊"}]}]},
+ {"name":"課文結構","children":[
+  {"name":"一、庭院的日常","children":[{"name":"玫瑰、池塘、草莓園"},{"name":"囚犯勞動"}]},
+  {"name":"二、草莓要洗乾淨","children":[{"name":"灰燼落在草莓上"},{"name":"洗去罪惡感"}]},
+  {"name":"三、慈愛與罪愆","children":[{"name":"慈父／屠殺執行者"},{"name":"條紋衣遊戲"}]},
+  {"name":"四、高官的家常","children":[{"name":"希姆萊的平凡瑣碎"}]},
+  {"name":"五、倒帶","children":[{"name":"從灰燼到隔離區"},{"name":"書櫃後的一個完整的人"}]}]},
+ {"name":"寫作手法","children":[
+  {"name":"對比並置","children":[{"name":"草莓園／焚化爐"},{"name":"下午茶／無水無糧"}]},
+  {"name":"蒙太奇剪接","children":[{"name":"溫馨與死亡交替切換"}]},
+  {"name":"象徵","children":[{"name":"草莓、灰燼、洗"},{"name":"圍牆、條紋衣、暗門"}]},
+  {"name":"倒敘鏈","children":[{"name":"能量守恆，還原成人"}]},
+  {"name":"冷靜凝視","children":[{"name":"不煽情、不控訴"}]}]},
+ {"name":"主旨與思辨","children":[{"name":"平庸之惡（鄂蘭）"},{"name":"服從與責任"},{"name":"旁觀者：洗去他人如洗去灰"},{"name":"人可以選擇：好心鄰居"}]}]};
+(function(){
+  const box=$('#mindmap');if(!MINDMAP){box.textContent='（心智圖資料尚未載入）';return;}
+  const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+  const COLORS=['#ffd84d','#36e0ff','#ff9f43','#3ee08f','#ff7aa8','#b48cff'];
+  const node=n=>n.children&&n.children.length?`<details open><summary>${esc(n.name)}</summary>${
+      n.children.every(c=>!c.children||!c.children.length)?`<div class="mm-leaf">${n.children.map(c=>`<span>${esc(c.name)}</span>`).join('')}</div>`:n.children.map(node).join('')}</details>`
+    :`<div class="mm-leaf"><span>${esc(n.name)}</span></div>`;
+  box.innerHTML=`<div class="mm-root">${esc(MINDMAP.name)}</div><div class="mm-grid">${(MINDMAP.children||[]).map((b,i)=>
+    `<div class="mm-br" style="--bc:${COLORS[i%COLORS.length]}"><h4>${esc(b.name)}</h4>${(b.children||[]).map(node).join('')}</div>`).join('')}</div>`;
+  $('#mmOpen').onclick=()=>$$('#mindmap details').forEach(d=>d.open=true);
+  $('#mmClose').onclick=()=>$$('#mindmap details').forEach(d=>d.open=false);
+})();
+
+/* ================= Flashcards ================= */
+const CARDS_RAW=[
+{"f":"紀實文學的定義是什麼？","b":"以真實的人、事、史料為材料，經採訪、閱讀與查證，再用文學筆法寫成；事實是真的，寫法是文學的。"},
+{"f":"本課和第九課〈一點六米寬的樓梯〉在取材上有什麼不同？","b":"第九課是作者親身在場觀察；本課以大量閱讀歷史資料、回憶與證詞為基礎，重建七、八十年前的現場。"},
+{"f":"篇名中的「草莓」象徵什麼？","b":"可以延續下去的「日常」；在大屠殺這種非常時期，這份日常顯得奢侈又諷刺。"},
+{"f":"篇名中的「灰燼」象徵什麼？","b":"集中營焚化爐燒掉的人，從煙囪飄出、落在草莓上——被抹去的受害者。"},
+{"f":"草莓與灰燼是什麼關係？","b":"既是強烈對比，又真的黏在一起（共生）：加害者的美好生活建立在他人的死亡上。"},
+{"f":"副題「加害者的日常」說明作者把鏡頭對準哪裡？","b":"不是受害者的苦難，而是加害者種花、採草莓、帶孩子的家居生活；作者說這比「邪惡」本身更吸引她。"},
+{"f":"作者房慧真曾在哪兩家媒體擔任記者？","b":"《壹週刊》與《報導者》。"},
+{"f":"房慧真的寫作態度是什麼？","b":"冷靜「凝視」，像電影長鏡頭般保持距離，不煽情、不直接控訴，讓畫面自己說話。"},
+{"f":"〈草莓與灰燼〉曾獲什麼獎？收錄在哪本書？","b":"2016 年度散文獎；收錄於散文集《草莓與灰燼》（麥田，2022）。"},
+{"f":"楊佳嫻說她在大學課堂把這篇文章當作什麼來教？","b":"「情感教育，也當作倫理教育」，追問什麼是庸常中的惡。"},
+{"f":"奧斯威辛集中營位於哪裡？約有多少人在此遇害？","b":"德軍占領下的波蘭；估計約一百一十萬人遇害，多數是猶太人。"},
+{"f":"魯道夫．霍斯是誰？","b":"奧斯威辛集中營的指揮官，一家人住在緊鄰集中營圍牆的別墅；戰後受審，1947 年被處以絞刑。"},
+{"f":"雷納．霍斯是誰？","b":"魯道夫．霍斯的孫子；成年後公開面對家族歷史，並投入反對新納粹的教育工作。"},
+{"f":"奧斯威辛在哪一天被解放？這一天後來成為什麼紀念日？","b":"1945 年 1 月 27 日，由蘇聯軍隊解放；聯合國訂為「國際大屠殺紀念日」。"},
+{"f":"霍斯家的庭院有哪些景物？由誰維護？","b":"玫瑰、池塘、草莓園；修剪花草、砌牆、挖池塘的勞力來自圍牆外集中營的囚犯。"},
+{"f":"祖母為什麼叮嚀「草莓一定要洗得很乾淨」？","b":"因為焚化爐煙囪飄出的灰，越過圍牆落在院子的草莓上。"},
+{"f":"「洗草莓」這個動作象徵什麼？","b":"洗掉罪惡感、洗掉對他人存在的感知——對他人的苦難視而不見。"},
+{"f":"孩子穿條紋衣模仿囚犯玩遊戲，這個細節有什麼效果？","b":"天真的遊戲與真實的囚衣重疊，形成令人不寒而慄的反諷。"},
+{"f":"作者寫希姆萊個子不高、戴小圓眼鏡、有腸胃毛病，用意是什麼？","b":"呈現加害者的普通與瑣碎：惡不一定長得像怪物，呼應「平庸之惡」。"},
+{"f":"屠殺被說成「處理」「結清」，反映了什麼？","b":"把人變成待處理的數字與業務，讓殺人看起來像普通工作，減輕執行者的良心不安。"},
+{"f":"什麼是「蒙太奇」？本文如何運用？","b":"電影術語，把不同畫面剪接在一起產生新意義；本文把庭院下午茶與焚化爐黑煙等畫面交替切換，讓慈愛與罪愆並存。"},
+{"f":"請舉兩組本文「加害者日常／受害者處境」的對比。","b":"例如：草莓園／焚化爐；一家團聚／家人被拆散；下午茶／八天七夜無水無糧；孩子穿條紋衣玩遊戲／囚犯穿條紋衣被奴役。"},
+{"f":"結尾的「倒帶」從哪裡開始、到哪裡結束？","b":"從草莓上的灰燼開始，經煙囪、毒氣室、火車、隔離區，最後回到藏在好心鄰居書櫃後暗門裡的那個人。"},
+{"f":"結尾為什麼借用「能量守恆」？","b":"用物質不滅表達人的存在不該被抹去：煙灰可以還原成血肉、心跳與呼吸，最後回到一個完整的人。"},
+{"f":"「書櫃後的暗門」象徵什麼？","b":"人性的微光：同一個黑暗時代，也有人冒險相救——人可以選擇。"},
+{"f":"「圍牆」在本文象徵什麼？","b":"劃分「我們」與「他們」，也隔開了良知；一牆之隔，一邊是樂園，一邊是死亡。"},
+{"f":"什麼是漢娜．鄂蘭的「平庸之惡」？","b":"許多罪行不是由惡魔犯下，而是由不思考、只服從、把屠殺當成工作的普通人完成。"},
+{"f":"本文的主旨是什麼？","b":"並置加害者的溫馨日常與受害者化為灰燼的命運，揭示惡藏在平凡與服從之中，為受害者找回尊嚴，並提醒讀者別對他人的苦難視而不見。"},
+{"f":"迷思：「加害者一定是冷血怪物，跟我們完全不同。」錯在哪？","b":"本文刻意呈現加害者愛家、種花、會生病；正因為是普通人，惡才更可怕。"},
+{"f":"迷思：「草莓只代表美好，和灰燼沒有關係。」錯在哪？","b":"灰真的落在草莓上：美好的生活正建立在他人的死亡上，兩者既對比又共生。"},
+{"f":"迷思：「作者不直接批判納粹，所以立場不明確。」錯在哪？","b":"不控訴不等於沒有立場；作者用冷靜凝視與對比並置表達立場，比口號更有力量。"},
+{"f":"迷思：「這是外國的舊歷史，和我們無關。」錯在哪？","b":"本文要讀者反省自己是否也在安穩日常中「洗去他人如洗去灰」；歧視、霸凌與冷漠在任何時代都可能發生。"},
+{"f":"本文與第九課〈一點六米寬的樓梯〉有什麼共同的寫法？","b":"都把兩種處境並置對照（窄梯／寬梯、草莓／灰燼），不直接評論，讓讀者自己看見落差。"}];
+/* NotebookLM 學習卡的數學式是 LaTeX，這裡轉成 Unicode 文字顯示。
+   下標（log₂、log_b a）與複雜的上標用標記 \u0001…\u0002（sub）、\u0003…\u0004（sup），顯示時由 cardHTML() 轉成 HTML。 */
+function tex2u(s){
+  const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','−':'⁻','-':'⁻','n':'ⁿ','x':'ˣ','m':'ᵐ','t':'ᵗ','a':'ᵃ','b':'ᵇ','k':'ᵏ','h':'ʰ','i':'ⁱ','u':'ᵘ','v':'ᵛ','y':'ʸ','p':'ᵖ'};
+  const supOK=t=>t.length<=2||/^[−\-+]?\d+$/.test(t);
+  const sup=t=>[...t].every(c=>SUP[c])&&supOK(t)?[...t].map(c=>SUP[c]).join(''):'\u0003'+t+'\u0004';
+  const simple=t=>/^[\w.]+$/.test(t);
+  return s.replace(/\$([^$]+)\$/g,(_,m)=>{
+    m=m.replace(/\\left|\\right/g,'').replace(/\\%/g,'%').replace(/\\mathbb\{R\}/g,'ℝ').replace(/\\mathbb\{Z\}/g,'ℤ')
+     .replace(/\\text\{([^{}]*)\}/g,'$1').replace(/\\Delta/g,'Δ').replace(/\\in\b/g,'∈').replace(/\}\\log/g,'} log').replace(/\\log/g,'log')
+     .replace(/\\neq/g,'≠').replace(/\\le(q)?/g,'≤').replace(/\\ge(q)?/g,'≥').replace(/\\times/g,'×').replace(/\\div/g,'÷')
+     .replace(/\\cdot/g,'·').replace(/\\implies/g,'⇒').replace(/\\Rightarrow/g,'⇒').replace(/\\to/g,'→').replace(/\\infty/g,'∞')
+     .replace(/\\approx/g,'≈').replace(/\\pm/g,'±').replace(/\\,|\\;|\\ /g,' ').replace(/-/g,'−');
+    for(let k=0;k<12;k++){const o=m;
+      m=m.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(_,a,b)=>(simple(a)?a:'('+a+')')+'/'+(simple(b)?b:'('+b+')'))
+         .replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,(_,n,x)=>[...n].map(c=>SUP[c]||c).join('')+'√'+(simple(x)?x:'('+x+')'))
+         .replace(/\\sqrt\{([^{}]*)\}/g,(_,x)=>'√'+(simple(x)?x:'('+x+')'))
+         .replace(/_\{([^{}]*)\}/g,'\u0001$1\u0002').replace(/_([0-9A-Za-z])/g,'\u0001$1\u0002')
+         .replace(/\^\{([^{}]*)\}/g,(_,t)=>sup(t)).replace(/\^([0-9a-z+−])/g,(_,c)=>SUP[c]||'^'+c);
+      if(m===o)break;}
+    return m.replace(/[{}]/g,'').replace(/\\/g,'');
+  });
+}
+/* 先跳脫 HTML（卡片裡有 1 < x < 5 這種字），再把標記換成 <sub>/<sup> */
+const cardHTML=s=>{const d=document.createElement('div');d.textContent=s;
+  return d.innerHTML.replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>').replace(/\u0003/g,'<sup class="ex">').replace(/\u0004/g,'</sup>');};
+const CARDS=CARDS_RAW.map(c=>({f:tex2u(c.f),b:tex2u(c.b)}));
+(function(){
+  const KEY='chi3-l10-cards';let mark={};try{mark=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){mark={};}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mark));}catch(e){}};
+  let order=CARDS.map((_,i)=>i),filter='all',pos=0;
+  const fc=$('#fc');
+  const list=()=>filter==='all'?order:order.filter(i=>mark[i]!=='know');
+  function show(){
+    const L=list();
+    if(!CARDS.length){$('#fcFront').textContent='（學習卡資料尚未載入）';$('#fcStat').textContent='';return;}
+    if(!L.length){$('#fcFront').textContent='🎉 全部都會了！按「清除標記」或切回「全部」再練一次。';$('#fcBack').textContent='';fc.classList.remove('flip');statLine();return;}
+    pos=(pos+L.length)%L.length;const i=L[pos],c=CARDS[i];fc.classList.remove('flip');
+    const tag=`第 ${pos+1} / ${L.length} 張`+(mark[i]==='know'?'　✔ 會了':mark[i]==='again'?'　↻ 再複習':'');
+    $('#fcFront').innerHTML=cardHTML(c.f);$('#fcBack').innerHTML=cardHTML(c.b);$('#fcTagF').textContent=tag;$('#fcTagB').textContent=tag+'　答案';statLine();
+  }
+  function statLine(){const k=Object.values(mark).filter(v=>v==='know').length,a=Object.values(mark).filter(v=>v==='again').length;
+    $('#fcStat').textContent=`共 ${CARDS.length} 張｜我會了 ${k}｜再複習 ${a}｜未標記 ${CARDS.length-k-a}`;}
+  const flip=()=>fc.classList.toggle('flip');
+  fc.onclick=flip;$('#fcFlip').onclick=flip;
+  $('#fcPrev').onclick=()=>{pos--;show();};$('#fcNext').onclick=()=>{pos++;show();};
+  $('#fcShuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;show();};
+  const setMark=v=>{const L=list();if(!L.length)return;mark[L[pos]]=v;save();if(filter==='todo'&&v==='know'){show();}else{pos++;show();}};
+  $('#fcKnow').onclick=()=>setMark('know');$('#fcAgain').onclick=()=>setMark('again');
+  $('#fcReset').onclick=()=>{mark={};save();pos=0;show();};
+  segTabs($('#fcFilter'),b=>{filter=b.dataset.f;pos=0;show();});
+  fc.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){flip();e.preventDefault();}if(e.key==='ArrowRight'){pos++;show();}if(e.key==='ArrowLeft'){pos--;show();}});
+  show();
+})();
+
+/* ================= Tools panel ================= */
+(function(){
+  const tools=$('#tools'),head=$('#toolsHead');
+  /* 收合／展開：收合時只剩左側圖示列，頁面內容自動讓位（body.tools-min） */
+  const MINKEY='lesson-tools-min';
+  function setMin(m){tools.classList.toggle('min',m);document.body.classList.toggle('tools-min',m);
+    const b=$('#toolsMin');b.textContent=m?'»':'«';b.title=m?'展開教學工具':'收合成工具列';
+    try{localStorage.setItem(MINKEY,m?'1':'0');}catch(e){}}
+  let saved=null;try{saved=localStorage.getItem(MINKEY);}catch(e){}
+  setMin(saved!==null?saved==='1':innerWidth<900);
+  $$('.tool-tabs button').forEach(b=>b.onclick=()=>{$$('.tool-tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tool-pane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(tools.classList.contains('min'))setMin(false);});
+  $('#toolsMin').onclick=e=>{e.stopPropagation();setMin(!tools.classList.contains('min'));};
+
+  /* big overlay */
+  const big=$('#bigShow');let bigMode=null;
+  big.onclick=()=>{big.classList.remove('on','alarm');bigMode=null;};
+  function showBig(text,sub,mode){$('#bigNum').textContent=text;$('#bigSub').textContent=sub;big.classList.add('on');bigMode=mode;}
+
+  /* audio */
+  let ac=null;function beep(times=3){if(!$('#tSound').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<times;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(ac.destination);
+      const t0=ac.currentTime+i*0.45;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.4,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.35);o.start(t0);o.stop(t0+0.4);}}catch(e){}}
+
+  /* lottery */
+  let drawn=[],rolling=false;
+  function pool(){const a=+$('#lotFrom').value,b=+$('#lotTo').value,lo=Math.min(a,b),hi=Math.max(a,b);const arr=[];for(let i=lo;i<=hi;i++)if(!$('#lotNoRep').checked||!drawn.includes(i))arr.push(i);return arr;}
+  function hist(){$('#lotHist').innerHTML=drawn.map(n=>`<span>${n}</span>`).join('');$('#lotInfo').textContent=`已抽 ${drawn.length} 位，剩 ${pool().length} 位可抽`;}
+  $('#lotGo').onclick=()=>{if(rolling)return;const p=pool();if(!p.length){$('#lotNum').textContent='抽完';return;}
+    rolling=true;const num=$('#lotNum');const t0=performance.now();
+    const tick=()=>{num.textContent=p[Math.floor(Math.random()*p.length)];if(performance.now()-t0<1300){setTimeout(tick,60+(performance.now()-t0)/12);}
+      else{const pick=p[Math.floor(Math.random()*p.length)];num.textContent=pick;drawn.push(pick);hist();rolling=false;beep(1);
+        if($('#lotBig').checked)showBig(pick,'抽中座號 · 點任意處關閉','lot');}};
+    tick();};
+  $('#lotReset').onclick=()=>{drawn=[];$('#lotNum').textContent='?';hist();};
+  ['lotFrom','lotTo','lotNoRep'].forEach(id=>$('#'+id).onchange=hist);hist();
+
+  /* timer */
+  let total=180,remain=180000,endAt=0,running=false,iv=null;
+  const disp=$('#tDisp'),startBtn=$('#tStart');
+  const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+  function render(){disp.textContent=fmt(remain);if(bigMode==='timer')$('#bigNum').textContent=fmt(remain);}
+  function stop(){running=false;clearInterval(iv);startBtn.textContent=remain>0?'▶ 繼續':'▶ 開始';startBtn.classList.remove('stop');}
+  function set(sec){stop();total=Math.max(0,sec);remain=total*1000;disp.classList.remove('alarm');big.classList.remove('alarm');startBtn.textContent='▶ 開始';render();}
+  startBtn.onclick=()=>{if(running){remain=Math.max(0,endAt-Date.now());stop();render();return;}
+    if(remain<=0)remain=total*1000;if(remain<=0)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+    disp.classList.remove('alarm');big.classList.remove('alarm');
+    running=true;endAt=Date.now()+remain;startBtn.textContent='⏸ 暫停';startBtn.classList.add('stop');
+    iv=setInterval(()=>{remain=Math.max(0,endAt-Date.now());render();if(remain<=0){stop();disp.classList.add('alarm');if(bigMode==='timer'){big.classList.add('alarm');$('#bigSub').textContent='時間到！點任意處關閉';}beep(4);}},200);};
+  $('#tReset').onclick=()=>set(total);
+  $$('[data-s]').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const cur=running?Math.max(0,endAt-Date.now()):remain;const nv=Math.max(0,cur+(+b.dataset.d)*1000);
+    if(running){endAt=Date.now()+nv;remain=nv;}else{remain=nv;total=Math.ceil(nv/1000);}disp.classList.remove('alarm');render();});
+  $('#tBig').onclick=()=>showBig(fmt(remain),running?'計時中 · 點任意處關閉':'點任意處關閉','timer');
+
+  /* pen */
+  const cv=$('#ink'),ctx=cv.getContext('2d');let strokes=[],cur=null,active=false,color='#ff5a5a',mode='pen';
+  const COLORS=['#ff5a5a','#ffd84d','#36e0ff','#3ee08f','#ffffff','#000000'];
+  $('#penColors').innerHTML=COLORS.map((c,i)=>`<button class="sw ${i?'':'on'}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('');
+  $$('#penColors .sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;$$('#penColors .sw').forEach(x=>x.classList.toggle('on',x===b));if(mode==='er')setMode('pen');});
+  function setMode(m){mode=m;$$('#penModes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));}
+  $$('#penModes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);redraw();}
+  function redraw(){ctx.clearRect(0,0,innerWidth,innerHeight);const sx=scrollX,sy=scrollY;
+    for(const s of strokes){if(s.pts.length<1)continue;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.globalCompositeOperation=s.mode==='er'?'destination-out':'source-over';ctx.globalAlpha=s.mode==='hl'?0.35:1;
+      ctx.strokeStyle=s.color;ctx.lineWidth=s.mode==='hl'?s.size*3:(s.mode==='er'?s.size*4:s.size);
+      ctx.beginPath();ctx.moveTo(s.pts[0][0]-sx,s.pts[0][1]-sy);for(const p of s.pts)ctx.lineTo(p[0]-sx,p[1]-sy);if(s.pts.length===1)ctx.lineTo(s.pts[0][0]-sx+0.1,s.pts[0][1]-sy);ctx.stroke();ctx.restore();}}
+  let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;redraw();});};
+  addEventListener('resize',size);addEventListener('scroll',()=>{if(strokes.length)sched();},{passive:true});
+  cv.addEventListener('pointerdown',e=>{if(!active)return;cv.setPointerCapture(e.pointerId);cur={mode,color,size:+$('#penSize').value,pts:[[e.clientX+scrollX,e.clientY+scrollY]]};strokes.push(cur);sched();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push([e.clientX+scrollX,e.clientY+scrollY]);sched();});
+  const end=()=>{cur=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{scrollBy(0,e.deltaY);},{passive:true});
+  function setActive(on){active=on;cv.classList.toggle('active',on);document.body.classList.toggle('inking',on);
+    const b=$('#penToggle');b.textContent=on?'⏹ 結束畫筆':'✏️ 開始畫筆';b.classList.toggle('stop',on);}
+  $('#penToggle').onclick=()=>setActive(!active);
+  $('#penUndo').onclick=()=>{strokes.pop();redraw();};
+  $('#penClear').onclick=()=>{strokes=[];redraw();};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)setActive(false);lb.classList.remove('on');big.classList.remove('on','alarm');bigMode=null;}
+    if((e.ctrlKey||e.metaKey)&&e.key==='z'&&active){strokes.pop();redraw();e.preventDefault();}});
+  size();
+})();
+
+/* ================= Superscript exponents =================
+   把文字裡的 a^(m/n)、2^√2、2^1.41 自動改成真正的上標（HTML 用 <sup>，SVG 用縮小上移的 tspan）。
+   互動圖形每次重畫的文字也會被 MutationObserver 自動轉換。 */
+(function(){
+  const RE=/\^(\((?:[^()]|\([^()]*\))*\)|√?[0-9A-Za-z.]+)/g;
+  const SVGNS='http://www.w3.org/2000/svg';
+  function fix(t){
+    const s=t.nodeValue,p=t.parentNode;if(!s||s.indexOf('^')<0||!p)return;
+    if(p.closest&&p.closest('script,style,textarea,title'))return;
+    const svg=p instanceof SVGElement;const frag=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;
+    const plain=x=>{if(!x)return;if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.textContent=x;frag.appendChild(ts);}else frag.appendChild(document.createTextNode(x));};
+    while((m=RE.exec(s))){
+      plain(s.slice(last,m.index));
+      let e=m[1];if(e[0]==='('&&e[e.length-1]===')')e=e.slice(1,-1);
+      if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.setAttribute('baseline-shift','super');ts.setAttribute('font-size','72%');ts.textContent=e;frag.appendChild(ts);}
+      else{const su=document.createElement('sup');su.className='ex';su.textContent=e;frag.appendChild(su);}
+      last=RE.lastIndex;}
+    if(!last)return;plain(s.slice(last));p.replaceChild(frag,t);
+  }
+  function scan(root){
+    if(root.nodeType===3){fix(root);return;}
+    if(root.nodeType!==1)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf('^')>=0?1:3});
+    const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver(ms=>ms.forEach(mu=>{if(mu.type==='characterData')fix(mu.target);else mu.addedNodes.forEach(scan);}))
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+
+/* nav highlight */
+(function(){const links=$$('nav.top a');const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+  $$('.unit').forEach(s=>io.observe(s));})();
+</script>
+</body>
+</html>
