@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赤壁賦｜高中國文第三冊第十一課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06142b; --panel:#0b2147; --panel2:#0f2c5c; --line:rgba(120,190,255,.18);
+  --ink:#e8f1ff; --mute:#9fb6d9; --cyan:#36e0ff; --yellow:#ffd84d; --pink:#ff7aa8;
+  --orange:#ff9f43; --green:#3ee08f; --red:#ff5a5a; --radius:16px;
+  --tools-w:250px; --rail-w:60px; --side:var(--tools-w);
+}
+body.tools-min{--side:var(--rail-w)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(80,150,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(80,150,255,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6;
+  padding-left:var(--side); transition:padding-left .2s;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+
+/* ---------- Hero & nav ---------- */
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/slides/slide01.jpg) 100% 0%/max(300%,1200px) auto;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 75%);mask-image:linear-gradient(180deg,#000 45%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,43,.1),rgba(6,20,43,.95))}
+.hero-in{position:relative;z-index:1;padding:40px 24px 28px;max-width:1200px;width:100%;margin:0 auto}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:14px}
+.hero h1{margin:6px 0 4px;font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 24px rgba(54,224,255,.35)}
+.hero p{margin:0;color:var(--mute);font-size:17px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,20,43,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap}
+nav.top a{color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;background:var(--panel)}
+nav.top a:hover,nav.top a.on{border-color:var(--cyan);color:var(--cyan)}
+nav.top a b{color:var(--yellow);margin-right:6px}
+@media(max-width:700px){nav.top .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px}nav.top .in::-webkit-scrollbar{display:none}nav.top a{white-space:nowrap}main{padding:8px 16px 80px}}
+
+main{max-width:1200px;margin:0 auto;padding:8px 24px 80px}
+
+/* ---------- Units ---------- */
+.unit{scroll-margin-top:64px;padding:36px 0 12px;border-bottom:1px dashed var(--line)}
+.unit-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.tag{flex:none;font-weight:900;font-size:22px;color:#06142b;background:var(--yellow);border-radius:12px;padding:6px 12px;box-shadow:0 0 18px rgba(255,216,77,.35)}
+.unit-head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.25}
+.unit-head ul{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.unit-head li{margin:2px 0}
+.grid-a{display:grid;grid-template-columns:3fr 1fr;gap:18px;align-items:start}
+.grid-b{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.grid-a,.grid-b{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--cyan);display:flex;align-items:center;gap:8px;letter-spacing:.05em}
+.card h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#06142b;font-size:13px;font-weight:900}
+
+/* ---------- Carousel ---------- */
+.carousel{outline:none}
+.car-stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y}
+.car-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
+.car-stage img.on{opacity:1}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:none;border-radius:10px;background:rgba(6,20,43,.6);font-size:34px;line-height:1;opacity:.75}
+.car-btn:hover{opacity:1;background:rgba(54,224,255,.35)}
+.car-btn.prev{left:8px}.car-btn.next{right:8px}
+.car-fs{position:absolute;top:8px;right:8px;border:none;border-radius:8px;background:rgba(6,20,43,.6);padding:4px 10px;font-size:18px}
+.car-stage:fullscreen{border-radius:0}
+.car-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:none;background:rgba(159,182,217,.35);padding:0}
+.dot.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.count{color:var(--mute);font-size:14px}
+
+/* ---------- Infographic crop ---------- */
+.info-crop{width:100%;border-radius:12px;background-repeat:no-repeat;cursor:zoom-in;border:1px solid var(--line);background-color:#f6f3ec;transition:transform .2s}
+.info-crop:hover{transform:scale(1.02)}
+.cap{color:var(--mute);font-size:13px;margin-top:6px;text-align:center}
+
+/* ---------- Interactive ---------- */
+.viz svg{width:100%;height:auto;display:block;background:rgba(3,12,28,.55);border-radius:12px;border:1px solid var(--line);touch-action:none}
+.viz .lbl{fill:var(--ink);font-size:15px;font-weight:700;paint-order:stroke;stroke:#06142b;stroke-width:4px}
+.viz .sm{font-size:13px;font-weight:500}
+sup.ex{font-size:.72em;line-height:0;position:relative;top:-.05em;margin-left:.04em;font-weight:inherit}
+.handle{cursor:grab;fill:#fff;stroke:var(--cyan);stroke-width:3}
+.handle:hover{fill:var(--cyan)}
+.readout{margin-top:10px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px}
+.readout .big{font-size:20px;font-weight:700}
+.y{color:var(--yellow)}.c{color:var(--cyan)}.p{color:var(--pink)}.o{color:var(--orange)}.g{color:var(--green)}.r{color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button,.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;font-size:14px}
+.seg button.on,.btn.pri{background:var(--cyan);color:#06142b;border-color:var(--cyan);font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl input[type=range]{accent-color:var(--cyan);width:150px;vertical-align:middle}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+
+/* ---------- Quiz ---------- */
+.q{padding:10px 0;border-bottom:1px dashed var(--line)}
+.qt{margin:0 0 8px;font-size:16px}
+.qt b{color:var(--yellow);margin-right:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:7px 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+.opt span{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--panel2);font-size:12px;font-weight:700}
+.opt:hover{border-color:var(--cyan)}
+.answered .opt{cursor:default}
+.opt.right{border-color:var(--green);background:rgba(62,224,143,.18)}
+.opt.wrong{border-color:var(--red);background:rgba(255,90,90,.18)}
+.exp{margin:6px 0 0;font-size:14px;display:none}
+.exp.ok{display:block;color:var(--green)}.exp.no{display:block;color:#ffb3b3}
+.q-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.score{font-weight:700;color:var(--yellow)}
+
+/* ---------- YouTube ---------- */
+.yt-player{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.yt-player iframe{width:100%;height:100%;border:0;display:block}
+.yt-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.yt-bar a{color:var(--cyan);font-size:14px}
+
+/* ---------- Review ---------- */
+.review-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+.full-info{width:100%;border-radius:12px;cursor:zoom-in;display:block}
+video{width:100%;border-radius:12px;background:#000;display:block}
+
+/* ---------- Lightbox / big overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(2,8,20,.88);display:none;place-items:center;padding:20px}
+.overlay.on{display:grid}
+.overlay img{max-width:96vw;max-height:94vh;border-radius:10px}
+#bigShow .bignum{font-size:min(38vw,60vh);font-weight:900;line-height:1;color:var(--yellow);text-shadow:0 0 60px rgba(255,216,77,.5);font-variant-numeric:tabular-nums}
+#bigShow .bigsub{text-align:center;color:var(--mute);font-size:22px;margin-top:10px}
+#bigShow.alarm .bignum{color:var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- Tools panel ---------- */
+/* 左側直式工具列：固定在左邊、整個高度；頁面內容用 body 的 padding-left 讓位，所以不會被遮住。
+   收合時變成 60px 寬的圖示列（body.tools-min）。 */
+.tools{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:1000;background:rgba(11,33,71,.98);border-right:1px solid rgba(54,224,255,.45);box-shadow:4px 0 24px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:width .2s}
+.tools-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;background:linear-gradient(180deg,#123a78,#0e2d5f);user-select:none;font-weight:700;white-space:nowrap}
+.tools-head button{border:none;background:rgba(255,255,255,.14);border-radius:8px;width:34px;height:30px;font-size:16px;flex:none}
+.tools-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px}
+.tool-tabs{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px}
+.tool-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:15px;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap}
+.tool-tabs i{font-style:normal;font-size:20px;line-height:1}
+.tool-tabs button.on{background:var(--cyan);color:#06142b;font-weight:700;border-color:var(--cyan)}
+.tools.min .tools-head{justify-content:center;padding:12px 0}
+.tools.min .tools-head .lbl,.tools.min .tool-tabs span,.tools.min .tool-pane{display:none!important}
+.tools.min .tools-body{padding:10px 8px}
+.tools.min .tool-tabs button{justify-content:center;padding:10px 0}
+.tool-pane{display:none}.tool-pane.on{display:block}
+.trow{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.trow input[type=number]{width:70px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#06142b;color:var(--ink)}
+.tbtn{flex:1;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 4px;font-size:14px}
+.tbtn.on{border-color:var(--cyan);color:var(--cyan)}
+.tbig{width:100%;border:none;border-radius:12px;padding:10px;font-size:17px;font-weight:900;background:linear-gradient(90deg,var(--yellow),#ffb84d);color:#06142b;margin:6px 0}
+.tbig.stop{background:linear-gradient(90deg,var(--pink),var(--red));color:#fff}
+.lot-num{text-align:center;font-size:72px;font-weight:900;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums;min-height:80px}
+.lot-hist{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;font-size:13px}
+.lot-hist span{background:var(--panel2);border-radius:6px;padding:1px 7px}
+.lot-info{font-size:13px;color:var(--mute)}
+.chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.timer-disp{text-align:center;font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--cyan);line-height:1.15}
+.timer-disp.alarm{color:var(--red);animation:blink .5s steps(2) infinite}
+.swatches{display:flex;gap:8px;margin:8px 0}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+#ink{position:fixed;inset:0;z-index:900;pointer-events:none}
+#ink.active{pointer-events:auto;cursor:crosshair}
+body.inking .tools{box-shadow:inset 0 0 0 3px var(--pink),4px 0 24px rgba(0,0,0,.35)}
+@media(max-width:700px){:root{--tools-w:210px;--rail-w:52px}}
+.info-strip{margin-bottom:18px}
+.stack{display:grid;gap:18px;align-content:start}
+.info-strip .info-crop{max-width:1100px;margin:0 auto}
+/* ---------- Mind map ---------- */
+.mm-root{text-align:center;margin:0 auto 16px;max-width:420px;padding:12px 18px;border-radius:14px;background:linear-gradient(90deg,#36e0ff,#7aa8ff);color:#06142b;font-weight:900;font-size:22px;box-shadow:0 0 24px rgba(54,224,255,.35)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.mm-br{border:1px solid var(--line);border-top:4px solid var(--bc);border-radius:14px;background:rgba(3,12,28,.5);padding:10px 12px}
+.mm-br h4{margin:0 0 8px;color:var(--bc);font-size:17px}
+.mm-br details{margin:6px 0;border-left:2px solid var(--bc);padding-left:10px}
+.mm-br summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+.mm-br summary::-webkit-details-marker{display:none}
+.mm-br summary::before{content:'▸ ';color:var(--bc)}
+.mm-br details[open]>summary::before{content:'▾ '}
+.mm-leaf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.mm-leaf span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+/* ---------- Flashcards ---------- */
+.fc-wrap{max-width:760px;margin:0 auto}
+.fc{perspective:1200px;cursor:pointer;height:280px;outline:none}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:24px 28px;text-align:center;font-size:clamp(18px,2.6vw,26px);font-weight:700;line-height:1.5;overflow:auto}
+.fc-front{background:linear-gradient(160deg,#123a78,#0b2147);border:2px solid var(--cyan)}
+.fc-back{background:linear-gradient(160deg,#1b4d3a,#0b2a24);border:2px solid var(--green);transform:rotateY(180deg);font-weight:500}
+.fc-tag{position:absolute;top:10px;left:14px;font-size:13px;color:var(--mute);font-weight:500}
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.fc-stat{color:var(--mute);font-size:14px;text-align:center;margin-top:8px}
+@media(max-width:700px){.fc{height:320px}}
+
+
+/* ---------- 國文第十一課專用 ---------- */
+.tag{background:#f2d48b;box-shadow:0 0 18px rgba(242,212,139,.35)}
+.viz svg .zone{cursor:pointer;transition:filter .2s}
+.viz svg .zone:hover{filter:brightness(1.25)}
+.sorter{display:grid;gap:8px}
+.sort-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(3,12,28,.5);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sort-item .st{flex:1 1 220px;font-size:15px}
+.sort-item .sb{display:flex;gap:6px;flex-wrap:wrap}
+.sort-item .sb button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:13px}
+.sort-item.ok{border-color:var(--green);background:rgba(62,224,143,.12)}
+.sort-item.no{border-color:var(--red);background:rgba(255,90,90,.12)}
+.sort-item .fb{flex-basis:100%;font-size:13px;color:var(--mute);display:none}
+.sort-item.ok .fb,.sort-item.no .fb{display:block}
+.tour-step{display:grid;gap:4px}
+.tour-step .ttl{font-size:19px;font-weight:900;color:var(--yellow)}
+.tour-step .row{font-size:15px}
+.tour-step .row b{display:inline-block;min-width:3.6em;color:var(--cyan)}
+.note{font-size:13px;color:var(--mute);border-left:3px solid #f2d48b;padding:4px 10px;margin:0 0 14px;background:rgba(242,212,139,.06);border-radius:0 8px 8px 0}
+.grid-b>*,.review-grid>*{min-width:0}
+/* 字詞點讀 */
+.classic{font-family:"Noto Serif TC","PMingLiU","MingLiU",serif;font-size:19px;line-height:2.1;letter-spacing:.06em;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-height:380px;overflow:auto}
+.classic p{margin:0 0 10px;text-indent:2em}
+.classic .pn{font-family:"Noto Sans TC",sans-serif;font-size:12px;color:var(--mute);margin-right:6px;letter-spacing:0;text-indent:0}
+.classic .w{color:var(--yellow);border-bottom:2px dotted rgba(255,216,77,.6);cursor:pointer;border-radius:3px}
+.classic .w:hover,.classic .w.on{background:rgba(255,216,77,.22)}
+.gloss-out{min-height:58px}
+.gloss-out .t{font-size:22px;font-weight:900;color:var(--yellow);margin-right:10px}
+.gloss-out .zy{color:var(--cyan);font-size:18px;margin-right:10px}
+/* 蘇軾一生 */
+.life-card{min-height:96px}
+.life-card .yr{color:var(--cyan);font-weight:700;margin-right:8px}
+.life-card .pl{font-size:20px;font-weight:900;color:var(--yellow)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">高中國文 第三冊（翰林版）· 第十一課</div>
+    <h1>赤壁賦</h1>
+    <p>蘇軾 · 宋代文賦 ｜ 一 題解與作者 ｜ 二 泛舟與客之悲 ｜ 三 蘇子之理 ｜ 四 寫作手法與主旨</p>
+  </div>
+</header>
+
+<nav class="top"><div class="in">
+  <a href="../" title="回到第三冊目錄"><b>⌂</b>第三冊</a>
+  <a href="#s1"><b>一</b>題解與作者</a>
+  <a href="#s2"><b>二</b>泛舟與客之悲</a>
+  <a href="#s3"><b>三</b>蘇子之理</a>
+  <a href="#s4"><b>四</b>寫作手法與主旨</a>
+  <a href="#mind"><b>🧠</b>心智圖</a>
+  <a href="#cards"><b>🃏</b>學習卡</a>
+  <a href="#review"><b>★</b>總複習</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 一 ================= -->
+<section class="unit" id="s1">
+  <div class="unit-head"><span class="tag">一</span><div>
+    <h2>題解與作者：壬戌之秋，七月既望</h2>
+    <ul><li>元豐五年（1082）七月十六日，蘇軾貶居黃州時泛舟赤壁所作；黃州赤壁是赤鼻磯，不是赤壁之戰古戰場（文赤壁）</li><li>宋代文賦：以散文筆法寫賦，仍保留主客問答、鋪陳、押韻；作者蘇軾在烏臺詩案後貶黃州，自號東坡居士</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s1" role="img" aria-label="資訊圖表：時空背景、作者、文體"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v1tabs"><button class="on" data-m="life">蘇軾的一生</button><button data-m="fu">賦的演變</button></div>
+      <div id="v1life">
+        <p class="hint" style="margin:0 0 8px">點時間軸上的地點，看蘇軾在那裡發生了什麼事、寫了什麼作品。上方曲線是仕途起伏的示意。</p>
+        <svg id="v1" viewBox="0 0 560 250"></svg>
+        <div class="ctrl"><button class="btn" id="v1prev">‹ 上一站</button><button class="btn pri" id="v1next">下一站 ›</button><button class="btn" id="v1hz">跳到黃州</button></div>
+        <div class="readout life-card" id="v1out"></div>
+      </div>
+      <div id="v1fu" hidden>
+        <p class="hint" style="margin:0 0 8px">下面每一句說的是哪一個時代的賦？點按鈕作答。</p>
+        <div class="sorter" id="v1list"></div>
+        <div class="ctrl"><span class="score" id="v1score"></span><button class="btn" id="v1again">重新作答</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="2,3,4,5"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 二 ================= -->
+<section class="unit" id="s2">
+  <div class="unit-head"><span class="tag">二</span><div>
+    <h2>課文精讀（一～三段）：泛舟之樂與客之悲</h2>
+    <ul><li>第一段寫景之樂：清風、江水、明月，飄飄乎如遺世獨立；第二段扣舷而歌「望美人兮天一方」，洞簫如怨如慕，由樂轉悲</li><li>第三段客之悲三層：英雄已逝（曹操「而今安在哉」）、人生渺小（蜉蝣、一粟）、願望難成（挾飛仙、抱明月）</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s2" role="img" aria-label="資訊圖表：情感起伏曲線"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v2tabs"><button class="on" data-m="curve">全文情緒曲線</button><button data-m="read">字詞點讀（一～三段）</button></div>
+      <div id="v2curve">
+        <svg id="v2" viewBox="0 0 560 300"></svg>
+        <div class="ctrl"><label>沿著課文前進 <input type="range" id="v2s" min="0" max="16" value="0"></label>
+          <button class="btn" data-jump="4">樂轉悲</button><button class="btn" data-jump="10">悲的谷底</button><button class="btn" data-jump="12">悲轉喜</button></div>
+        <div class="readout" id="v2out"></div>
+        <p class="hint">情緒高低是教學用的示意，不是精確數值；可請學生先自己畫，再和這條曲線比較。</p>
+      </div>
+      <div id="v2read" hidden>
+        <p class="hint" style="margin:0 0 8px">點黃色的字詞，下方會顯示讀音與解釋（讀音依教育部《重編國語辭典修訂本》）。</p>
+        <div class="classic" id="v2text"></div>
+        <div class="readout gloss-out" id="v2g"><span class="hint" style="margin:0">（點一個黃色字詞）</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="6,7,8,11"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 三 ================= -->
+<section class="unit" id="s3">
+  <div class="unit-head"><span class="tag">三</span><div>
+    <h2>課文精讀（四、五段）：蘇子之理，歸於喜</h2>
+    <ul><li>變與不變：江水「逝者如斯，而未嘗往也」，月亮「盈虛者如彼，而卒莫消長也」——從不變的角度看，物與我皆無盡</li><li>清風明月「取之無禁，用之不竭」，是造物者之無盡藏；客喜而笑，枕藉舟中，不知東方之既白</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s3" role="img" aria-label="資訊圖表：水、月、風"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v3tabs"><button class="on" data-m="lens">變與不變</button><button data-m="read">字詞點讀（四、五段）</button></div>
+      <div id="v3lens">
+        <div class="seg" id="v3mode"><button class="on" data-lens="chg">自其變者而觀之</button><button data-lens="keep">自其不變者而觀之</button></div>
+        <svg id="v3" viewBox="0 0 560 270"></svg>
+        <div class="ctrl"><label>經過的日子：第 <b id="v3dv">16</b> 天 <input type="range" id="v3d" min="1" max="29" value="16"></label>
+          <button class="btn" id="v3play">▶ 讓時間流動</button><button class="btn" id="v3wang">回到既望</button></div>
+        <div class="readout" id="v3out"></div>
+      </div>
+      <div id="v3read" hidden>
+        <p class="hint" style="margin:0 0 8px">點黃色的字詞，下方會顯示讀音與解釋。</p>
+        <div class="classic" id="v3text"></div>
+        <div class="readout gloss-out" id="v3g"><span class="hint" style="margin:0">（點一個黃色字詞）</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="9,10,12"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 四 ================= -->
+<section class="unit" id="s4">
+  <div class="unit-head"><span class="tag">四</span><div>
+    <h2>寫作手法與主旨：換個角度看人生</h2>
+    <ul><li>主客問答＝作者內心的自我對話；水、月、風意象貫串全文；景、情、理交融，情感「樂→悲→喜」</li><li>主旨：在貶謫困境中，融合儒、釋、道，以換角度看待人生，表現隨緣自適、曠達樂觀的態度</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s4" role="img" aria-label="資訊圖表：全文核心精神"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v4tabs"><button class="on" data-m="who">客說的？蘇子說的？</button><button data-m="rh">修辭偵探</button></div>
+      <div id="v4who">
+        <p class="hint" style="margin:0 0 8px">同樣是水、月、風，客看見的是悲，蘇子看見的是喜。下面每一句是誰說的？</p>
+        <div class="sorter" id="v4list"></div>
+        <div class="ctrl"><span class="score" id="v4score"></span><button class="btn" id="v4again">重新作答</button></div>
+      </div>
+      <div id="v4rh" hidden>
+        <p class="hint" style="margin:0 0 8px">每一句主要用了哪一種修辭？</p>
+        <div class="sorter" id="v4rlist"></div>
+        <div class="ctrl"><span class="score" id="v4rscore"></span><button class="btn" id="v4ragain">重新作答</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="13,14"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s4"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Mind map ================= -->
+<section class="unit" id="mind">
+  <div class="unit-head"><span class="tag">🧠</span><div>
+    <h2>本課心智圖</h2>
+    <ul><li>依備課內容整理的概念架構：點小標題可展開或收合</li><li>上課可先全部收合，請學生猜每個分支下面有什麼，再逐一打開</li></ul>
+  </div></div>
+  <div class="card">
+    <div class="fc-bar" style="justify-content:flex-start;margin:0 0 12px"><button class="btn pri" id="mmOpen">全部展開</button><button class="btn" id="mmClose">全部收合</button></div>
+    <div id="mindmap"></div>
+  </div>
+</section>
+
+<!-- ================= Flashcards ================= -->
+<section class="unit" id="cards">
+  <div class="unit-head"><span class="tag">🃏</span><div>
+    <h2>學習卡</h2>
+    <ul><li>點卡片（或按空白鍵）翻面看答案；← → 切換上一張、下一張</li><li>標記「我會了／再複習」，可以只練還不熟的卡片；標記只存在這台電腦的瀏覽器</li></ul>
+  </div></div>
+  <div class="card"><div class="fc-wrap">
+    <div class="seg" id="fcFilter"><button class="on" data-f="all">全部</button><button data-f="todo">只練「再複習」與未標記</button></div>
+    <div class="fc" id="fc" tabindex="0" role="button" aria-label="學習卡，點一下翻面"><div class="fc-in">
+      <div class="fc-face fc-front"><span class="fc-tag" id="fcTagF"></span><div id="fcFront"></div></div>
+      <div class="fc-face fc-back"><span class="fc-tag" id="fcTagB"></span><div id="fcBack"></div></div>
+    </div></div>
+    <div class="fc-bar">
+      <button class="btn" id="fcPrev">‹ 上一張</button><button class="btn pri" id="fcFlip">翻面</button><button class="btn" id="fcNext">下一張 ›</button>
+      <button class="btn" id="fcShuffle">🔀 洗牌</button>
+    </div>
+    <div class="fc-bar">
+      <button class="btn" id="fcKnow" style="border-color:var(--green)">✔ 我會了</button><button class="btn" id="fcAgain" style="border-color:var(--orange)">↻ 再複習</button><button class="btn" id="fcReset">清除標記</button>
+    </div>
+    <div class="fc-stat" id="fcStat"></div>
+  </div></div>
+</section>
+
+<!-- ================= Review ================= -->
+<section class="unit" id="review">
+  <div class="unit-head"><span class="tag">★</span><div>
+    <h2>總複習</h2>
+    <ul><li>封面、本課重點總整理、形成性評量 10 題（附答案）、NotebookLM 教學影片，以及完整資訊圖表</li></ul>
+  </div></div>
+  <div class="review-grid">
+    <div>
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報：重點總整理與形成性評量</h3><div class="carousel" data-slides="1,15,16,17,18,19,20"></div></div>
+      <div class="card" style="margin-top:18px"><h3><span class="n">▶</span>NotebookLM 教學影片</h3>
+        <div class="yt-player"><iframe src="https://www.youtube.com/embed/20Ih8sVORCk?rel=0&amp;playsinline=1" title="蘇軾赤壁賦：心理療癒之旅" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="yt-bar"><span class="hint" style="margin:0">若無法播放，請改在 YouTube 觀看</span><a href="https://youtu.be/20Ih8sVORCk" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      </div>
+    </div>
+    <div class="card"><h3><span class="n">4</span>完整資訊圖表</h3><img class="full-info" src="assets/infographic.jpg" alt="赤壁賦完整資訊圖表"><div class="cap">點一下放大</div></div>
+  </div>
+</section>
+</main>
+
+
+<!-- ================= Tools ================= -->
+<aside class="tools" id="tools">
+  <div class="tools-head" id="toolsHead"><span class="lbl">🧰 教學工具</span><button id="toolsMin" title="收合成工具列">«</button></div>
+  <div class="tools-body">
+    <div class="tool-tabs">
+      <button class="on" data-t="lot" title="抽籤"><i>🎲</i><span>抽籤</span></button><button data-t="timer" title="計時器"><i>⏱</i><span>計時</span></button><button data-t="pen" title="畫筆"><i>✏️</i><span>畫筆</span></button>
+    </div>
+
+    <div class="tool-pane on" data-p="lot">
+      <div class="trow">座號 <input type="number" id="lotFrom" value="1" min="1"> 到 <input type="number" id="lotTo" value="30" min="1"></div>
+      <label class="chk"><input type="checkbox" id="lotNoRep" checked> 抽過的不重複</label>
+      <div class="lot-num" id="lotNum">?</div>
+      <button class="tbig" id="lotGo">🎲 開始抽籤</button>
+      <div class="lot-info" id="lotInfo">已抽：</div>
+      <div class="lot-hist" id="lotHist"></div>
+      <div class="trow"><button class="tbtn" id="lotReset">清除紀錄</button><label class="chk" style="flex:1"><input type="checkbox" id="lotBig" checked> 放大顯示</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="timer">
+      <div class="timer-disp" id="tDisp">03:00</div>
+      <div class="trow">
+        <button class="tbtn" data-s="30">30秒</button><button class="tbtn" data-s="60">1分</button><button class="tbtn" data-s="180">3分</button><button class="tbtn" data-s="300">5分</button><button class="tbtn" data-s="600">10分</button>
+      </div>
+      <div class="trow">
+        <button class="tbtn" data-d="-60">−1分</button><button class="tbtn" data-d="-10">−10秒</button><button class="tbtn" data-d="10">+10秒</button><button class="tbtn" data-d="60">+1分</button>
+      </div>
+      <button class="tbig" id="tStart">▶ 開始</button>
+      <div class="trow"><button class="tbtn" id="tReset">↺ 重設</button><button class="tbtn" id="tBig">⛶ 放大</button><label class="chk"><input type="checkbox" id="tSound" checked> 鈴聲</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="pen">
+      <button class="tbig" id="penToggle">✏️ 開始畫筆</button>
+      <div class="swatches" id="penColors"></div>
+      <div class="trow">粗細 <input type="range" id="penSize" min="2" max="24" value="5" style="flex:1;accent-color:var(--cyan)"></div>
+      <div class="trow" id="penModes"><button class="tbtn on" data-m="pen">畫筆</button><button class="tbtn" data-m="hl">螢光筆</button><button class="tbtn" data-m="er">橡皮擦</button></div>
+      <div class="trow"><button class="tbtn" id="penUndo">↶ 復原</button><button class="tbtn" id="penClear">🗑 全部清除</button></div>
+      <p class="hint">畫的內容會跟著頁面捲動。按 Esc 結束畫筆。</p>
+    </div>
+  </div>
+</aside>
+
+<canvas id="ink"></canvas>
+<div class="overlay" id="lightbox"><img alt="放大圖"></div>
+<div class="overlay" id="bigShow"><div><div class="bignum" id="bigNum"></div><div class="bigsub" id="bigSub">點任意處關閉</div></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(g,x,y,s,cls='lbl',anchor='middle'){const t=el('text',{x,y,class:cls,'text-anchor':anchor,'dominant-baseline':'middle'},g);t.textContent=s;return t;}
+const D=Math.PI/180;
+function norm(d){while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;return d;}
+function arcD(P,Q,R,r,sector){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);const d=norm(Math.atan2(R.y-P.y,R.x-P.x)-a1);const a2=a1+d;
+  const x1=P.x+r*Math.cos(a1),y1=P.y+r*Math.sin(a1),x2=P.x+r*Math.cos(a2),y2=P.y+r*Math.sin(a2);
+  const s=`A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  return sector?`M${P.x},${P.y} L${x1.toFixed(1)},${y1.toFixed(1)} ${s} Z`:`M${x1.toFixed(1)},${y1.toFixed(1)} ${s}`;}
+function midDir(P,Q,R){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);return a1+norm(Math.atan2(R.y-P.y,R.x-P.x)-a1)/2;}
+function ang(P,Q,R){return Math.abs(norm(Math.atan2(Q.y-P.y,Q.x-P.x)-Math.atan2(R.y-P.y,R.x-P.x)))/D;}
+function dist(P,Q){return Math.hypot(P.x-Q.x,P.y-Q.y);}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function drag(svg,h,onMove){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);
+  const mv=ev=>onMove(svgPt(svg,ev));const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f0=v=>Math.round(v), f1=v=>(Math.round(v*10)/10).toString();
+
+/* ================= Carousel ================= */
+function buildCarousel(root){
+  const ids=root.dataset.slides.split(',').map(Number);
+  root.innerHTML=`<div class="car-stage">${ids.map((n,i)=>`<img src="assets/slides/slide${String(n).padStart(2,'0')}.jpg" alt="簡報第 ${n} 頁" class="${i?'':'on'}" draggable="false">`).join('')}
+    <button class="car-btn prev" aria-label="上一張">‹</button><button class="car-btn next" aria-label="下一張">›</button>
+    <button class="car-fs" title="全螢幕播放">⛶</button></div>
+    <div class="car-bar"><div class="dots">${ids.map((n,i)=>`<button class="dot ${i?'':'on'}" aria-label="第 ${i+1} 張"></button>`).join('')}</div><span class="count">1 / ${ids.length}</span></div>`;
+  let i=0;const st=$('.car-stage',root),imgs=$$('img',root),dots=$$('.dot',root),cnt=$('.count',root);
+  const go=k=>{i=(k+ids.length)%ids.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));cnt.textContent=`${i+1} / ${ids.length}`;};
+  $('.prev',root).onclick=()=>go(i-1);$('.next',root).onclick=()=>go(i+1);
+  dots.forEach((d,j)=>d.onclick=()=>go(j));
+  root.tabIndex=0;
+  const key=e=>{if(e.key==='ArrowLeft'){go(i-1);e.preventDefault();}if(e.key==='ArrowRight'){go(i+1);e.preventDefault();}};
+  root.addEventListener('keydown',key);
+  document.addEventListener('keydown',e=>{if(document.fullscreenElement===st)key(e);});
+  $('.car-fs',root).onclick=()=>{document.fullscreenElement?document.exitFullscreen():st.requestFullscreen&&st.requestFullscreen();};
+  let sx=null;st.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX;});
+  st.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null;});
+}
+$$('.carousel').forEach(buildCarousel);
+
+/* ================= Infographic crops ================= */
+const IW=1530,IH=2720;
+const CROPS={s1:[60,545,1410,500],s2:[40,1095,1450,620],s3:[60,1755,1410,630],s4:[60,2415,1410,265]};
+const lb=$('#lightbox');
+function openLB(src){$('img',lb).src=src;lb.classList.add('on');}
+lb.onclick=()=>lb.classList.remove('on');
+$$('.info-crop').forEach(r=>{const[x,y,w,h]=CROPS[r.dataset.crop];
+  r.style.aspectRatio=`${w}/${h}`;r.style.backgroundImage='url(assets/infographic.jpg)';
+  r.style.backgroundSize=`${IW/w*100}% auto`;r.style.backgroundPosition=`${x/(IW-w)*100}% ${y/(IH-h)*100}%`;
+  r.onclick=()=>openLB('assets/infographic.jpg');});
+$('.full-info').onclick=()=>openLB('assets/infographic.jpg');
+
+/* ================= Quiz ================= */
+const QUIZ={
+ s1:[
+  {q:'「壬戌之秋，七月既望」中的「既望」是指農曆哪一天？',o:['七月初一','七月十五','七月十六','七月三十'],a:2,e:'望是農曆十五（月圓），既望是十五的隔天，也就是十六日。'},
+  {q:'〈赤壁賦〉屬於哪一種賦？',o:['宋代文賦','漢代大賦','六朝駢賦','唐代律賦'],a:0,e:'宋代受古文運動影響，以散文筆法寫賦，句式長短自由、重說理，稱為文賦；〈赤壁賦〉是代表作。'},
+  {q:'蘇軾被貶到黃州，直接原因是哪一事件？',o:['反對王安石變法而被罷官','科舉考試舞弊','與弟弟蘇轍不和','烏臺詩案：被控在詩文中譏諷朝政'],a:3,e:'蘇軾不贊成新法時是自請外放；元豐二年（1079）烏臺詩案下獄，出獄後才被貶為黃州團練副使。'},
+  {q:'下列關於黃州赤壁的敘述，何者正確？',o:['是三國赤壁之戰的真正戰場','是黃州城外的赤鼻磯，蘇軾借地懷古，後人稱「文赤壁」','位於今湖北赤壁市','是周瑜的故鄉'],a:1,e:'赤壁之戰的戰場一般認為在今湖北赤壁市（舊稱蒲圻）；黃州赤壁是赤鼻磯，稱「文赤壁」或「東坡赤壁」。'},
+  {q:'下列關於蘇軾家族與文學地位的敘述，何者正確？',o:['蘇洵、蘇軾、蘇轍父子三人都名列唐宋古文八大家','蘇軾與黃庭堅並稱「蘇辛」','蘇軾開創了婉約詞風','蘇轍與蘇軾並稱「歐蘇」'],a:0,e:'三蘇都在唐宋古文八大家之列。蘇軾與黃庭堅並稱「蘇黃」、與辛棄疾並稱「蘇辛」、與歐陽脩並稱「歐蘇」，詞風開創豪放一派。'},
+  {q:'下列關於〈赤壁賦〉文體特色的敘述，何者錯誤？',o:['保留漢賦主客問答的架構','句式長短錯落，有散文化的傾向','全文仍有押韻，也有不少對偶句','嚴格限韻、限字，是科舉考試用的試賦'],a:3,e:'限韻限字、用於科舉的是唐代律賦；文賦句式較自由，但仍保留主客問答、鋪陳、押韻與對偶。'},
+  {q:'蘇軾晚年〈自題金山畫像〉寫：「心似已灰之木，身如不繫之舟。問汝平生功業，黃州惠州儋州。」下列理解何者最恰當？',o:['蘇軾誇耀自己在三地建立了顯赫政績','把三個貶謫之地自嘲為一生功業，可見他以曠達面對挫折，也看出這些地方對他創作的意義','表示他後悔當年得罪朝廷','說明他晚年主動隱居三地、不問世事'],a:1,e:'黃州、惠州、儋州都是貶謫地，他卻說是「平生功業」，語帶自嘲而曠達；黃州時期也正是他的創作高峰。'},
+  {q:'下列作品，何者不是蘇軾貶居黃州時期所作？',o:['〈念奴嬌．赤壁懷古〉','〈記承天夜遊〉','〈水調歌頭〉（明月幾時有）','〈定風波〉（莫聽穿林打葉聲）'],a:2,e:'〈水調歌頭〉作於丙辰中秋（1076），當時蘇軾在密州；其餘三篇都寫於黃州。'},
+  {q:'〈念奴嬌〉寫「故壘西邊，人道是，三國周郎赤壁」，其中「人道是」透露什麼？',o:['蘇軾確信此地就是古戰場','蘇軾對周瑜不以為然','當地居民不知道赤壁之戰','蘇軾知道這只是傳說，借題抒懷，重點不在考證史實'],a:3,e:'「人道是」意思是「人們說是」，可見蘇軾只是借當地赤壁之名懷古抒情。'}],
+ s2:[
+  {q:'「舉酒屬客」的「屬」字，意思是什麼？',o:['屬於','勸（客人飲酒）','連接','囑咐'],a:1,e:'「屬」讀 ㄓㄨˇ，這裡是勸酒的意思：舉起酒杯勸客人喝。'},
+  {q:'「浩浩乎如馮虛御風」的「馮」，讀音與意思何者正確？',o:['ㄈㄥˊ，姓氏','ㄆㄧㄥˊ，同「平」，平坦','ㄈㄥˊ，馬跑得很快','ㄆㄧㄥˊ，通「憑」，乘'],a:3,e:'教育部辭典：「馮」讀 ㄆㄧㄥˊ，有登、乘之意，並引本句為例；馮虛御風就是憑空駕風而行。'},
+  {q:'由樂轉悲時，扣舷而歌的歌詞中，哪一句最先透露失意？',o:['渺渺兮予懷，望美人兮天一方','桂棹兮蘭槳','清風徐來，水波不興','月出於東山之上'],a:0,e:'心中掛念的「美人」遠在天邊，承襲屈原以美人喻君主或理想的傳統，透露政治失意。'},
+  {q:'「舞幽壑之潛蛟，泣孤舟之嫠婦」用了什麼寫法？',o:['直接描寫吹簫者的表情','用譬喻說明簫的構造','誇飾並側面烘托：用聽者的反應寫出簫聲的悲涼','用對比說明蛟龍比寡婦快樂'],a:2,e:'連深谷的蛟龍都起舞、孤舟上的寡婦都哭泣，藉聽者的反應誇大簫聲的感染力。'},
+  {q:'客之悲可分三層，下列配對何者正確？',o:['「固一世之雄也，而今安在哉」—人在天地中的渺小','「寄蜉蝣於天地，渺滄海之一粟」—人生短暫而渺小','「哀吾生之須臾」—英雄已經消逝','「挾飛仙以遨遊」—歷史的興亡'],a:1,e:'三層是：英雄已逝（曹操而今安在）、人生渺小短暫（蜉蝣、一粟）、願望難成（想挾飛仙、抱明月卻不可驟得）。'},
+  {q:'客寫曹操「破荊州，下江陵，順流而東……橫槊賦詩」，接著說「而今安在哉」。這樣鋪陳的作用是什麼？',o:['先極寫英雄的盛大聲勢，再一句反轉，凸顯人生無常','說明曹操是本文的主角','考證赤壁之戰的確切地點','讚美曹操詩歌的成就'],a:0,e:'先把聲勢寫到最高，再用激問「而今安在哉」急轉直下，英雄的消逝更令人感慨。'},
+  {q:'下列字詞的讀音，何者正確？',o:['嫠婦：ㄌㄧˇ ㄈㄨˋ','愀然：ㄑㄧㄡˇ ㄖㄢˊ','舳艫：ㄗㄨˊ ㄌㄨˊ','釃酒：ㄙ ㄐㄧㄡˇ'],a:3,e:'依教育部辭典：釃讀 ㄙ（斟酒）、嫠婦讀 ㄌㄧˊ ㄈㄨˋ、愀然讀 ㄑㄧㄠˇ ㄖㄢˊ、舳艫讀 ㄓㄨˊ ㄌㄨˊ。'},
+  {q:'「侶魚蝦而友麋鹿」中「侶」「友」由名詞轉作動詞（以……為伴侶、朋友）。下列哪一句的引號字也是名詞轉作動詞？',o:['「既」望','清風「徐」來','春風「風」人，夏雨「雨」人','舉「酒」屬客'],a:2,e:'「風人」「雨人」是用春風吹拂人、用夏雨滋潤人，名詞轉作動詞，和「侶」「友」相同；其他引號字都沒有轉品。'},
+  {q:'客最後說「知不可乎驟得，託遺響於悲風」，最能說明他此時的心境？',o:['知道願望不能實現，只好把無奈寄託在簫聲裡','已經想通人生的道理','準備離開黃州','對蘇子感到不滿'],a:0,e:'想與神仙同遊、與明月長存，卻知道做不到，只能把哀愁寄在隨秋風飄散的簫聲裡。'}],
+ s3:[
+  {q:'蘇子說「逝者如斯」「盈虛者如彼」，分別指什麼？',o:['月、水','風、月','水、風','水、月'],a:3,e:'「逝者如斯」出自《論語》，指流水；「盈虛者」指有圓有缺的月亮。'},
+  {q:'「蓋將自其變者而觀之，則天地曾不能以一瞬」的意思是什麼？',o:['天地永遠不會改變','從變的角度看，天地連一眨眼的時間都不能保持不變','天地只存在一瞬間就消失','人不能在一瞬間看完天地'],a:1,e:'「曾」讀 ㄗㄥ，是「竟然」；從變的角度看，萬物每一瞬間都在變化。'},
+  {q:'蘇子認為什麼是「造物者之無盡藏」？',o:['長江與曹操的戰船','金銀財寶','江上之清風與山間之明月','酒與肴核'],a:2,e:'清風明月「耳得之而為聲，目遇之而成色，取之無禁，用之不竭」，是大自然無窮的寶藏。'},
+  {q:'「苟非吾之所有，雖一毫而莫取」最能體現哪一種觀念？',o:['儒家重分際、守操守','道家的順應自然','佛家的因果輪迴','法家的嚴刑峻法'],a:0,e:'不是自己的東西一根毫毛也不拿，展現儒家的分際與操守；全文思想融合儒、釋、道。'},
+  {q:'有同學說：「蘇子說『物與我皆無盡』，就是人可以長生不老。」下列回應何者最恰當？',o:['同意，蘇子相信神仙方術','同意，所以客才喜而笑','不對；這是換角度看世界——從不變的一面看，人與萬物同屬生生不息的大自然，重點在心態轉換','不對；蘇子其實認為人生毫無意義'],a:2,e:'「無盡」不是肉體不死，而是換一個角度看待生命，不再為短暫而悲傷。'},
+  {q:'蘇子回答客的方式，最大的特色是什麼？',o:['引用大量歷史典故反駁客','就用客眼前悲嘆的水與月，換一個角度說理，化解悲傷','直接責備客不該悲傷','轉移話題，改談政治'],a:1,e:'客羨長江無窮、想抱明月長終；蘇子就拿同樣的水和月說明變與不變，不否定悲傷，而是換角度看。'},
+  {q:'第五段「相與枕藉乎舟中，不知東方之既白」用了什麼寫法？效果是什麼？',o:['以議論作結，再次總結道理','以對話作結','以倒敘回到開頭','以景結情：用安穩自在的畫面收束，暗示心中陰霾散去'],a:3,e:'不再說理，只寫大家在船上隨意睡去、天已亮了——「東方既白」也暗示走出黑夜。'},
+  {q:'蘇轍〈黃州快哉亭記〉說：「使其中坦然，不以物傷性，將何適而非快？」這和〈赤壁賦〉的哪一個觀點最接近？',o:['心境決定感受；胸中坦然，到哪裡都能自在快樂','人應該積極追求功名','山水景色會讓人憂傷','被貶的人應該遠離山水'],a:0,e:'兩篇都說：外在處境不變，只要心中坦然、換個角度，就能隨處自適。'},
+  {q:'下列文句，何者和「取之無禁，用之不竭」的觀點最接近？',o:['人生得意須盡歡，莫使金樽空對月','何夜無月？何處無竹柏？但少閒人如吾兩人者耳','國破山河在，城春草木深','感時花濺淚，恨別鳥驚心'],a:1,e:'〈記承天夜遊〉也寫於黃州：月色竹影處處都有、人人可享，缺的只是懂得欣賞的閒人，和清風明月是無盡藏相通。'}],
+ s4:[
+  {q:'全文的情感變化，下列何者正確？',o:['樂→悲→喜','悲→樂→悲','喜→怒→哀','悲→喜→樂'],a:0,e:'泛舟賞景之樂 → 簫聲與客之悲 → 聽了蘇子的道理後喜而笑。'},
+  {q:'「誦明月之詩，歌窈窕之章」用了什麼修辭？',o:['譬喻','誇飾','互文','頂真'],a:2,e:'「誦／歌」與「明月之詩／窈窕之章」互相補足，一般解釋為都指《詩經．陳風．月出》。'},
+  {q:'「哀吾生之須臾，羨長江之無窮」主要用了什麼修辭？',o:['設問','映襯（對比）','擬人','排比'],a:1,e:'人生短暫（須臾）和長江無窮並列對照，形成強烈的映襯。'},
+  {q:'關於本文的「客」與「蘇子」，下列詮釋何者最恰當？',o:['客是蘇軾的政敵','客負責說理，蘇子負責抒情','兩人代表儒家與法家的辯論','可以看成蘇軾內心的兩種聲音：苦悶與曠達的自我對話'],a:3,e:'客的悲觀是蘇軾貶謫後真實的心情，蘇子的豁達是他努力得到的體悟；全篇是「自己說服自己」。'},
+  {q:'下列關於本文「水、月、風」意象的說明，何者錯誤？',o:['第一段的清風、明月、江水，到第四段蘇子說理時再次出現，首尾呼應','同樣的長江，在客眼中反襯人生短暫，在蘇子眼中說明變中有常','景物沒有變，變的是看待的角度','「託遺響於悲風」的風，就是蘇子用來說明無盡藏的清風'],a:3,e:'「悲風」是客把哀愁寄託其中的秋風；蘇子說的是「江上之清風」，一悲一喜，正好對照。'},
+  {q:'下列哪一項最能說明本文的主旨？',o:['在貶謫困境中，藉換角度看人生，表現隨緣自適、曠達樂觀的態度','歌頌曹操的英雄事業','記錄赤壁之戰的經過','勸人及早求仙學道'],a:0,e:'由樂而悲而喜，最後以變與不變、清風明月無盡藏的道理化解悲哀。'},
+  {q:'比較〈念奴嬌．赤壁懷古〉結尾「人生如夢，一尊還酹江月」與〈赤壁賦〉的結尾，下列敘述何者最恰當？',o:['兩篇結尾都充滿悲憤，想要報效國家','〈念奴嬌〉以豪放的喜悅作結，〈赤壁賦〉以悲傷作結','〈念奴嬌〉仍帶人生如夢的感傷；〈赤壁賦〉則透過說理走向釋懷，枕藉舟中直到天明','兩篇都完全沒有提到周瑜'],a:2,e:'同年同地之作，〈念奴嬌〉以酒酹江月收束，感慨仍在；〈赤壁賦〉經過主客問答，終於歸於喜。'},
+  {q:'同年寫的〈寒食帖〉字裡行間充滿苦悶。把它和〈赤壁賦〉並讀，最合理的推論是什麼？',o:['〈寒食帖〉是後人偽作','蘇軾的曠達是在痛苦中自我開解、努力換角度得到的，而不是天生的','蘇軾在黃州從未感到痛苦','兩件作品寫於不同的貶謫地'],a:1,e:'客之悲就是蘇軾自己的悲；有掙扎，才有後來的釋懷。'},
+  {q:'小明段考失利很沮喪。依〈赤壁賦〉的思考方式，下列建議何者最貼切？',o:['分數既然改不了，就再也不要念書了','把錯都怪在出題老師身上','一次成績像月有圓缺，會變；但能力與努力還在，換個角度看，把握眼前能學的東西','趕快找同學比較，看誰考得更差'],a:2,e:'不否認失落，但從「不變」的一面看見還擁有的，並享受當下——這正是蘇子的方法。'}]
+};
+function buildQuiz(root){
+  const qs=QUIZ[root.dataset.quiz];let score=0,done=0;
+  root.innerHTML=qs.map((it,k)=>`<div class="q" data-k="${k}"><p class="qt"><b>Q${k+1}</b>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div><p class="exp"></p></div>`).join('')
+    +`<div class="q-foot"><span class="score">得分 0 / ${qs.length}</span><button class="btn" data-reset>重新作答</button></div>`;
+  $$('.q',root).forEach(qd=>{const it=qs[qd.dataset.k];
+    $$('.opt',qd).forEach(b=>b.onclick=()=>{if(qd.classList.contains('answered'))return;qd.classList.add('answered');
+      const ok=+b.dataset.j===it.a;b.classList.add(ok?'right':'wrong');$$('.opt',qd)[it.a].classList.add('right');
+      const ex=$('.exp',qd);ex.textContent=(ok?'✔ 答對了！':'✘ 正解是 '+'ABCD'[it.a]+'。')+' '+it.e;ex.classList.add(ok?'ok':'no');
+      if(ok)score++;done++;$('.score',root).textContent=`得分 ${score} / ${qs.length}`+(done===qs.length&&score===qs.length?'  🎉 全對！':'');});});
+  $('[data-reset]',root).onclick=()=>buildQuiz(root);
+}
+$$('.quiz').forEach(buildQuiz);
+/* ================= 共用 ================= */
+function segTabs(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',()=>{$$('button',root).forEach(x=>x.classList.toggle('on',x===b));cb(b);}));}
+const escH=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* 分類題（新聞／報導文學、展示／說教）共用 */
+function buildSorter(list,scoreEl,items,choices){
+  let score=0,done=0;
+  list.innerHTML=items.map((it,k)=>`<div class="sort-item" data-k="${k}"><span class="st">${escH(it.t)}</span><span class="sb">${choices.map(c=>`<button data-c="${c}">${c}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
+  const upd=()=>{scoreEl.textContent=`答對 ${score} / ${items.length}`+(done===items.length&&score===items.length?'  🎉 全對！':'');};
+  $$('.sort-item',list).forEach(row=>{const it=items[row.dataset.k];
+    $$('button',row).forEach(b=>b.onclick=()=>{if(row.classList.contains('ok')||row.classList.contains('no'))return;
+      const ok=b.dataset.c===it.a;row.classList.add(ok?'ok':'no');b.style.fontWeight='900';
+      $('.fb',row).textContent=(ok?'✔ ':'✘ 答案是「'+it.a+'」。')+it.e;if(ok)score++;done++;upd();});});
+  upd();
+}
+/* ================= 課文與字詞（點讀用） ================= */
+const TEXT=[
+ '壬戌之秋，七月既望，蘇子與客泛舟，遊於赤壁之下。清風徐來，水波不興。舉酒屬客，誦明月之詩，歌窈窕之章。少焉，月出於東山之上，徘徊於斗牛之間。白露橫江，水光接天。縱一葦之所如，凌萬頃之茫然。浩浩乎如馮虛御風，而不知其所止；飄飄乎如遺世獨立，羽化而登仙。',
+ '於是飲酒樂甚，扣舷而歌之。歌曰：「桂棹兮蘭槳，擊空明兮溯流光。渺渺兮予懷，望美人兮天一方。」客有吹洞簫者，倚歌而和之，其聲嗚嗚然，如怨如慕，如泣如訴；餘音嫋嫋，不絕如縷。舞幽壑之潛蛟，泣孤舟之嫠婦。',
+ '蘇子愀然，正襟危坐，而問客曰：「何為其然也？」客曰：「『月明星稀，烏鵲南飛』，此非曹孟德之詩乎？西望夏口，東望武昌，山川相繆，鬱乎蒼蒼，此非孟德之困於周郎者乎？方其破荊州，下江陵，順流而東也，舳艫千里，旌旗蔽空，釃酒臨江，橫槊賦詩，固一世之雄也，而今安在哉？況吾與子漁樵於江渚之上，侶魚蝦而友麋鹿，駕一葉之扁舟，舉匏樽以相屬；寄蜉蝣於天地，渺滄海之一粟。哀吾生之須臾，羨長江之無窮；挾飛仙以遨遊，抱明月而長終；知不可乎驟得，託遺響於悲風。」',
+ '蘇子曰：「客亦知夫水與月乎？逝者如斯，而未嘗往也；盈虛者如彼，而卒莫消長也。蓋將自其變者而觀之，則天地曾不能以一瞬；自其不變者而觀之，則物與我皆無盡也，而又何羨乎？且夫天地之間，物各有主，苟非吾之所有，雖一毫而莫取。惟江上之清風，與山間之明月，耳得之而為聲，目遇之而成色，取之無禁，用之不竭，是造物者之無盡藏也，而吾與子之所共適。」',
+ '客喜而笑，洗盞更酌。肴核既盡，杯盤狼籍。相與枕藉乎舟中，不知東方之既白。'];
+const GLOSS=[
+ ['既望','ㄐㄧˋ ㄨㄤˋ','農曆十六日（望＝十五）'],['屬客','屬 ㄓㄨˇ','勸客人飲酒'],['明月之詩','','與「窈窕之章」互文，一般解釋為都指《詩經．陳風．月出》'],['窈窕之章','窈窕 ㄧㄠˇ ㄊㄧㄠˇ','與「明月之詩」互文，指〈月出〉'],
+ ['少焉','ㄕㄠˇ ㄧㄢ','不久、一會兒'],['斗牛','','斗宿與牛宿，二十八星宿中的兩宿'],['白露橫江','','白茫茫的水氣籠罩江面'],['縱一葦之所如','','任憑小船隨意漂去。縱：任憑；一葦：比喻小船；如：往'],
+ ['凌萬頃之茫然','','越過廣闊無邊的江面'],['馮虛御風','馮 ㄆㄧㄥˊ','憑空駕風而行。馮：通「憑」，乘；御：駕'],['遺世獨立','ㄧˊ ㄕˋ ㄉㄨˊ ㄌㄧˋ','脫離俗世而獨自生存'],['羽化而登仙','','道家說成仙的人身生羽翼，飛升為仙'],
+ ['扣舷','舷 ㄒㄧㄢˊ','敲打船邊打拍子'],['桂棹兮蘭槳','棹 ㄓㄠˋ','桂木做的棹、木蘭做的槳，形容船槳美好'],['擊空明兮溯流光','溯 ㄙㄨˋ','划破月光下清澈的江水，逆著流動的月光前進'],['望美人兮天一方','','「美人」常比喻君主或理想（屈原傳統），透露政治失意'],
+ ['倚歌而和之','和 ㄏㄜˋ','依照歌的曲調吹簫應和'],['嫋嫋','ㄋㄧㄠˇ ㄋㄧㄠˇ','聲音婉轉悠長'],['不絕如縷','','像細絲一樣不斷'],['舞幽壑之潛蛟','壑 ㄏㄨㄛˋ','使深谷中潛藏的蛟龍起舞（誇飾）'],['嫠婦','ㄌㄧˊ ㄈㄨˋ','寡婦'],
+ ['愀然','ㄑㄧㄠˇ ㄖㄢˊ','臉色改變、神情憂傷嚴肅'],['正襟危坐','ㄓㄥˋ ㄐㄧㄣ ㄨㄟˊ ㄗㄨㄛˋ','整理衣襟，端正坐好'],['月明星稀，烏鵲南飛','','引曹操〈短歌行〉'],['夏口','','在今湖北武漢；從黃州看在西邊'],['武昌','','在今湖北鄂州；從黃州看在東邊'],
+ ['山川相繆','繆 ㄌㄧㄠˊ','山水互相環繞。繆：通「繚」'],['鬱乎蒼蒼','','草木茂盛、一片青綠'],['困於周郎','','被周瑜圍困、打敗（赤壁之戰）'],['破荊州，下江陵','','建安十三年曹操南征，荊州劉琮投降，曹操進占江陵'],
+ ['舳艫千里','ㄓㄨˊ ㄌㄨˊ','船尾接船頭，綿延千里，形容戰船極多（誇飾）'],['釃酒','釃 ㄙ','斟酒'],['橫槊賦詩','槊 ㄕㄨㄛˋ','橫拿長矛吟詩，文武兼備的英雄氣概'],['而今安在哉','','激問：如今在哪裡呢？答案是已不在'],
+ ['漁樵於江渚之上','渚 ㄓㄨˇ','在江中小洲上捕魚砍柴，指平凡的隱居生活'],['侶魚蝦而友麋鹿','','以魚蝦為伴侶、以麋鹿為朋友（侶、友：名詞作動詞）'],['扁舟','ㄆㄧㄢ ㄓㄡ','小船'],['匏樽','ㄆㄠˊ ㄗㄨㄣ','用葫蘆做的酒器'],
+ ['寄蜉蝣於天地','蜉蝣 ㄈㄨˊ ㄧㄡˊ','像朝生暮死的蜉蝣，短暫寄生在天地之間'],['渺滄海之一粟','','渺小得像大海中的一粒米'],['須臾','ㄒㄩ ㄩˊ','片刻、極短的時間'],['挾飛仙以遨遊','挾 ㄒㄧㄝˊ','攜同仙人一起遨遊'],['抱明月而長終','','擁抱明月而永遠存在'],['驟得','','輕易、很快地得到'],['託遺響於悲風','','把簫聲的餘音寄託在秋風中'],
+ ['逝者如斯','','出自《論語．子罕》「逝者如斯夫，不舍晝夜」，指流水'],['而未嘗往也','','江水不停流逝，長江卻始終在那裡'],['盈虛者如彼','','指月亮，有圓有缺'],['卒莫消長','卒 ㄗㄨˊ','終究沒有增減。消長：減少與增加'],
+ ['曾不能以一瞬','曾 ㄗㄥ','竟然連一眨眼的時間都不能保持不變'],['物與我皆無盡也','','從不變的角度看，萬物和我都屬於生生不息的大自然'],['苟非吾之所有','','如果不是我所擁有的'],['一毫而莫取','','連一根毫毛也不拿取'],
+ ['造物者','ㄗㄠˋ ㄨˋ ㄓㄜˇ','創造萬物的大自然'],['無盡藏','ㄨˊ ㄐㄧㄣˋ ㄗㄤˋ','無窮無盡的寶藏（原為佛家語）'],['共適','','共同享受（一作「共食」，臺灣通行本作「共適」）'],
+ ['洗盞更酌','更 ㄍㄥ','洗淨酒杯，重新斟酒'],['肴核','肴 ㄧㄠˊ','菜餚和果品'],['杯盤狼籍','狼籍 ㄌㄤˊ ㄐㄧˊ','杯盤散亂（也作「杯盤狼藉」）'],['枕藉','ㄓㄣˋ ㄐㄧㄝˋ','縱橫相枕而躺'],['既白','','已經天亮']];
+function buildReader(box,out,paras){
+  const terms=GLOSS.map((g,i)=>({t:g[0],i})).sort((a,b)=>b.t.length-a.t.length);
+  box.innerHTML=paras.map(pi=>{const s=TEXT[pi];let h='',k=0;
+    while(k<s.length){const m=terms.find(x=>s.startsWith(x.t,k));
+      if(m){h+=`<span class="w" data-g="${m.i}">${escH(m.t)}</span>`;k+=m.t.length;}else{h+=escH(s[k]);k++;}}
+    return `<p><span class="pn">第${'一二三四五'[pi]}段</span>${h}</p>`;}).join('');
+  $$('.w',box).forEach(w=>w.onclick=()=>{$$('.w',box).forEach(x=>x.classList.toggle('on',x===w));const g=GLOSS[+w.dataset.g];
+    out.innerHTML=`<span class="t">${escH(g[0])}</span>${g[1]?`<span class="zy">${escH(g[1])}</span>`:''}<span>${escH(g[2])}</span>`;});
+}
+
+/* ================= V1：蘇軾的一生／賦的演變 ================= */
+(function(){
+  const svg=$('#v1');let k=0;
+  /* lv：仕途起伏示意（越高越順） */
+  const LIFE=[
+    {yr:'1036',pl:'眉山',lv:2,t:'出生於眉州眉山（今四川）。父蘇洵、弟蘇轍，後世合稱「三蘇」。',w:'—'},
+    {yr:'1057',pl:'汴京',lv:5,t:'與弟弟蘇轍同榜進士，主考官歐陽脩非常欣賞他。',w:'—'},
+    {yr:'1071',pl:'杭州',lv:3,t:'不贊成王安石變法的部分做法，自請外放，任杭州通判。',w:'西湖詩篇'},
+    {yr:'1076',pl:'密州',lv:3,t:'先後任密州、徐州、湖州知州，仍盡心照顧百姓。',w:'〈水調歌頭〉（明月幾時有）'},
+    {yr:'1079',pl:'烏臺',lv:0,t:'烏臺詩案：被控在詩文中譏諷朝政，下御史臺獄一百三十天左右，險些喪命。',w:'—'},
+    {yr:'1080–1084',pl:'黃州',lv:1,t:'貶為黃州團練副使，在城東坡地開墾，自號「東坡居士」。這是他創作的高峰。',w:'〈赤壁賦〉〈後赤壁賦〉〈念奴嬌〉〈定風波〉〈寒食帖〉（1082）、〈記承天夜遊〉（1083）'},
+    {yr:'1086',pl:'回朝',lv:4,t:'元祐年間回朝任官，卻不認同舊黨盡廢新法，又自請外放。',w:'—'},
+    {yr:'1094',pl:'惠州',lv:1,t:'再被貶到惠州（今廣東）。',w:'—'},
+    {yr:'1097',pl:'儋州',lv:0,t:'貶到儋州（今海南島），當時被視為天涯海角。',w:'〈自題金山畫像〉（1101）：「問汝平生功業，黃州惠州儋州」'},
+    {yr:'1101',pl:'常州',lv:1,t:'遇赦北歸，病逝於常州，諡號「文忠」。',w:'—'}];
+  const X=i=>36+i*54,Y=lv=>150-lv*22;
+  function draw(){
+    svg.innerHTML='';
+    el('line',{x1:20,y1:196,x2:540,y2:196,stroke:'#5f7fae','stroke-width':3},svg);
+    txt(svg,12,40,'順','lbl sm','start');txt(svg,12,150,'逆','lbl sm','start');
+    el('polyline',{points:LIFE.map((d,i)=>`${X(i)},${Y(d.lv)}`).join(' '),fill:'none',stroke:'#f2d48b','stroke-width':2.5,'stroke-dasharray':'6 5',opacity:.8},svg);
+    LIFE.forEach((d,i)=>{const g=el('g',{class:'zone'},svg);g.onclick=()=>{k=i;draw();};
+      const on=i===k,hz=d.pl==='黃州';
+      el('line',{x1:X(i),y1:Y(d.lv),x2:X(i),y2:196,stroke:'rgba(159,182,217,.25)','stroke-width':1},g);
+      el('circle',{cx:X(i),cy:Y(d.lv),r:on?9:6,fill:hz?'#ffd84d':'#36e0ff',stroke:on?'#fff':'none','stroke-width':3},g);
+      el('circle',{cx:X(i),cy:196,r:on?8:5,fill:on?'#fff':'#9fb6d9'},g);
+      txt(g,X(i),218,d.pl,'lbl sm');txt(g,X(i),238,d.yr.slice(0,4),'lbl sm');});
+    const d=LIFE[k];
+    $('#v1out').innerHTML=`<div><span class="yr">${d.yr}</span><span class="pl">${d.pl}</span></div><div>${escH(d.t)}</div>`+(d.w!=='—'?`<div style="margin-top:4px"><b class="g">作品：</b>${escH(d.w)}</div>`:'');
+    $('#v1prev').disabled=k===0;$('#v1next').disabled=k===LIFE.length-1;
+  }
+  $('#v1prev').onclick=()=>{if(k>0){k--;draw();}};
+  $('#v1next').onclick=()=>{if(k<LIFE.length-1){k++;draw();}};
+  $('#v1hz').onclick=()=>{k=5;draw();};
+  draw();
+  const ITEMS=[
+    {t:'源於楚辭，抒情為主，句中多用「兮」字',a:'騷賦',e:'戰國騷賦承楚辭而來，代表作家是屈原、宋玉。'},
+    {t:'篇幅長、鋪陳誇張、喜用奇字，常用主客問答',a:'漢賦',e:'如司馬相如〈子虛賦〉〈上林賦〉。'},
+    {t:'講究對偶、用典與聲律，篇幅變短，重抒情',a:'駢賦',e:'魏晉南北朝的駢賦（俳賦），如庾信〈哀江南賦〉。'},
+    {t:'科舉考試使用，限韻、限字，格律嚴格',a:'律賦',e:'唐代以賦取士，形成格律化的律賦。'},
+    {t:'受古文運動影響，以散文筆法寫賦，句式自由、重說理',a:'文賦',e:'宋代文賦，代表作是歐陽脩〈秋聲賦〉與蘇軾〈赤壁賦〉。'},
+    {t:'〈赤壁賦〉所屬的一類，仍保留主客問答與押韻',a:'文賦',e:'文賦雖散文化，仍保留賦的主客問答、鋪陳、押韻與對偶。'}];
+  const go=()=>buildSorter($('#v1list'),$('#v1score'),shuffle(ITEMS),['騷賦','漢賦','駢賦','律賦','文賦']);
+  $('#v1again').onclick=go;go();
+  segTabs($('#v1tabs'),b=>{$('#v1life').hidden=b.dataset.m!=='life';$('#v1fu').hidden=b.dataset.m!=='fu';});
+})();
+
+/* ================= V2：全文情緒曲線／字詞點讀 ================= */
+(function(){
+  const svg=$('#v2');
+  /* p：段落（0 起算）；m：情緒（+樂／−悲，示意） */
+  const PTS=[
+    {p:0,m:2,s:'清風徐來，水波不興',e:'秋夜泛舟，風輕浪靜，心情舒暢。'},
+    {p:0,m:3,s:'月出於東山之上，徘徊於斗牛之間',e:'月亮升起，江天一色，美景漸入佳境。'},
+    {p:0,m:4,s:'飄飄乎如遺世獨立，羽化而登仙',e:'飄飄欲仙，暫時忘卻貶謫的煩惱——第一段的「樂」到最高點。'},
+    {p:1,m:4,s:'於是飲酒樂甚，扣舷而歌之',e:'「樂甚」：喝酒唱歌，興致最高。'},
+    {p:1,m:1,s:'渺渺兮予懷，望美人兮天一方',e:'【轉折①】心中掛念的「美人」遠在天邊——政治失意的寂寞悄悄出現，是悲的種子。'},
+    {p:1,m:-2,s:'其聲嗚嗚然，如怨如慕，如泣如訴',e:'客吹洞簫應和，簫聲把悲放大。'},
+    {p:1,m:-3,s:'舞幽壑之潛蛟，泣孤舟之嫠婦',e:'用聽者的反應誇寫簫聲之悲。'},
+    {p:2,m:-2,s:'蘇子愀然，正襟危坐',e:'蘇子神色一變，端坐發問「何為其然也」，引出客的回答。'},
+    {p:2,m:-3,s:'固一世之雄也，而今安在哉？',e:'客之悲第一層：連曹操這樣的英雄都消逝了。'},
+    {p:2,m:-4,s:'寄蜉蝣於天地，渺滄海之一粟',e:'客之悲第二層：我們只是平凡人，短暫又渺小。'},
+    {p:2,m:-5,s:'哀吾生之須臾，羨長江之無窮',e:'客之悲第三層：人生短暫對比長江無窮，想與神仙同遊卻做不到——悲的谷底。'},
+    {p:2,m:-4,s:'知不可乎驟得，託遺響於悲風',e:'只能把哀愁寄託在隨秋風飄散的簫聲裡。'},
+    {p:3,m:-1,s:'客亦知夫水與月乎？',e:'【轉折②】蘇子就用眼前的水與月來回答，開始換角度說理。'},
+    {p:3,m:1,s:'自其不變者而觀之，則物與我皆無盡也，而又何羨乎？',e:'從不變的角度看，萬物與我都無窮無盡，不必羨慕長江。'},
+    {p:3,m:3,s:'取之無禁，用之不竭，是造物者之無盡藏也',e:'清風明月人人可享、取之不盡，現在就能一起享受。'},
+    {p:4,m:4,s:'客喜而笑，洗盞更酌',e:'心結打開，重新斟酒——由悲轉喜。'},
+    {p:4,m:4,s:'相與枕藉乎舟中，不知東方之既白',e:'以景結情：安穩睡去，天已亮了，也暗示走出心中的黑夜。'}];
+  const PX=i=>40+i*30,PY=m=>150-m*22;
+  const BANDS=[[0,2],[3,6],[7,11],[12,14],[15,16]];
+  function draw(k){
+    svg.innerHTML='';
+    BANDS.forEach((b,j)=>{const x0=PX(b[0])-15,x1=PX(b[1])+15;
+      el('rect',{x:x0,y:20,width:x1-x0,height:262,fill:j%2?'rgba(54,224,255,.05)':'rgba(242,212,139,.06)'},svg);
+      txt(svg,(x0+x1)/2,34,'第'+'一二三四五'[j]+'段','lbl sm');});
+    el('line',{x1:20,y1:150,x2:550,y2:150,stroke:'rgba(159,182,217,.5)','stroke-width':1,'stroke-dasharray':'4 4'},svg);
+    txt(svg,26,62,'樂','lbl','start');txt(svg,26,262,'悲','lbl','start');
+    const d=PTS.map((p,i)=>`${i?'L':'M'}${PX(i)},${PY(p.m)}`).join(' ');
+    el('path',{d,fill:'none',stroke:'#9fb6d9','stroke-width':2,opacity:.5},svg);
+    el('path',{d:PTS.slice(0,k+1).map((p,i)=>`${i?'L':'M'}${PX(i)},${PY(p.m)}`).join(' '),fill:'none',stroke:'#ffd84d','stroke-width':4},svg);
+    PTS.forEach((p,i)=>el('circle',{cx:PX(i),cy:PY(p.m),r:i===k?0:4,fill:p.m>=0?'#ffd84d':'#7aa8ff'},svg));
+    [[4,'轉折①'],[12,'轉折②']].forEach(([i,s])=>txt(svg,PX(i),PY(PTS[i].m)-(i===4?18:-20),s,'lbl sm'));
+    /* 小船 */
+    const bx=PX(k),by=PY(PTS[k].m);
+    const g=el('g',{transform:`translate(${bx},${by})`},svg);
+    el('path',{d:'M-16 0 L16 0 L10 9 L-10 9 Z',fill:'#c8955a',stroke:'#fff','stroke-width':1.5},g);
+    el('rect',{x:-6,y:-10,width:12,height:10,fill:'#e9dcc4'},g);
+    const p=PTS[k],mood=p.m>=2?'樂':p.m===1?(p.p<2?'樂中帶愁':'漸轉喜'):p.m===-1?'悲漸消':p.m>-4?'悲':'深悲';
+    $('#v2out').innerHTML=`<div class="tour-step"><div class="ttl">「${escH(p.s)}」</div><div class="row"><b>位置</b>第${'一二三四五'[p.p]}段　<b>情緒</b><span class="${p.m>=0?'y':'c'}">${mood}</span></div><div class="row"><b>說明</b>${escH(p.e)}</div></div>`;
+  }
+  const s=$('#v2s');s.oninput=()=>draw(+s.value);
+  $$('#v2curve [data-jump]').forEach(b=>b.onclick=()=>{s.value=b.dataset.jump;draw(+s.value);});
+  draw(0);
+  buildReader($('#v2text'),$('#v2g'),[0,1,2]);
+  segTabs($('#v2tabs'),b=>{$('#v2curve').hidden=b.dataset.m!=='curve';$('#v2read').hidden=b.dataset.m!=='read';});
+})();
+
+/* ================= V3：變與不變／字詞點讀 ================= */
+(function(){
+  const svg=$('#v3'),sl=$('#v3d');let lens='chg',timer=null;
+  const SYN=29.53,cx=430,cy=122,R=62;
+  function moonPath(d){
+    const th=2*Math.PI*d/SYN,k=Math.cos(th),rx=Math.abs(k)*R,wax=d<SYN/2;
+    const top=`${cx},${cy-R}`,bot=`${cx},${cy+R}`;
+    if(wax)return `M${top} A${R},${R} 0 0 1 ${bot} A${rx.toFixed(1)},${R} 0 0 ${k>0?0:1} ${top} Z`;
+    return `M${top} A${R},${R} 0 0 0 ${bot} A${rx.toFixed(1)},${R} 0 0 ${k>0?1:0} ${top} Z`;
+  }
+  function draw(){
+    const d=+sl.value;$('#v3dv').textContent=d;svg.innerHTML='';
+    const keep=lens==='keep';
+    /* 左：長江 */
+    txt(svg,140,20,'水：逝者如斯','lbl sm');
+    el('path',{d:'M10 90 C 90 60, 170 120, 270 85 L 270 175 C 170 205, 90 150, 10 180 Z',fill:'#1d4e6e',stroke:keep?'#ffd84d':'#2f6f96','stroke-width':keep?4:2},svg);
+    for(let i=0;i<14;i++){const x=((i*41+d*23)%270),y=105+((i*29)%55);
+      el('circle',{cx:x,cy:y,r:i===0?6:3.2,fill:i===0?'#ff9f43':'#bfe6ff',opacity:keep?.35:1},svg);}
+    txt(svg,140,224,keep?'長江一直都在這裡':'每一滴水都已流走','lbl sm');
+    /* 右：月亮 */
+    txt(svg,cx,20,'月：盈虛者如彼','lbl sm');
+    el('circle',{cx,cy,r:R,fill:'#1a2740',stroke:keep?'#ffd84d':'rgba(159,182,217,.4)','stroke-width':keep?4:1.5,'stroke-dasharray':keep?'':'4 4'},svg);
+    el('path',{d:moonPath(d),fill:'#f6efd2',opacity:keep?.45:1},svg);
+    const lit=Math.round((1-Math.cos(2*Math.PI*d/SYN))/2*100);
+    txt(svg,cx,224,keep?'月亮本身沒有增減':`亮面約 ${lit}%`,'lbl sm');
+    if(d===16)txt(svg,cx,246,'七月既望：泛舟的這一夜','lbl sm');
+    const ord=d===15?'望（十五）':d===16?'既望（十六）':'第 '+d+' 天';
+    $('#v3out').innerHTML=keep
+      ?`<b class="y">自其不變者而觀之：</b>江水流走了，<b>長江仍在</b>；月有圓缺，<b>月亮本身卒莫消長</b>。<br>→「則物與我皆無盡也，而又何羨乎？」不必羨慕長江的無窮。`
+      :`<b class="c">自其變者而觀之：</b>${ord}，月亮亮面約 <b>${lit}%</b>；橘色那滴水早已不是剛才那滴。<br>→「則天地曾不能以一瞬」：天地連一眨眼都在變。`;
+  }
+  sl.oninput=draw;
+  $$('#v3mode button').forEach(b=>b.onclick=()=>{lens=b.dataset.lens;$$('#v3mode button').forEach(x=>x.classList.toggle('on',x===b));draw();});
+  $('#v3play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('#v3play').textContent='▶ 讓時間流動';return;}
+    $('#v3play').textContent='⏸ 暫停';timer=setInterval(()=>{sl.value=(+sl.value%29)+1;draw();},450);};
+  $('#v3wang').onclick=()=>{sl.value=16;draw();};
+  draw();
+  buildReader($('#v3text'),$('#v3g'),[3,4]);
+  segTabs($('#v3tabs'),b=>{$('#v3lens').hidden=b.dataset.m!=='lens';$('#v3read').hidden=b.dataset.m!=='read';});
+})();
+
+/* ================= V4：誰說的／修辭偵探 ================= */
+(function(){
+  const WHO=[
+    {t:'哀吾生之須臾，羨長江之無窮',a:'客（悲）',e:'水：客看見長江無窮，反襯人生短暫。'},
+    {t:'逝者如斯，而未嘗往也',a:'蘇子（喜）',e:'水：蘇子說江水流走，長江卻一直在。'},
+    {t:'挾飛仙以遨遊，抱明月而長終',a:'客（悲）',e:'月：客想與明月長存，卻知道做不到。'},
+    {t:'盈虛者如彼，而卒莫消長也',a:'蘇子（喜）',e:'月：月有圓缺，月亮本身卻沒有增減。'},
+    {t:'知不可乎驟得，託遺響於悲風',a:'客（悲）',e:'風：客把哀愁寄託在秋風裡。'},
+    {t:'惟江上之清風，與山間之明月，耳得之而為聲，目遇之而成色',a:'蘇子（喜）',e:'風、月：蘇子說清風明月人人可享，是無盡藏。'},
+    {t:'固一世之雄也，而今安在哉？',a:'客（悲）',e:'客由曹操的消逝，感嘆人生無常。'},
+    {t:'自其不變者而觀之，則物與我皆無盡也',a:'蘇子（喜）',e:'蘇子的相對觀：換個角度看，萬物與我都無窮。'}];
+  const go=()=>buildSorter($('#v4list'),$('#v4score'),shuffle(WHO),['客（悲）','蘇子（喜）']);
+  $('#v4again').onclick=go;go();
+  const RH=[
+    {t:'誦明月之詩，歌窈窕之章',a:'互文',e:'兩句互相補足，都指〈月出〉。'},
+    {t:'寄蜉蝣於天地，渺滄海之一粟',a:'譬喻',e:'以蜉蝣、一粟比喻人的短暫與渺小。'},
+    {t:'如怨如慕，如泣如訴',a:'譬喻',e:'用四種情緒比喻簫聲。'},
+    {t:'舞幽壑之潛蛟，泣孤舟之嫠婦',a:'誇飾',e:'誇大簫聲的感染力（側面烘托）。'},
+    {t:'舳艫千里，旌旗蔽空',a:'誇飾',e:'誇大曹軍的聲勢。'},
+    {t:'哀吾生之須臾，羨長江之無窮',a:'映襯',e:'人生短暫與長江無窮對比。'},
+    {t:'月明星稀，烏鵲南飛',a:'引用',e:'引曹操〈短歌行〉。'},
+    {t:'固一世之雄也，而今安在哉？',a:'設問',e:'激問：答案在問題的反面——英雄已不在。'},
+    {t:'客亦知夫水與月乎？',a:'設問',e:'提問：自己問、下文自己回答。'}];
+  const go2=()=>buildSorter($('#v4rlist'),$('#v4rscore'),shuffle(RH),['互文','譬喻','誇飾','映襯','引用','設問']);
+  $('#v4ragain').onclick=go2;go2();
+  segTabs($('#v4tabs'),b=>{$('#v4who').hidden=b.dataset.m!=='who';$('#v4rh').hidden=b.dataset.m!=='rh';});
+})();
+/* ================= Mind map ================= */
+const MINDMAP={"name":"赤壁賦（蘇軾）","children":[
+ {"name":"題解","children":[
+  {"name":"時間與地點","children":[{"name":"元豐五年（1082）七月既望"},{"name":"黃州赤鼻磯"},{"name":"同年十月〈後赤壁賦〉"}]},
+  {"name":"文赤壁與武赤壁","children":[{"name":"黃州：借地懷古"},{"name":"戰場：今湖北赤壁市"}]},
+  {"name":"文體：宋代文賦","children":[{"name":"散文筆法寫賦"},{"name":"主客問答、鋪陳、押韻"}]},
+  {"name":"賦的演變","children":[{"name":"騷賦"},{"name":"漢賦"},{"name":"駢賦"},{"name":"律賦"},{"name":"文賦"}]}]},
+ {"name":"作者蘇軾","children":[
+  {"name":"基本資料","children":[{"name":"字子瞻、號東坡居士"},{"name":"眉州眉山人"},{"name":"諡文忠"}]},
+  {"name":"家學與地位","children":[{"name":"三蘇"},{"name":"唐宋古文八大家"}]},
+  {"name":"貶謫","children":[{"name":"烏臺詩案（1079）"},{"name":"黃州團練副使"},{"name":"惠州、儋州"}]},
+  {"name":"全才","children":[{"name":"文：歐蘇"},{"name":"詩：蘇黃"},{"name":"詞：蘇辛、豪放"},{"name":"書法：宋四家"}]}]},
+ {"name":"課文結構","children":[
+  {"name":"一、泛舟之樂","children":[{"name":"清風、水波、月出"},{"name":"飄飄欲仙"}]},
+  {"name":"二、由樂轉悲","children":[{"name":"望美人兮天一方"},{"name":"洞簫如怨如慕"}]},
+  {"name":"三、客之悲","children":[{"name":"英雄已逝：曹操"},{"name":"人生渺小：蜉蝣、一粟"},{"name":"願望難成：挾飛仙、抱明月"}]},
+  {"name":"四、蘇子之理","children":[{"name":"變與不變：水、月"},{"name":"清風明月無盡藏"}]},
+  {"name":"五、歸於喜","children":[{"name":"洗盞更酌"},{"name":"東方既白"}]}]},
+ {"name":"寫作手法","children":[
+  {"name":"情感結構","children":[{"name":"樂→悲→喜"},{"name":"景→情→理"}]},
+  {"name":"主客問答","children":[{"name":"作者內心的自我對話"}]},
+  {"name":"意象貫串","children":[{"name":"水"},{"name":"月"},{"name":"風"}]},
+  {"name":"修辭","children":[{"name":"互文"},{"name":"譬喻"},{"name":"誇飾"},{"name":"映襯"},{"name":"引用"},{"name":"設問"}]}]},
+ {"name":"思想與主旨","children":[
+  {"name":"儒：物各有主、一毫莫取"},{"name":"釋：無盡藏、隨緣"},{"name":"道：相對觀、順應自然"},{"name":"換個角度看人生，隨緣自適、曠達樂觀"}]}]};
+
+
+const CARDS_RAW=[
+{"f":"〈赤壁賦〉寫於何時？","b":"宋神宗元豐五年（1082，壬戌年）農曆七月十六日（既望）。"},
+{"f":"「既望」是農曆哪一天？","b":"十六日。望是十五，既望是十五的隔天。"},
+{"f":"〈赤壁賦〉為什麼又稱〈前赤壁賦〉？","b":"同年十月蘇軾再遊赤壁，寫了〈後赤壁賦〉。"},
+{"f":"黃州赤壁是赤壁之戰的戰場嗎？","b":"不是。黃州赤壁是赤鼻磯（文赤壁、東坡赤壁）；戰場一般認為在今湖北赤壁市（武赤壁）。"},
+{"f":"〈念奴嬌〉「人道是，三國周郎赤壁」的「人道是」透露什麼？","b":"蘇軾知道那只是傳說，借題懷古抒情。"},
+{"f":"賦的演變順序？","b":"戰國騷賦 → 漢賦 → 魏晉南北朝駢賦 → 唐代律賦 → 宋代文賦。"},
+{"f":"文賦有什麼特色？","b":"受古文運動影響，以散文筆法寫賦，句式長短自由、重說理；仍保留主客問答、鋪陳、押韻與對偶。"},
+{"f":"蘇軾的字、號、籍貫？","b":"字子瞻，一字和仲，號東坡居士，眉州眉山（今四川）人。"},
+{"f":"「三蘇」是哪三人？","b":"父親蘇洵、蘇軾、弟弟蘇轍，三人都名列唐宋古文八大家。"},
+{"f":"蘇軾為什麼被貶黃州？","b":"元豐二年（1079）烏臺詩案，被控在詩文中譏諷朝政而下獄，出獄後貶為黃州團練副使。"},
+{"f":"「東坡居士」這個號怎麼來的？","b":"在黃州生活窮困，在城東的坡地開墾耕種，因此自號東坡居士。"},
+{"f":"蘇軾在各領域與誰並稱？","b":"散文「歐蘇」（歐陽脩）、詩「蘇黃」（黃庭堅）、詞「蘇辛」（辛棄疾）；書法為宋四家（蘇、黃、米、蔡）之一。"},
+{"f":"〈自題金山畫像〉「問汝平生功業」的下一句？","b":"「黃州惠州儋州」——把三個貶謫之地自嘲為一生功業。"},
+{"f":"「舉酒屬客」的「屬」讀音與意思？","b":"ㄓㄨˇ，勸（客人飲酒）。"},
+{"f":"「馮虛御風」的「馮」讀音與意思？","b":"ㄆㄧㄥˊ，通「憑」，乘；馮虛御風就是憑空駕風而行。"},
+{"f":"「明月之詩」「窈窕之章」用了什麼修辭？指什麼？","b":"互文；一般解釋為都指《詩經．陳風．月出》。"},
+{"f":"歌詞「望美人兮天一方」的「美人」比喻什麼？","b":"君主或理想（承屈原以美人喻君的傳統），透露政治失意。"},
+{"f":"「舞幽壑之潛蛟，泣孤舟之嫠婦」用了什麼寫法？","b":"誇飾、側面烘托：用聽者的反應寫出簫聲的悲涼。「嫠」讀 ㄌㄧˊ，嫠婦是寡婦。"},
+{"f":"客之悲的三層是什麼？","b":"①英雄已逝（曹操「而今安在哉」）②人生渺小短暫（蜉蝣、滄海一粟）③願望難成（挾飛仙、抱明月不可驟得）。"},
+{"f":"「月明星稀，烏鵲南飛」出自哪裡？","b":"曹操〈短歌行〉。客由月色想起曹操。"},
+{"f":"「舳艫千里」「釃酒臨江」的讀音？","b":"舳艫 ㄓㄨˊ ㄌㄨˊ；釃 ㄙ（斟酒）。"},
+{"f":"「寄蜉蝣於天地，渺滄海之一粟」的意思？","b":"人像朝生暮死的蜉蝣短暫寄生在天地間，又像大海中的一粒米那樣渺小。"},
+{"f":"「逝者如斯，而未嘗往也」說的是什麼？","b":"水：江水不停流逝，長江卻始終在那裡。「逝者如斯」出自《論語．子罕》。"},
+{"f":"「盈虛者如彼，而卒莫消長也」說的是什麼？","b":"月：月亮有圓有缺，月亮本身卻終究沒有增減。「卒」讀 ㄗㄨˊ。"},
+{"f":"「自其變者而觀之」與「自其不變者而觀之」各得出什麼結論？","b":"從變的角度看，天地連一瞬都不能不變；從不變的角度看，萬物與我都無窮無盡，所以不必羨慕長江。"},
+{"f":"什麼是「造物者之無盡藏」？","b":"江上的清風與山間的明月：耳得之而為聲，目遇之而成色，取之無禁，用之不竭。「藏」讀 ㄗㄤˋ。"},
+{"f":"「枕藉」的讀音與意思？","b":"ㄓㄣˋ ㄐㄧㄝˋ，縱橫相枕而躺。"},
+{"f":"結尾「不知東方之既白」用了什麼寫法？","b":"以景結情：用安穩自在的畫面收束，也暗示走出心中的黑夜。"},
+{"f":"全文的情感結構？","b":"樂（景）→ 悲（情）→ 喜（理）。"},
+{"f":"「客」與「蘇子」是什麼關係？","b":"可以看成蘇軾內心的兩種聲音：客代表貶謫後的苦悶，蘇子代表努力得到的曠達；全篇是自我對話。"},
+{"f":"水、月、風意象如何貫串全文？","b":"第一段寫清風、江水、明月；客以長江、明月、悲風抒悲；蘇子以同樣的水、月、清風說理——景物沒變，變的是角度。"},
+{"f":"本文融合了哪些思想？","b":"儒（物各有主、一毫莫取）、釋（無盡藏、隨緣）、道（相對觀、順應自然）。"},
+{"f":"本文的主旨？","b":"在貶謫困境中，以變與不變、清風明月無盡藏的體會化解悲哀，表現隨緣自適、曠達樂觀的人生態度。"},
+{"f":"迷思：「物與我皆無盡」是說人可以長生不老？","b":"不是。這是換角度看世界：從不變的一面看，人與萬物同屬生生不息的自然，重點在心態轉換。"},
+{"f":"迷思：蘇軾天生樂觀，所以才寫得出〈赤壁賦〉？","b":"不是。客之悲就是他自己的悲，同年的〈寒食帖〉充滿苦悶；曠達是在痛苦中自我開解得到的。"}];
+(function(){
+  const box=$('#mindmap');if(!MINDMAP){box.textContent='（心智圖資料尚未載入）';return;}
+  const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+  const COLORS=['#ffd84d','#36e0ff','#ff9f43','#3ee08f','#ff7aa8','#b48cff'];
+  const node=n=>n.children&&n.children.length?`<details open><summary>${esc(n.name)}</summary>${
+      n.children.every(c=>!c.children||!c.children.length)?`<div class="mm-leaf">${n.children.map(c=>`<span>${esc(c.name)}</span>`).join('')}</div>`:n.children.map(node).join('')}</details>`
+    :`<div class="mm-leaf"><span>${esc(n.name)}</span></div>`;
+  box.innerHTML=`<div class="mm-root">${esc(MINDMAP.name)}</div><div class="mm-grid">${(MINDMAP.children||[]).map((b,i)=>
+    `<div class="mm-br" style="--bc:${COLORS[i%COLORS.length]}"><h4>${esc(b.name)}</h4>${(b.children||[]).map(node).join('')}</div>`).join('')}</div>`;
+  $('#mmOpen').onclick=()=>$$('#mindmap details').forEach(d=>d.open=true);
+  $('#mmClose').onclick=()=>$$('#mindmap details').forEach(d=>d.open=false);
+})();
+
+
+/* NotebookLM 學習卡的數學式是 LaTeX，這裡轉成 Unicode 文字顯示。
+   下標（log₂、log_b a）與複雜的上標用標記 \u0001…\u0002（sub）、\u0003…\u0004（sup），顯示時由 cardHTML() 轉成 HTML。 */
+function tex2u(s){
+  const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','−':'⁻','-':'⁻','n':'ⁿ','x':'ˣ','m':'ᵐ','t':'ᵗ','a':'ᵃ','b':'ᵇ','k':'ᵏ','h':'ʰ','i':'ⁱ','u':'ᵘ','v':'ᵛ','y':'ʸ','p':'ᵖ'};
+  const supOK=t=>t.length<=2||/^[−\-+]?\d+$/.test(t);
+  const sup=t=>[...t].every(c=>SUP[c])&&supOK(t)?[...t].map(c=>SUP[c]).join(''):'\u0003'+t+'\u0004';
+  const simple=t=>/^[\w.]+$/.test(t);
+  return s.replace(/\$([^$]+)\$/g,(_,m)=>{
+    m=m.replace(/\\left|\\right/g,'').replace(/\\%/g,'%').replace(/\\mathbb\{R\}/g,'ℝ').replace(/\\mathbb\{Z\}/g,'ℤ')
+     .replace(/\\text\{([^{}]*)\}/g,'$1').replace(/\\Delta/g,'Δ').replace(/\\in\b/g,'∈').replace(/\}\\log/g,'} log').replace(/\\log/g,'log')
+     .replace(/\\neq/g,'≠').replace(/\\le(q)?/g,'≤').replace(/\\ge(q)?/g,'≥').replace(/\\times/g,'×').replace(/\\div/g,'÷')
+     .replace(/\\cdot/g,'·').replace(/\\implies/g,'⇒').replace(/\\Rightarrow/g,'⇒').replace(/\\to/g,'→').replace(/\\infty/g,'∞')
+     .replace(/\\approx/g,'≈').replace(/\\pm/g,'±').replace(/\\,|\\;|\\ /g,' ').replace(/-/g,'−');
+    for(let k=0;k<12;k++){const o=m;
+      m=m.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(_,a,b)=>(simple(a)?a:'('+a+')')+'/'+(simple(b)?b:'('+b+')'))
+         .replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,(_,n,x)=>[...n].map(c=>SUP[c]||c).join('')+'√'+(simple(x)?x:'('+x+')'))
+         .replace(/\\sqrt\{([^{}]*)\}/g,(_,x)=>'√'+(simple(x)?x:'('+x+')'))
+         .replace(/_\{([^{}]*)\}/g,'\u0001$1\u0002').replace(/_([0-9A-Za-z])/g,'\u0001$1\u0002')
+         .replace(/\^\{([^{}]*)\}/g,(_,t)=>sup(t)).replace(/\^([0-9a-z+−])/g,(_,c)=>SUP[c]||'^'+c);
+      if(m===o)break;}
+    return m.replace(/[{}]/g,'').replace(/\\/g,'');
+  });
+}
+/* 先跳脫 HTML（卡片裡有 1 < x < 5 這種字），再把標記換成 <sub>/<sup> */
+const cardHTML=s=>{const d=document.createElement('div');d.textContent=s;
+  return d.innerHTML.replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>').replace(/\u0003/g,'<sup class="ex">').replace(/\u0004/g,'</sup>');};
+const CARDS=CARDS_RAW.map(c=>({f:tex2u(c.f),b:tex2u(c.b)}));
+(function(){
+  const KEY='chi3-l11-cards';let mark={};try{mark=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){mark={};}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mark));}catch(e){}};
+  let order=CARDS.map((_,i)=>i),filter='all',pos=0;
+  const fc=$('#fc');
+  const list=()=>filter==='all'?order:order.filter(i=>mark[i]!=='know');
+  function show(){
+    const L=list();
+    if(!CARDS.length){$('#fcFront').textContent='（學習卡資料尚未載入）';$('#fcStat').textContent='';return;}
+    if(!L.length){$('#fcFront').textContent='🎉 全部都會了！按「清除標記」或切回「全部」再練一次。';$('#fcBack').textContent='';fc.classList.remove('flip');statLine();return;}
+    pos=(pos+L.length)%L.length;const i=L[pos],c=CARDS[i];fc.classList.remove('flip');
+    const tag=`第 ${pos+1} / ${L.length} 張`+(mark[i]==='know'?'　✔ 會了':mark[i]==='again'?'　↻ 再複習':'');
+    $('#fcFront').innerHTML=cardHTML(c.f);$('#fcBack').innerHTML=cardHTML(c.b);$('#fcTagF').textContent=tag;$('#fcTagB').textContent=tag+'　答案';statLine();
+  }
+  function statLine(){const k=Object.values(mark).filter(v=>v==='know').length,a=Object.values(mark).filter(v=>v==='again').length;
+    $('#fcStat').textContent=`共 ${CARDS.length} 張｜我會了 ${k}｜再複習 ${a}｜未標記 ${CARDS.length-k-a}`;}
+  const flip=()=>fc.classList.toggle('flip');
+  fc.onclick=flip;$('#fcFlip').onclick=flip;
+  $('#fcPrev').onclick=()=>{pos--;show();};$('#fcNext').onclick=()=>{pos++;show();};
+  $('#fcShuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;show();};
+  const setMark=v=>{const L=list();if(!L.length)return;mark[L[pos]]=v;save();if(filter==='todo'&&v==='know'){show();}else{pos++;show();}};
+  $('#fcKnow').onclick=()=>setMark('know');$('#fcAgain').onclick=()=>setMark('again');
+  $('#fcReset').onclick=()=>{mark={};save();pos=0;show();};
+  segTabs($('#fcFilter'),b=>{filter=b.dataset.f;pos=0;show();});
+  fc.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){flip();e.preventDefault();}if(e.key==='ArrowRight'){pos++;show();}if(e.key==='ArrowLeft'){pos--;show();}});
+  show();
+})();
+
+/* ================= Tools panel ================= */
+(function(){
+  const tools=$('#tools'),head=$('#toolsHead');
+  /* 收合／展開：收合時只剩左側圖示列，頁面內容自動讓位（body.tools-min） */
+  const MINKEY='lesson-tools-min';
+  function setMin(m){tools.classList.toggle('min',m);document.body.classList.toggle('tools-min',m);
+    const b=$('#toolsMin');b.textContent=m?'»':'«';b.title=m?'展開教學工具':'收合成工具列';
+    try{localStorage.setItem(MINKEY,m?'1':'0');}catch(e){}}
+  let saved=null;try{saved=localStorage.getItem(MINKEY);}catch(e){}
+  setMin(saved!==null?saved==='1':innerWidth<900);
+  $$('.tool-tabs button').forEach(b=>b.onclick=()=>{$$('.tool-tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tool-pane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(tools.classList.contains('min'))setMin(false);});
+  $('#toolsMin').onclick=e=>{e.stopPropagation();setMin(!tools.classList.contains('min'));};
+
+  /* big overlay */
+  const big=$('#bigShow');let bigMode=null;
+  big.onclick=()=>{big.classList.remove('on','alarm');bigMode=null;};
+  function showBig(text,sub,mode){$('#bigNum').textContent=text;$('#bigSub').textContent=sub;big.classList.add('on');bigMode=mode;}
+
+  /* audio */
+  let ac=null;function beep(times=3){if(!$('#tSound').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<times;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(ac.destination);
+      const t0=ac.currentTime+i*0.45;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.4,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.35);o.start(t0);o.stop(t0+0.4);}}catch(e){}}
+
+  /* lottery */
+  let drawn=[],rolling=false;
+  function pool(){const a=+$('#lotFrom').value,b=+$('#lotTo').value,lo=Math.min(a,b),hi=Math.max(a,b);const arr=[];for(let i=lo;i<=hi;i++)if(!$('#lotNoRep').checked||!drawn.includes(i))arr.push(i);return arr;}
+  function hist(){$('#lotHist').innerHTML=drawn.map(n=>`<span>${n}</span>`).join('');$('#lotInfo').textContent=`已抽 ${drawn.length} 位，剩 ${pool().length} 位可抽`;}
+  $('#lotGo').onclick=()=>{if(rolling)return;const p=pool();if(!p.length){$('#lotNum').textContent='抽完';return;}
+    rolling=true;const num=$('#lotNum');const t0=performance.now();
+    const tick=()=>{num.textContent=p[Math.floor(Math.random()*p.length)];if(performance.now()-t0<1300){setTimeout(tick,60+(performance.now()-t0)/12);}
+      else{const pick=p[Math.floor(Math.random()*p.length)];num.textContent=pick;drawn.push(pick);hist();rolling=false;beep(1);
+        if($('#lotBig').checked)showBig(pick,'抽中座號 · 點任意處關閉','lot');}};
+    tick();};
+  $('#lotReset').onclick=()=>{drawn=[];$('#lotNum').textContent='?';hist();};
+  ['lotFrom','lotTo','lotNoRep'].forEach(id=>$('#'+id).onchange=hist);hist();
+
+  /* timer */
+  let total=180,remain=180000,endAt=0,running=false,iv=null;
+  const disp=$('#tDisp'),startBtn=$('#tStart');
+  const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+  function render(){disp.textContent=fmt(remain);if(bigMode==='timer')$('#bigNum').textContent=fmt(remain);}
+  function stop(){running=false;clearInterval(iv);startBtn.textContent=remain>0?'▶ 繼續':'▶ 開始';startBtn.classList.remove('stop');}
+  function set(sec){stop();total=Math.max(0,sec);remain=total*1000;disp.classList.remove('alarm');big.classList.remove('alarm');startBtn.textContent='▶ 開始';render();}
+  startBtn.onclick=()=>{if(running){remain=Math.max(0,endAt-Date.now());stop();render();return;}
+    if(remain<=0)remain=total*1000;if(remain<=0)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+    disp.classList.remove('alarm');big.classList.remove('alarm');
+    running=true;endAt=Date.now()+remain;startBtn.textContent='⏸ 暫停';startBtn.classList.add('stop');
+    iv=setInterval(()=>{remain=Math.max(0,endAt-Date.now());render();if(remain<=0){stop();disp.classList.add('alarm');if(bigMode==='timer'){big.classList.add('alarm');$('#bigSub').textContent='時間到！點任意處關閉';}beep(4);}},200);};
+  $('#tReset').onclick=()=>set(total);
+  $$('[data-s]').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const cur=running?Math.max(0,endAt-Date.now()):remain;const nv=Math.max(0,cur+(+b.dataset.d)*1000);
+    if(running){endAt=Date.now()+nv;remain=nv;}else{remain=nv;total=Math.ceil(nv/1000);}disp.classList.remove('alarm');render();});
+  $('#tBig').onclick=()=>showBig(fmt(remain),running?'計時中 · 點任意處關閉':'點任意處關閉','timer');
+
+  /* pen */
+  const cv=$('#ink'),ctx=cv.getContext('2d');let strokes=[],cur=null,active=false,color='#ff5a5a',mode='pen';
+  const COLORS=['#ff5a5a','#ffd84d','#36e0ff','#3ee08f','#ffffff','#000000'];
+  $('#penColors').innerHTML=COLORS.map((c,i)=>`<button class="sw ${i?'':'on'}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('');
+  $$('#penColors .sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;$$('#penColors .sw').forEach(x=>x.classList.toggle('on',x===b));if(mode==='er')setMode('pen');});
+  function setMode(m){mode=m;$$('#penModes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));}
+  $$('#penModes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);redraw();}
+  function redraw(){ctx.clearRect(0,0,innerWidth,innerHeight);const sx=scrollX,sy=scrollY;
+    for(const s of strokes){if(s.pts.length<1)continue;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.globalCompositeOperation=s.mode==='er'?'destination-out':'source-over';ctx.globalAlpha=s.mode==='hl'?0.35:1;
+      ctx.strokeStyle=s.color;ctx.lineWidth=s.mode==='hl'?s.size*3:(s.mode==='er'?s.size*4:s.size);
+      ctx.beginPath();ctx.moveTo(s.pts[0][0]-sx,s.pts[0][1]-sy);for(const p of s.pts)ctx.lineTo(p[0]-sx,p[1]-sy);if(s.pts.length===1)ctx.lineTo(s.pts[0][0]-sx+0.1,s.pts[0][1]-sy);ctx.stroke();ctx.restore();}}
+  let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;redraw();});};
+  addEventListener('resize',size);addEventListener('scroll',()=>{if(strokes.length)sched();},{passive:true});
+  cv.addEventListener('pointerdown',e=>{if(!active)return;cv.setPointerCapture(e.pointerId);cur={mode,color,size:+$('#penSize').value,pts:[[e.clientX+scrollX,e.clientY+scrollY]]};strokes.push(cur);sched();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push([e.clientX+scrollX,e.clientY+scrollY]);sched();});
+  const end=()=>{cur=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{scrollBy(0,e.deltaY);},{passive:true});
+  function setActive(on){active=on;cv.classList.toggle('active',on);document.body.classList.toggle('inking',on);
+    const b=$('#penToggle');b.textContent=on?'⏹ 結束畫筆':'✏️ 開始畫筆';b.classList.toggle('stop',on);}
+  $('#penToggle').onclick=()=>setActive(!active);
+  $('#penUndo').onclick=()=>{strokes.pop();redraw();};
+  $('#penClear').onclick=()=>{strokes=[];redraw();};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)setActive(false);lb.classList.remove('on');big.classList.remove('on','alarm');bigMode=null;}
+    if((e.ctrlKey||e.metaKey)&&e.key==='z'&&active){strokes.pop();redraw();e.preventDefault();}});
+  size();
+})();
+
+/* ================= Superscript exponents =================
+   把文字裡的 a^(m/n)、2^√2、2^1.41 自動改成真正的上標（HTML 用 <sup>，SVG 用縮小上移的 tspan）。
+   互動圖形每次重畫的文字也會被 MutationObserver 自動轉換。 */
+(function(){
+  const RE=/\^(\((?:[^()]|\([^()]*\))*\)|√?[0-9A-Za-z.]+)/g;
+  const SVGNS='http://www.w3.org/2000/svg';
+  function fix(t){
+    const s=t.nodeValue,p=t.parentNode;if(!s||s.indexOf('^')<0||!p)return;
+    if(p.closest&&p.closest('script,style,textarea,title'))return;
+    const svg=p instanceof SVGElement;const frag=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;
+    const plain=x=>{if(!x)return;if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.textContent=x;frag.appendChild(ts);}else frag.appendChild(document.createTextNode(x));};
+    while((m=RE.exec(s))){
+      plain(s.slice(last,m.index));
+      let e=m[1];if(e[0]==='('&&e[e.length-1]===')')e=e.slice(1,-1);
+      if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.setAttribute('baseline-shift','super');ts.setAttribute('font-size','72%');ts.textContent=e;frag.appendChild(ts);}
+      else{const su=document.createElement('sup');su.className='ex';su.textContent=e;frag.appendChild(su);}
+      last=RE.lastIndex;}
+    if(!last)return;plain(s.slice(last));p.replaceChild(frag,t);
+  }
+  function scan(root){
+    if(root.nodeType===3){fix(root);return;}
+    if(root.nodeType!==1)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf('^')>=0?1:3});
+    const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver(ms=>ms.forEach(mu=>{if(mu.type==='characterData')fix(mu.target);else mu.addedNodes.forEach(scan);}))
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+
+/* nav highlight */
+(function(){const links=$$('nav.top a');const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+  $$('.unit').forEach(s=>io.observe(s));})();
+</script>
+</body>
+</html>
