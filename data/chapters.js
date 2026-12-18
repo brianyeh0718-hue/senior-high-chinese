@@ -20,7 +20,9 @@ window.SITE = {
         { no: '第十課', title: '草莓與灰燼——加害者的日常', path: 'book3/lesson10/', ready: true,
           desc: '題解與作者、圍牆兩側、寫作手法、主旨與思辨；含心智圖與 33 張學習卡', cover: 'book3/lesson10/assets/slides/slide01.jpg' },
         { no: '第十一課', title: '赤壁賦', path: 'book3/lesson11/', ready: true,
-          desc: '題解與作者、泛舟與客之悲、蘇子之理、寫作手法與主旨；含心智圖與 35 張學習卡', cover: 'book3/lesson11/assets/slides/slide01.jpg' }
+          desc: '題解與作者、泛舟與客之悲、蘇子之理、寫作手法與主旨；含心智圖與 35 張學習卡', cover: 'book3/lesson11/assets/slides/slide01.jpg' },
+        { no: '自學選文', title: '廢墟裡的少年——兩萬名被遺忘的高風險家庭孩子們', path: 'book3/selfstudy1/', ready: true,
+          desc: '題解與作者、少年群像、寫作手法與數據、主旨與思辨；含心智圖與 34 張學習卡', cover: 'book3/selfstudy1/assets/slides/slide01.jpg' }
       ]
     }
   ]

@@ -13,6 +13,7 @@ data/render.js      產生課文卡片
 data/site.css       首頁、冊別目錄共用樣式
 book3/index.html    第三冊目錄
 book3/lesson9/      第九課 一點六米寬的樓梯（顧玉玲）
+book3/selfstudy1/   自學選文 廢墟裡的少年（李雪莉、簡永達）；自學選文用 selfstudy<N> 資料夾
 ```
 
 網址規則：`https://brianyeh0718-hue.github.io/senior-high-chinese/<冊別id>/lesson<N>/`

@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>廢墟裡的少年——兩萬名被遺忘的高風險家庭孩子們｜高中國文第三冊自學選文</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06142b; --panel:#0b2147; --panel2:#0f2c5c; --line:rgba(120,190,255,.18);
+  --ink:#e8f1ff; --mute:#9fb6d9; --cyan:#36e0ff; --yellow:#ffd84d; --pink:#ff7aa8;
+  --orange:#ff9f43; --green:#3ee08f; --red:#ff5a5a; --radius:16px;
+  --tools-w:250px; --rail-w:60px; --side:var(--tools-w);
+}
+body.tools-min{--side:var(--rail-w)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(80,150,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(80,150,255,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6;
+  padding-left:var(--side); transition:padding-left .2s;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+
+/* ---------- Hero & nav ---------- */
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/slides/slide01.jpg) 50% 46%/max(190%,900px) auto;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 75%);mask-image:linear-gradient(180deg,#000 45%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,43,.1),rgba(6,20,43,.95))}
+.hero-in{position:relative;z-index:1;padding:40px 24px 28px;max-width:1200px;width:100%;margin:0 auto}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:14px}
+.hero h1{margin:6px 0 4px;font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 24px rgba(54,224,255,.35)}
+.hero p{margin:0;color:var(--mute);font-size:17px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,20,43,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap}
+nav.top a{color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;background:var(--panel)}
+nav.top a:hover,nav.top a.on{border-color:var(--cyan);color:var(--cyan)}
+nav.top a b{color:var(--yellow);margin-right:6px}
+@media(max-width:700px){nav.top .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px}nav.top .in::-webkit-scrollbar{display:none}nav.top a{white-space:nowrap}main{padding:8px 16px 80px}}
+
+main{max-width:1200px;margin:0 auto;padding:8px 24px 80px}
+
+/* ---------- Units ---------- */
+.unit{scroll-margin-top:64px;padding:36px 0 12px;border-bottom:1px dashed var(--line)}
+.unit-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.tag{flex:none;font-weight:900;font-size:22px;color:#06142b;background:var(--yellow);border-radius:12px;padding:6px 12px;box-shadow:0 0 18px rgba(255,216,77,.35)}
+.unit-head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.25}
+.unit-head ul{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.unit-head li{margin:2px 0}
+.grid-a{display:grid;grid-template-columns:3fr 1fr;gap:18px;align-items:start}
+.grid-b{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.grid-a,.grid-b{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--cyan);display:flex;align-items:center;gap:8px;letter-spacing:.05em}
+.card h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#06142b;font-size:13px;font-weight:900}
+
+/* ---------- Carousel ---------- */
+.carousel{outline:none}
+.car-stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y}
+.car-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
+.car-stage img.on{opacity:1}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:none;border-radius:10px;background:rgba(6,20,43,.6);font-size:34px;line-height:1;opacity:.75}
+.car-btn:hover{opacity:1;background:rgba(54,224,255,.35)}
+.car-btn.prev{left:8px}.car-btn.next{right:8px}
+.car-fs{position:absolute;top:8px;right:8px;border:none;border-radius:8px;background:rgba(6,20,43,.6);padding:4px 10px;font-size:18px}
+.car-stage:fullscreen{border-radius:0}
+.car-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:none;background:rgba(159,182,217,.35);padding:0}
+.dot.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.count{color:var(--mute);font-size:14px}
+
+/* ---------- Infographic crop ---------- */
+.info-crop{width:100%;border-radius:12px;background-repeat:no-repeat;cursor:zoom-in;border:1px solid var(--line);background-color:#f6f3ec;transition:transform .2s}
+.info-crop:hover{transform:scale(1.02)}
+.cap{color:var(--mute);font-size:13px;margin-top:6px;text-align:center}
+
+/* ---------- Interactive ---------- */
+.viz svg{width:100%;height:auto;display:block;background:rgba(3,12,28,.55);border-radius:12px;border:1px solid var(--line);touch-action:none}
+.viz .lbl{fill:var(--ink);font-size:15px;font-weight:700;paint-order:stroke;stroke:#06142b;stroke-width:4px}
+.viz .sm{font-size:13px;font-weight:500}
+sup.ex{font-size:.72em;line-height:0;position:relative;top:-.05em;margin-left:.04em;font-weight:inherit}
+.handle{cursor:grab;fill:#fff;stroke:var(--cyan);stroke-width:3}
+.handle:hover{fill:var(--cyan)}
+.readout{margin-top:10px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px}
+.readout .big{font-size:20px;font-weight:700}
+.y{color:var(--yellow)}.c{color:var(--cyan)}.p{color:var(--pink)}.o{color:var(--orange)}.g{color:var(--green)}.r{color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button,.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;font-size:14px}
+.seg button.on,.btn.pri{background:var(--cyan);color:#06142b;border-color:var(--cyan);font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl input[type=range]{accent-color:var(--cyan);width:150px;vertical-align:middle}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+
+/* ---------- Quiz ---------- */
+.q{padding:10px 0;border-bottom:1px dashed var(--line)}
+.qt{margin:0 0 8px;font-size:16px}
+.qt b{color:var(--yellow);margin-right:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:7px 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+.opt span{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--panel2);font-size:12px;font-weight:700}
+.opt:hover{border-color:var(--cyan)}
+.answered .opt{cursor:default}
+.opt.right{border-color:var(--green);background:rgba(62,224,143,.18)}
+.opt.wrong{border-color:var(--red);background:rgba(255,90,90,.18)}
+.exp{margin:6px 0 0;font-size:14px;display:none}
+.exp.ok{display:block;color:var(--green)}.exp.no{display:block;color:#ffb3b3}
+.q-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.score{font-weight:700;color:var(--yellow)}
+
+/* ---------- YouTube ---------- */
+.yt-player{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.yt-player iframe{width:100%;height:100%;border:0;display:block}
+.yt-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.yt-bar a{color:var(--cyan);font-size:14px}
+
+/* ---------- Review ---------- */
+.review-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+.full-info{width:100%;border-radius:12px;cursor:zoom-in;display:block}
+video{width:100%;border-radius:12px;background:#000;display:block}
+
+/* ---------- Lightbox / big overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(2,8,20,.88);display:none;place-items:center;padding:20px}
+.overlay.on{display:grid}
+.overlay img{max-width:96vw;max-height:94vh;border-radius:10px}
+#bigShow .bignum{font-size:min(38vw,60vh);font-weight:900;line-height:1;color:var(--yellow);text-shadow:0 0 60px rgba(255,216,77,.5);font-variant-numeric:tabular-nums}
+#bigShow .bigsub{text-align:center;color:var(--mute);font-size:22px;margin-top:10px}
+#bigShow.alarm .bignum{color:var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- Tools panel ---------- */
+/* 左側直式工具列：固定在左邊、整個高度；頁面內容用 body 的 padding-left 讓位，所以不會被遮住。
+   收合時變成 60px 寬的圖示列（body.tools-min）。 */
+.tools{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:1000;background:rgba(11,33,71,.98);border-right:1px solid rgba(54,224,255,.45);box-shadow:4px 0 24px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:width .2s}
+.tools-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;background:linear-gradient(180deg,#123a78,#0e2d5f);user-select:none;font-weight:700;white-space:nowrap}
+.tools-head button{border:none;background:rgba(255,255,255,.14);border-radius:8px;width:34px;height:30px;font-size:16px;flex:none}
+.tools-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px}
+.tool-tabs{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px}
+.tool-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:15px;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap}
+.tool-tabs i{font-style:normal;font-size:20px;line-height:1}
+.tool-tabs button.on{background:var(--cyan);color:#06142b;font-weight:700;border-color:var(--cyan)}
+.tools.min .tools-head{justify-content:center;padding:12px 0}
+.tools.min .tools-head .lbl,.tools.min .tool-tabs span,.tools.min .tool-pane{display:none!important}
+.tools.min .tools-body{padding:10px 8px}
+.tools.min .tool-tabs button{justify-content:center;padding:10px 0}
+.tool-pane{display:none}.tool-pane.on{display:block}
+.trow{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.trow input[type=number]{width:70px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#06142b;color:var(--ink)}
+.tbtn{flex:1;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 4px;font-size:14px}
+.tbtn.on{border-color:var(--cyan);color:var(--cyan)}
+.tbig{width:100%;border:none;border-radius:12px;padding:10px;font-size:17px;font-weight:900;background:linear-gradient(90deg,var(--yellow),#ffb84d);color:#06142b;margin:6px 0}
+.tbig.stop{background:linear-gradient(90deg,var(--pink),var(--red));color:#fff}
+.lot-num{text-align:center;font-size:72px;font-weight:900;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums;min-height:80px}
+.lot-hist{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;font-size:13px}
+.lot-hist span{background:var(--panel2);border-radius:6px;padding:1px 7px}
+.lot-info{font-size:13px;color:var(--mute)}
+.chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.timer-disp{text-align:center;font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--cyan);line-height:1.15}
+.timer-disp.alarm{color:var(--red);animation:blink .5s steps(2) infinite}
+.swatches{display:flex;gap:8px;margin:8px 0}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+#ink{position:fixed;inset:0;z-index:900;pointer-events:none}
+#ink.active{pointer-events:auto;cursor:crosshair}
+body.inking .tools{box-shadow:inset 0 0 0 3px var(--pink),4px 0 24px rgba(0,0,0,.35)}
+@media(max-width:700px){:root{--tools-w:210px;--rail-w:52px}}
+.info-strip{margin-bottom:18px}
+.stack{display:grid;gap:18px;align-content:start}
+.info-strip .info-crop{max-width:1100px;margin:0 auto}
+/* ---------- Mind map ---------- */
+.mm-root{text-align:center;margin:0 auto 16px;max-width:420px;padding:12px 18px;border-radius:14px;background:linear-gradient(90deg,#36e0ff,#7aa8ff);color:#06142b;font-weight:900;font-size:22px;box-shadow:0 0 24px rgba(54,224,255,.35)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.mm-br{border:1px solid var(--line);border-top:4px solid var(--bc);border-radius:14px;background:rgba(3,12,28,.5);padding:10px 12px}
+.mm-br h4{margin:0 0 8px;color:var(--bc);font-size:17px}
+.mm-br details{margin:6px 0;border-left:2px solid var(--bc);padding-left:10px}
+.mm-br summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+.mm-br summary::-webkit-details-marker{display:none}
+.mm-br summary::before{content:'▸ ';color:var(--bc)}
+.mm-br details[open]>summary::before{content:'▾ '}
+.mm-leaf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.mm-leaf span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+/* ---------- Flashcards ---------- */
+.fc-wrap{max-width:760px;margin:0 auto}
+.fc{perspective:1200px;cursor:pointer;height:280px;outline:none}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:24px 28px;text-align:center;font-size:clamp(18px,2.6vw,26px);font-weight:700;line-height:1.5;overflow:auto}
+.fc-front{background:linear-gradient(160deg,#123a78,#0b2147);border:2px solid var(--cyan)}
+.fc-back{background:linear-gradient(160deg,#1b4d3a,#0b2a24);border:2px solid var(--green);transform:rotateY(180deg);font-weight:500}
+.fc-tag{position:absolute;top:10px;left:14px;font-size:13px;color:var(--mute);font-weight:500}
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.fc-stat{color:var(--mute);font-size:14px;text-align:center;margin-top:8px}
+@media(max-width:700px){.fc{height:320px}}
+
+
+/* ---------- 國文第十課專用 ---------- */
+.tag{background:#ff6b81;box-shadow:0 0 18px rgba(255,107,129,.35)}
+.viz svg .zone{cursor:pointer;transition:filter .2s}
+.viz svg .zone:hover{filter:brightness(1.25)}
+.viz svg .hl{filter:drop-shadow(0 0 6px #ffd84d) drop-shadow(0 0 2px #ffd84d)}
+.viz svg .dim{opacity:.35}
+.tour-step{display:grid;gap:4px}
+.tour-step .ttl{font-size:19px;font-weight:900;color:var(--yellow)}
+.tour-step .row{font-size:15px}
+.tour-step .row b{display:inline-block;min-width:3.6em;color:var(--cyan)}
+.sorter{display:grid;gap:8px}
+.sort-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(3,12,28,.5);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sort-item .st{flex:1 1 220px;font-size:15px}
+.sort-item .sb{display:flex;gap:6px;flex-wrap:wrap}
+.sort-item .sb button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:13px}
+.sort-item.ok{border-color:var(--green);background:rgba(62,224,143,.12)}
+.sort-item.no{border-color:var(--red);background:rgba(255,90,90,.12)}
+.sort-item .fb{flex-basis:100%;font-size:13px;color:var(--mute);display:none}
+.sort-item.ok .fb,.sort-item.no .fb{display:block}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pairs .col h4{margin:0;font-size:14px;text-align:center;padding:4px;border-radius:8px}
+.pairs .col.cl h4{background:#8d2a3c}.pairs .col.cr h4{background:#4a5568}
+.pi{border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:8px 10px;font-size:14px;text-align:left}
+.pi.sel{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,216,77,.4)}
+.pi.done{border-color:var(--green);background:rgba(62,224,143,.14);cursor:default}
+.pi.bad{animation:shake .35s}
+.pi .pn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#06142b;font-size:12px;font-weight:900;margin-right:6px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.imgc{border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:12px;padding:10px;text-align:center;min-height:150px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.imgc .ic{font-size:34px;line-height:1}
+.imgc .nm{font-weight:900;color:var(--yellow)}
+.imgc .lit,.imgc .sym{font-size:13px}
+.imgc .sym{display:none;color:var(--green)}
+.imgc.open{border-color:var(--green)}
+.imgc.open .sym{display:block}
+.imgc.open .lit{color:var(--mute)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;background:rgba(3,12,28,.55);border:1px dashed var(--line);border-radius:10px;padding:8px}
+.chain .lk{background:#1b4d3a;border:1px solid var(--green);border-radius:8px;padding:4px 10px;font-size:14px}
+.chain .ar{color:var(--mute)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pool button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;font-size:15px}
+.pool button.bad{animation:shake .35s;border-color:var(--red)}
+.roles{display:grid;gap:10px}
+.role-card{background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.role-card .who{font-size:20px;font-weight:900}
+.role-card p{margin:6px 0 0}
+.role-card .q{color:var(--yellow)}
+textarea.wr{width:100%;min-height:150px;border-radius:10px;border:1px solid var(--line);background:#06142b;color:var(--ink);padding:10px;font:inherit;font-size:16px;line-height:1.7;resize:vertical}
+.wr-out mark{background:rgba(255,90,90,.35);color:inherit;border-radius:4px;padding:0 2px}
+.wr-out mark.sw2{background:rgba(54,224,255,.3)}
+.wr-preview{margin-top:8px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.8;min-height:2em;white-space:pre-wrap}
+.yt-wait{aspect-ratio:16/9;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;background:rgba(3,12,28,.5)}
+.note{font-size:13px;color:var(--mute);border-left:3px solid #ff6b81;padding:4px 10px;margin:0 0 14px;background:rgba(255,107,129,.06);border-radius:0 8px 8px 0}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),var(--dy));opacity:.85}}
+.ash{animation:fall 3.2s linear infinite}
+.grid-b>*,.review-grid>*{min-width:0}
+@media(max-width:700px){.imgs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.pairs{grid-template-columns:1fr}}
+.yt-wait{padding:28px 18px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--mute);line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">高中國文 第三冊（翰林版）· 自學選文</div>
+    <h1>廢墟裡的少年——兩萬名被遺忘的高風險家庭孩子們</h1>
+    <p>李雪莉、簡永達 · 《報導者》深度報導 ｜ 一 題解與作者 ｜ 二 少年群像 ｜ 三 寫作手法與數據 ｜ 四 主旨與思辨</p>
+  </div>
+</header>
+
+<nav class="top"><div class="in">
+  <a href="../" title="回到第三冊目錄"><b>⌂</b>第三冊</a>
+  <a href="#s1"><b>一</b>題解與作者</a>
+  <a href="#s2"><b>二</b>少年群像</a>
+  <a href="#s3"><b>三</b>寫作手法與數據</a>
+  <a href="#s4"><b>四</b>主旨與思辨</a>
+  <a href="#mind"><b>🧠</b>心智圖</a>
+  <a href="#cards"><b>🃏</b>學習卡</a>
+  <a href="#review"><b>★</b>總複習</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 一 ================= -->
+<section class="unit" id="s1">
+  <div class="unit-head"><span class="tag">一</span><div>
+    <h2>題解與作者：廢墟、兩萬名、被遺忘</h2>
+    <ul><li>報導文學／深度調查報導＝採訪查證＋說故事：不只回答「發生什麼」，還追問「為什麼、制度哪裡出問題、可以怎麼改」</li><li>《報導者》2017 年 10 月 31 日刊出，文字李雪莉、簡永達；獲 2018 年卓越新聞獎深度報導獎、曾虛白新聞獎公共服務報導獎</li></ul>
+  </div></div>
+  <p class="note">本篇在翰林版第三冊為自學選文；內容依《報導者》原文整理，課本節選範圍與用字請以課本為準。文中少年都是化名。</p>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s1" role="img" aria-label="資訊圖表：篇名與作者"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v1tabs"><button class="on" data-m="title">篇名解碼</button><button data-m="sort">深度報導可以這樣做嗎？</button></div>
+      <div id="v1title">
+        <p class="hint" style="margin:0 0 8px">先請學生猜猜每個詞「字面上」是什麼，再點卡片看它在本文「代表」什麼。</p>
+        <div class="imgs" id="v1cards"></div>
+        <div class="ctrl"><button class="btn" id="v1openAll">全部翻開</button><button class="btn" id="v1closeAll">全部蓋上</button></div>
+        <div class="readout">主標題用意象抓住讀者（<b class="y">廢墟裡的少年</b>），副標題用數字說明規模（<b class="c">兩萬名、高風險家庭</b>）——新聞標題常見的「感性＋理性」組合。</div>
+      </div>
+      <div id="v1sort" hidden>
+        <p class="hint" style="margin:0 0 8px">如果你是《報導者》記者，要寫高風險家庭的少年，下面哪些做法可以、哪些不可以？</p>
+        <div class="sorter" id="v1list"></div>
+        <div class="ctrl"><span class="score" id="v1score"></span><button class="btn" id="v1again">重新作答</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="2,3,4"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 二 ================= -->
+<section class="unit" id="s2">
+  <div class="unit-head"><span class="tag">二</span><div>
+    <h2>課文精讀：七個段落與少年群像</h2>
+    <ul><li>以 13 歲小傑開場，再寫阿姚、百元少年與嘉妤、童工佩芸與土豆：家庭失功能、貧窮、提早扛起生計</li><li>由個人故事走向制度問題：升學系統讓孩子「逸出」、安置機構讓少年「被退貨」，最後提出「從殘補到增能，從單打到整合」</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s2" role="img" aria-label="資訊圖表：少年群像" style="max-width:640px;margin:0 auto"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v2tabs"><button class="on" data-m="tour">七個段落導覽</button><button data-m="kids">少年檔案卡</button><button data-m="pair">小標配對</button></div>
+      <div id="v2tour">
+        <svg id="v2" viewBox="0 0 520 300"></svg>
+        <div class="ctrl"><button class="btn" id="v2prev">‹ 上一段</button><button class="btn pri" id="v2next">下一段 ›</button><span class="hint" style="margin:0">也可以直接點圖上的圓圈</span></div>
+        <div class="readout" id="v2out"></div>
+      </div>
+      <div id="v2kids" hidden>
+        <p class="hint" style="margin:0 0 8px">分組各認領一位少年，先說出他的基本處境，再點卡片看文中的細節與困境。</p>
+        <div class="imgs" id="v2cards"></div>
+        <div class="ctrl"><button class="btn" id="v2openAll">全部翻開</button><button class="btn" id="v2closeAll">全部蓋上</button></div>
+        <div class="readout">共同困境：<b class="y">家庭失功能 → 提早為生存奔波 → 被學校與制度甩出去</b>。他們的煩惱不是成績，而是錢、住處與下一餐。</div>
+      </div>
+      <div id="v2pair" hidden>
+        <p class="hint" style="margin:0 0 8px">先點左邊的小標，再點右邊對應的重點內容。</p>
+        <div class="pairs"><div class="col cl"><h4>📰 小標</h4><div id="v2L" class="col"></div></div><div class="col cr"><h4>📌 重點內容</h4><div id="v2R" class="col"></div></div></div>
+        <div class="readout" id="v2pout"></div>
+        <div class="ctrl"><button class="btn" id="v2preset">重新配對</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="6,9"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 三 ================= -->
+<section class="unit" id="s3">
+  <div class="unit-head"><span class="tag">三</span><div>
+    <h2>寫作手法與數據：個案＋數據＋訪談</h2>
+    <ul><li>以人帶事、數據佐證、多方訪談、國際對照（香港）、意象化小標、冷靜敘述：讓「事實」自己說話</li><li>讀數據要看來源與限制：「兩萬名」是推估值；少年勞工只算有投保的人，還有算不到的「黑數」</li></ul>
+  </div></div>
+  <p class="note">數據為報導刊出時（2016～2017 年）的統計，不是最新數字。</p>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s3" role="img" aria-label="資訊圖表：兩萬名少年" style="max-width:520px;margin:0 auto"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v3tabs"><button class="on" data-m="data">數據放大鏡</button><button data-m="sort">事實還是意見？</button><button data-m="pair">手法配對</button></div>
+      <div id="v3data">
+        <div class="seg" id="v3sets"></div>
+        <svg id="v3" viewBox="0 0 520 260"></svg>
+        <div class="readout" id="v3out"></div>
+      </div>
+      <div id="v3sort" hidden>
+        <p class="hint" style="margin:0 0 8px">報導裡的句子有三種：可查證的數據、記者看見的現場、受訪者的看法。下面的句子是依本文內容改寫的，請分類。</p>
+        <div class="sorter" id="v3list"></div>
+        <div class="ctrl"><span class="score" id="v3score"></span><button class="btn" id="v3again">重新作答</button></div>
+      </div>
+      <div id="v3pair" hidden>
+        <p class="hint" style="margin:0 0 8px">先點左邊的文中例子，再點右邊它使用的寫作手法。</p>
+        <div class="pairs"><div class="col cl"><h4>📄 文中例子</h4><div id="v3L" class="col"></div></div><div class="col cr"><h4>🛠️ 寫作手法</h4><div id="v3R" class="col"></div></div></div>
+        <div class="readout" id="v3pout"></div>
+        <div class="ctrl"><button class="btn" id="v3preset">重新配對</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="5,7"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 四 ================= -->
+<section class="unit" id="s4">
+  <div class="unit-head"><span class="tag">四</span><div>
+    <h2>主旨與思辨：是誰忘了他們？</h2>
+    <ul><li>主旨：少年的困境不是個人的偏差，而是社會安全網的破洞；社會有責任從「出事再補救」走向「主動增能、跨部門整合」</li><li>三篇對讀：〈一點六米寬的樓梯〉親身在場、〈草莓與灰燼〉重建歷史、本文以採訪＋數據＋訪談追問制度</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s4" role="img" aria-label="資訊圖表：制度的破洞與解方"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化</h3>
+      <div class="seg" id="v4tabs"><button class="on" data-m="role">站在誰的位置？</button><button data-m="write">寫作練習：微型報導</button></div>
+      <div id="v4role">
+        <div class="seg" id="v4who"></div>
+        <div class="roles" id="v4card"></div>
+        <p class="hint">分組討論：每組抽一個角色，用「如果我是＿＿＿，我能做的一件事是……」說一句話，再比較「個人責任」與「社會責任」。</p>
+      </div>
+      <div id="v4write" hidden>
+        <p class="hint" style="margin:0 0 8px">採訪一位身邊的人（家人、打工的同學、學校工友），寫約 300 字報導：<b>一個具體場景開頭</b>、<b>至少一個數字或事實</b>、<b>一句受訪者說的話（用「」標出）</b>，盡量不寫直接評論。下方會即時檢查。</p>
+        <textarea class="wr" id="v4txt" placeholder="例：清晨五點半，學校後門的早餐店已經亮燈……"></textarea>
+        <div class="ctrl"><button class="btn" id="v4demo">放一段示範</button><button class="btn" id="v4clear">清空</button></div>
+        <div class="readout" id="v4out"></div>
+        <div class="wr-preview wr-out" id="v4prev"></div>
+      </div>
+      <p class="hint">教學提醒：班上可能有處境相似的學生，請避免「問題家庭」「壞孩子」等標籤，不要求學生公開分享家庭狀況。求助管道：學校輔導室、113 保護專線、1925 安心專線。</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="8,10"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s4"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Mind map ================= -->
+<section class="unit" id="mind">
+  <div class="unit-head"><span class="tag">🧠</span><div>
+    <h2>本篇心智圖</h2>
+    <ul><li>依備課內容整理的概念架構：點小標題可展開或收合</li><li>上課可先全部收合，請學生猜每個分支下面有什麼，再逐一打開</li></ul>
+  </div></div>
+  <div class="card">
+    <div class="fc-bar" style="justify-content:flex-start;margin:0 0 12px"><button class="btn pri" id="mmOpen">全部展開</button><button class="btn" id="mmClose">全部收合</button></div>
+    <div id="mindmap"></div>
+  </div>
+</section>
+
+<!-- ================= Flashcards ================= -->
+<section class="unit" id="cards">
+  <div class="unit-head"><span class="tag">🃏</span><div>
+    <h2>學習卡</h2>
+    <ul><li>點卡片（或按空白鍵）翻面看答案；← → 切換上一張、下一張</li><li>標記「我會了／再複習」，可以只練還不熟的卡片；標記只存在這台電腦的瀏覽器</li></ul>
+  </div></div>
+  <div class="card"><div class="fc-wrap">
+    <div class="seg" id="fcFilter"><button class="on" data-f="all">全部</button><button data-f="todo">只練「再複習」與未標記</button></div>
+    <div class="fc" id="fc" tabindex="0" role="button" aria-label="學習卡，點一下翻面"><div class="fc-in">
+      <div class="fc-face fc-front"><span class="fc-tag" id="fcTagF"></span><div id="fcFront"></div></div>
+      <div class="fc-face fc-back"><span class="fc-tag" id="fcTagB"></span><div id="fcBack"></div></div>
+    </div></div>
+    <div class="fc-bar">
+      <button class="btn" id="fcPrev">‹ 上一張</button><button class="btn pri" id="fcFlip">翻面</button><button class="btn" id="fcNext">下一張 ›</button>
+      <button class="btn" id="fcShuffle">🔀 洗牌</button>
+    </div>
+    <div class="fc-bar">
+      <button class="btn" id="fcKnow" style="border-color:var(--green)">✔ 我會了</button><button class="btn" id="fcAgain" style="border-color:var(--orange)">↻ 再複習</button><button class="btn" id="fcReset">清除標記</button>
+    </div>
+    <div class="fc-stat" id="fcStat"></div>
+  </div></div>
+</section>
+
+<!-- ================= Review ================= -->
+<section class="unit" id="review">
+  <div class="unit-head"><span class="tag">★</span><div>
+    <h2>總複習</h2>
+    <ul><li>封面、專題心智圖、三篇對讀表、形成性評量 10 題（附答案）、NotebookLM 教學影片，以及完整資訊圖表</li></ul>
+  </div></div>
+  <div class="review-grid">
+    <div>
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報：心智圖、對讀表與形成性評量</h3><div class="carousel" data-slides="1,11,10,12,13"></div></div>
+      <div class="card" style="margin-top:18px"><h3><span class="n">▶</span>NotebookLM 教學影片</h3>
+        <div class="yt-player"><iframe src="https://www.youtube.com/embed/fipjaTeODn0?rel=0&amp;playsinline=1" title="廢墟裡的少年：兩萬名被遺忘的高風險家庭孩子們" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="yt-bar"><span class="hint" style="margin:0">若無法播放，請改在 YouTube 觀看</span><a href="https://youtu.be/fipjaTeODn0" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      </div>
+    </div>
+    <div class="card"><h3><span class="n">4</span>完整資訊圖表</h3><img class="full-info" src="assets/infographic.jpg" alt="廢墟裡的少年完整資訊圖表"><div class="cap">點一下放大</div></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= Tools ================= -->
+<aside class="tools" id="tools">
+  <div class="tools-head" id="toolsHead"><span class="lbl">🧰 教學工具</span><button id="toolsMin" title="收合成工具列">«</button></div>
+  <div class="tools-body">
+    <div class="tool-tabs">
+      <button class="on" data-t="lot" title="抽籤"><i>🎲</i><span>抽籤</span></button><button data-t="timer" title="計時器"><i>⏱</i><span>計時</span></button><button data-t="pen" title="畫筆"><i>✏️</i><span>畫筆</span></button>
+    </div>
+
+    <div class="tool-pane on" data-p="lot">
+      <div class="trow">座號 <input type="number" id="lotFrom" value="1" min="1"> 到 <input type="number" id="lotTo" value="30" min="1"></div>
+      <label class="chk"><input type="checkbox" id="lotNoRep" checked> 抽過的不重複</label>
+      <div class="lot-num" id="lotNum">?</div>
+      <button class="tbig" id="lotGo">🎲 開始抽籤</button>
+      <div class="lot-info" id="lotInfo">已抽：</div>
+      <div class="lot-hist" id="lotHist"></div>
+      <div class="trow"><button class="tbtn" id="lotReset">清除紀錄</button><label class="chk" style="flex:1"><input type="checkbox" id="lotBig" checked> 放大顯示</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="timer">
+      <div class="timer-disp" id="tDisp">03:00</div>
+      <div class="trow">
+        <button class="tbtn" data-s="30">30秒</button><button class="tbtn" data-s="60">1分</button><button class="tbtn" data-s="180">3分</button><button class="tbtn" data-s="300">5分</button><button class="tbtn" data-s="600">10分</button>
+      </div>
+      <div class="trow">
+        <button class="tbtn" data-d="-60">−1分</button><button class="tbtn" data-d="-10">−10秒</button><button class="tbtn" data-d="10">+10秒</button><button class="tbtn" data-d="60">+1分</button>
+      </div>
+      <button class="tbig" id="tStart">▶ 開始</button>
+      <div class="trow"><button class="tbtn" id="tReset">↺ 重設</button><button class="tbtn" id="tBig">⛶ 放大</button><label class="chk"><input type="checkbox" id="tSound" checked> 鈴聲</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="pen">
+      <button class="tbig" id="penToggle">✏️ 開始畫筆</button>
+      <div class="swatches" id="penColors"></div>
+      <div class="trow">粗細 <input type="range" id="penSize" min="2" max="24" value="5" style="flex:1;accent-color:var(--cyan)"></div>
+      <div class="trow" id="penModes"><button class="tbtn on" data-m="pen">畫筆</button><button class="tbtn" data-m="hl">螢光筆</button><button class="tbtn" data-m="er">橡皮擦</button></div>
+      <div class="trow"><button class="tbtn" id="penUndo">↶ 復原</button><button class="tbtn" id="penClear">🗑 全部清除</button></div>
+      <p class="hint">畫的內容會跟著頁面捲動。按 Esc 結束畫筆。</p>
+    </div>
+  </div>
+</aside>
+
+<canvas id="ink"></canvas>
+<div class="overlay" id="lightbox"><img alt="放大圖"></div>
+<div class="overlay" id="bigShow"><div><div class="bignum" id="bigNum"></div><div class="bigsub" id="bigSub">點任意處關閉</div></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(g,x,y,s,cls='lbl',anchor='middle'){const t=el('text',{x,y,class:cls,'text-anchor':anchor,'dominant-baseline':'middle'},g);t.textContent=s;return t;}
+const D=Math.PI/180;
+function norm(d){while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;return d;}
+function arcD(P,Q,R,r,sector){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);const d=norm(Math.atan2(R.y-P.y,R.x-P.x)-a1);const a2=a1+d;
+  const x1=P.x+r*Math.cos(a1),y1=P.y+r*Math.sin(a1),x2=P.x+r*Math.cos(a2),y2=P.y+r*Math.sin(a2);
+  const s=`A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  return sector?`M${P.x},${P.y} L${x1.toFixed(1)},${y1.toFixed(1)} ${s} Z`:`M${x1.toFixed(1)},${y1.toFixed(1)} ${s}`;}
+function midDir(P,Q,R){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);return a1+norm(Math.atan2(R.y-P.y,R.x-P.x)-a1)/2;}
+function ang(P,Q,R){return Math.abs(norm(Math.atan2(Q.y-P.y,Q.x-P.x)-Math.atan2(R.y-P.y,R.x-P.x)))/D;}
+function dist(P,Q){return Math.hypot(P.x-Q.x,P.y-Q.y);}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function drag(svg,h,onMove){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);
+  const mv=ev=>onMove(svgPt(svg,ev));const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f0=v=>Math.round(v), f1=v=>(Math.round(v*10)/10).toString();
+
+/* ================= Carousel ================= */
+function buildCarousel(root){
+  const ids=root.dataset.slides.split(',').map(Number);
+  root.innerHTML=`<div class="car-stage">${ids.map((n,i)=>`<img src="assets/slides/slide${String(n).padStart(2,'0')}.jpg" alt="簡報第 ${n} 頁" class="${i?'':'on'}" draggable="false">`).join('')}
+    <button class="car-btn prev" aria-label="上一張">‹</button><button class="car-btn next" aria-label="下一張">›</button>
+    <button class="car-fs" title="全螢幕播放">⛶</button></div>
+    <div class="car-bar"><div class="dots">${ids.map((n,i)=>`<button class="dot ${i?'':'on'}" aria-label="第 ${i+1} 張"></button>`).join('')}</div><span class="count">1 / ${ids.length}</span></div>`;
+  let i=0;const st=$('.car-stage',root),imgs=$$('img',root),dots=$$('.dot',root),cnt=$('.count',root);
+  const go=k=>{i=(k+ids.length)%ids.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));cnt.textContent=`${i+1} / ${ids.length}`;};
+  $('.prev',root).onclick=()=>go(i-1);$('.next',root).onclick=()=>go(i+1);
+  dots.forEach((d,j)=>d.onclick=()=>go(j));
+  root.tabIndex=0;
+  const key=e=>{if(e.key==='ArrowLeft'){go(i-1);e.preventDefault();}if(e.key==='ArrowRight'){go(i+1);e.preventDefault();}};
+  root.addEventListener('keydown',key);
+  document.addEventListener('keydown',e=>{if(document.fullscreenElement===st)key(e);});
+  $('.car-fs',root).onclick=()=>{document.fullscreenElement?document.exitFullscreen():st.requestFullscreen&&st.requestFullscreen();};
+  let sx=null;st.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX;});
+  st.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null;});
+}
+$$('.carousel').forEach(buildCarousel);
+
+/* ================= Infographic crops ================= */
+const IW=1530,IH=2720;
+const CROPS={s1:[37,63,1458,510],s2:[37,628,1458,1100],s3:[507,655,518,338],s4:[37,1795,1458,860]};
+const lb=$('#lightbox');
+function openLB(src){$('img',lb).src=src;lb.classList.add('on');}
+lb.onclick=()=>lb.classList.remove('on');
+$$('.info-crop').forEach(r=>{const[x,y,w,h]=CROPS[r.dataset.crop];
+  r.style.aspectRatio=`${w}/${h}`;r.style.backgroundImage='url(assets/infographic.jpg)';
+  r.style.backgroundSize=`${IW/w*100}% auto`;r.style.backgroundPosition=`${x/(IW-w)*100}% ${y/(IH-h)*100}%`;
+  r.onclick=()=>openLB('assets/infographic.jpg');});
+$('.full-info').onclick=()=>openLB('assets/infographic.jpg');
+
+const QUIZ={
+ s1:[
+  {q:'下列關於本文文體的敘述，何者正確？',o:['完全虛構的短篇小說','抒情散文，以作者個人心情為主','以採訪、查證為基礎，結合說故事筆法的深度報導','政府發布的施政報告'],a:2,e:'本文是《報導者》的深度調查報導：人物、數據都經過採訪與查證，再用場景、細節說故事。它不是虛構小說，也不是以作者心情為主的抒情文。'},
+  {q:'本文最初刊登在哪一個媒體？',o:['《報導者》，主要靠讀者小額捐款營運的非營利媒體','《天下雜誌》，以商業財經報導為主','《聯合報》副刊，以文學創作為主','教育部官方網站'],a:0,e:'本文是《報導者》2017 年 10 月 31 日刊出的深度專題主文；《報導者》是由公益基金會支持、主要靠讀者小額捐款的非營利媒體。'},
+  {q:'篇名中的「兩萬名」是怎麼來的？',o:['衛福部公布的正式統計','全臺中輟生的人數','把文中幾位少年的人數乘以四千','報導依高風險家庭通報資料推估的少年人數'],a:3,e:'「兩萬名」是報導依衛福部高風險家庭通報資料推估的數字，不是官方正式統計，也和中輟生人數無關。'},
+  {q:'篇名中的「廢墟」最貼切的意思是什麼？',o:['少年們都住在廢棄的建築裡','家庭功能瓦解、保護網出現破洞，少年在崩壞中獨自長大','臺灣經濟衰退、城市荒廢','少年們喜歡到廢墟探險'],a:1,e:'「廢墟」是比喻：本該保護孩子的家庭、學校與制度崩壞了，少年像站在一片廢墟裡長大，不是說他們真的住在廢棄建築。'},
+  {q:'比較兩則虛構的新聞標題——甲：「少年偏差行為增加，校園安全亮紅燈」；乙：「被遺忘的兩萬名少年：他們不是壞孩子，是沒人接住的孩子」。下列敘述何者最恰當？',o:['甲把焦點放在少年造成的問題，乙則把焦點轉向少年的處境與社會責任','甲、乙都以受訪者的直接引語作為標題','乙完全沒有數據，只有情緒','甲比乙更符合本文的立場'],a:0,e:'甲標題把少年當成「問題」，乙標題用「被遺忘」「沒人接住」把責任指向社會，也有「兩萬名」的規模數字，較接近本文立場。'},
+  {q:'下列何者「不」符合深度調查報導的要求？',o:['引用數據時註明來自衛福部、教育部等單位','同時訪問少年、社工、法官與官員','以化名保護未成年受訪者','為了讓故事更感人，把三位少年的經歷合成一個人，但不告知讀者'],a:3,e:'把不同人的經歷拼成一個人而不說明，就是造假；註明數據來源、多方訪談、用化名保護未成年人，都是深度報導應有的做法。'},
+  {q:'關於本文與一般即時新聞的差別，下列何者最恰當？',o:['即時新聞篇幅較長，深度報導篇幅較短','深度報導只寫結果，不寫原因','一般新聞多回答「發生了什麼」，深度報導進一步追問原因、制度責任與改善方向','兩者唯一的差別是有沒有附照片'],a:2,e:'深度報導花長時間採訪查證，不只描述事件，更追問「為什麼會這樣、制度哪裡出問題、可以怎麼改」；本文最後也提出「從殘補到增能」的方向。'},
+  {q:'某同學說：「報導文學就是把新聞寫得很感人。」下列回應何者最恰當？',o:['沒錯，感人是報導文學唯一的目的','不完全對；報導文學的基礎是採訪與查證，感人是寫法的效果，不能犧牲事實','沒錯，所以可以加入想像的對話','不對，報導文學不能有任何情感'],a:1,e:'報導文學的核心是事實；場景、細節讓讀者感動，但不能為了感人而虛構對話或改動事實。它也不是不能有情感，而是讓事實帶出情感。'},
+  {q:'本專題獲得的新聞獎項，下列何者正確？',o:['2018 年卓越新聞獎深度報導獎','諾貝爾文學獎','金鐘獎最佳戲劇節目獎','時報文學獎小說首獎'],a:0,e:'「廢墟裡的少年」專題獲 2018 年卓越新聞獎深度報導獎、曾虛白新聞獎公共服務報導獎；攝影作品另獲台海新聞攝影大賽人物新聞類金獎。'}],
+ s2:[
+  {q:'本文以哪一位少年的故事開場？',o:['在陣頭會館扛轎的阿姚','13 歲、被送進中途之家的小傑','已經有兩個孩子的嘉妤','代噴農藥的土豆'],a:1,e:'本文以 13 歲的小傑開場：他被送進中途之家，說那是他第一次感覺被人關心。'},
+  {q:'小傑說在中途之家「第一次感覺被人關心」，這個細節最主要的效果是什麼？',o:['說明中途之家的設備很豪華','表示小傑不想回家是因為叛逆','證明所有安置機構都沒有問題','和他原本的家庭處境形成強烈反差，讓讀者感受他過去多麼缺乏照顧'],a:3,e:'「第一次被關心」竟然發生在中途之家，反襯出他原生家庭的失功能：大人吸毒販毒、陸續入獄，他只能一個人生活。'},
+  {q:'小標「被退貨的少年」指的是什麼現象？',o:['安置機構挑選孩子，把行為問題多、難照顧的少年拒收或轉出','少年在網路上把買來的商品退貨','少年被記過後轉到私立學校','少年打工時被老闆退回薪水'],a:0,e:'安置機構會「選孩子」，難照顧的少年被轉來轉去，像商品一樣被退回；作者用這個刺眼的詞揭露制度把孩子物化。'},
+  {q:'下列人物與處境的配對，何者錯誤？',o:['阿姚：在陣頭會館扛轎賺錢','嘉妤：14 歲離家，高二懷孕','佩芸：在宮廟擔任廟公','土豆：15 歲開始代噴農藥'],a:2,e:'佩芸是在按摩店做全職工作，收入仍在基本工資附近；在陣頭會館扛轎的是阿姚。其他三項配對都正確。'},
+  {q:'小標「從中產思維和升學系統逸出」中，「逸出」一詞的用意，下列說明何者最恰當？',o:['表示少年主動選擇逃離學校，責任全在少年','表示少年都考上了理想的學校','表示學校成功留住了所有學生','暗示以中產家庭與升學為標準設計的體制，讓不符合標準的孩子被甩出去'],a:3,e:'「逸出」像東西從容器裡溢出、被甩出去；搭配「中產思維和升學系統」，指出問題在體制的標準，而不只是少年個人的選擇。'},
+  {q:'就全文結構而言，下列何者最接近本文的安排？',o:['先提出解方，再寫個人故事，最後列出數據','由個人故事→共同困境→制度問題→解方，由小到大、由感性到理性','完全依時間先後，敘述一位少年的一生','以問答形式逐條回答讀者來信'],a:1,e:'本文先以小傑、阿姚等個案引起關注，再歸納共同困境，接著分析教育與安置制度的問題，最後以香港經驗與社會安全網提出方向。'},
+  {q:'文中並列「少年矯正機關一年約 7.7 億元」與「中輟教育投入約 2 億元」，作者最可能想表達什麼？',o:['國家把較多資源放在事後處罰，而不是事前把孩子拉回學校','中輟教育已經做得很好，不需要更多經費','少年矯正機關的經費太少','這兩個數字沒有特別意義，只是補充資料'],a:0,e:'兩個數字並列，凸顯資源偏向「出事後關起來」，而不是「出事前拉回來」，呼應後文「從殘補到增能」的主張。'},
+  {q:'閱讀下文：「凌晨三點，果菜市場的燈還亮著，十六歲的少年把一箱箱高麗菜扛上貨車。」若這段文字出現在報導中，它主要屬於哪一種寫法？',o:['引用官方數據','受訪者表達自己的看法','以具體的時間、地點與動作描寫現場，讓讀者看見童工的處境','以國外經驗作為對照'],a:2,e:'這段沒有數字來源，也沒有引用受訪者的話，而是用「凌晨三點」「扛上貨車」等畫面寫出現場，正是本文描寫童工的方式。'},
+  {q:'阿姚在陣頭會館找到收入，也找到一群「兄弟」。這個情節最能說明什麼？',o:['陣頭文化都是不好的','阿姚天生喜歡打架','宗教活動不應該讓少年參加','家庭沒有給的收入與歸屬感，他只能在江湖中找到替代'],a:3,e:'作者不是批評陣頭本身，而是指出：家庭失功能時，少年會到別處尋找收入與歸屬，這也讓他更容易接觸暴力與觸法。'}],
+ s3:[
+  {q:'本文的寫作手法「以人帶事」是什麼意思？',o:['以具體人物的故事帶出整體社會議題','以人物對話取代所有敘述','請名人代言以提高點閱率','只寫一個人，不談社會議題'],a:0,e:'以小傑等有名字、有年齡、有地點的個案開場，讓抽象的「高風險家庭」變成看得見的人，再帶出整體議題，也就是以小見大。'},
+  {q:'下列哪一句屬於「可查證的數據」？',o:['社工說，這些孩子最需要的是被信任','小傑的乳牙還沒掉完','105 年度高風險家庭通報 27,758 戶（衛福部）','社會有責任讓這群少年看見希望'],a:2,e:'註明年份、數字與來源單位的才是可查證的數據；「乳牙還沒掉完」是現場描寫，社工的話是受訪者說法，「社會有責任」是作者的呼籲。'},
+  {q:'讀到「未滿 18 歲投入勞動市場 31,456 名」時，應注意什麼？',o:['這是全臺所有打工少年的精確人數','這只計算有投保勞保的人，沒投保的算不到，實際人數可能更多','這個數字包含成年人','這是記者自己猜的數字'],a:1,e:'這是勞保局的投保資料，沒有投保的少年（常見於打零工、黑工）算不到，所以是「最少有這麼多」，不是全部。'},
+  {q:'本文訪問社工、少年法官、學者、政務委員等不同身分的人，主要作用是什麼？',o:['增加文章篇幅','只是為了讓官員替報導背書','讓文章更有娛樂效果','從不同位置呈現同一個問題，避免單方面控訴，也讓報導更可信'],a:3,e:'第一線社工說實務、法官說司法困難、學者提出分析、官員回應政策——多元觀點讓讀者看見問題的全貌。'},
+  {q:'報導指出：105 年度高風險家庭通報 27,758 戶，正式開案 11,182 戶。根據這兩個數字，下列推論何者正確？',o:['所有被通報的家庭都得到了服務','開案數比通報數還多','通報後約四成開案，其餘未開案的家庭仍可能需要關注','開案率接近百分之百'],a:2,e:'11,182 ÷ 27,758 ≈ 0.40，約四成開案；其他六成未開案，不代表沒有風險，報導也提到通報還有「黑數」。'},
+  {q:'作者很少寫「好可憐」「太不公平」，而是寫沒掉完的乳牙、凌晨的果菜市場、農藥的風險。這種寫法稱為什麼？',o:['冷靜敘述，讓細節自己說話','誇飾','以議論取代敘事','刻意隱藏立場、沒有任何觀點'],a:0,e:'不直接評論，用具體細節呈現處境，讀者自然會感受到；這和第十課房慧真「凝視而不控訴」相通，不等於沒有立場。'},
+  {q:'比較〈草莓與灰燼〉與〈廢墟裡的少年〉的寫法，下列敘述何者最恰當？',o:['兩篇都以虛構情節為主','兩篇都只用數據說明，沒有寫到人物','前者以受害者日記為主，後者以官員發言為主','兩篇都避免直接控訴，讓具體細節或事實引導讀者自己思考'],a:3,e:'〈草莓與灰燼〉用對比並置與冷靜凝視，本文用個案細節與數據；兩篇都是紀實作品，也都不靠口號，而讓事實說話。'},
+  {q:'小標「被退貨的少年」「從中產思維和升學系統逸出」，主要展現哪一種手法？',o:['國際對照','意象化小標：用有畫面感的詞語濃縮作者的判斷','數據佐證','倒敘'],a:1,e:'「退貨」「逸出」都是帶有畫面的詞，讀者只看小標就能抓到作者的判斷，這是報導中的文學性所在。'},
+  {q:'某同學看到報導寫「推估超過兩萬名」，便說：「這個數字是猜的，所以整篇報導都不可信。」下列回應何者最恰當？',o:['同意，推估值完全沒有參考價值','同意，報導應該只寫個人故事，不要放數字','不同意；推估是依通報資料計算，報導也說明了它是推估，讀者應該理解數字的來源與限制，而不是全盤否定','不同意，因為推估值一定比實際數字大'],a:2,e:'推估有依據、也有限制；報導清楚標示「推估」，正是負責任的做法。讀數據的素養是看懂來源與限制，不是一律相信或一律否定。'}],
+ s4:[
+  {q:'下列何者最能概括本文的主旨？',o:['少年只要靠自己努力，就能脫離困境','高風險家庭的孩子最後都會走上犯罪','臺灣的社福制度已經十分完善','少年的困境是社會安全網的破洞，社會有責任讓他們看見希望'],a:3,e:'本文揭露少年在家庭、貧窮與制度中被遺忘，指出問題在社會安全網的破洞，並呼籲從殘補走向增能、從單打走向整合。'},
+  {q:'「從殘補到增能」的意思是什麼？',o:['從增加補助改成全部取消','從出事後才補救，轉為主動培養少年與家庭的能力','從私人捐款改成政府全額負擔','從關心少年轉為關心老人'],a:1,e:'殘補式是「出事了才補救」，增能式是「主動培養能力，讓人自己站起來」，例如職業訓練、陪伴與教育支持。'},
+  {q:'「從單打到整合」的意思是什麼？',o:['少年要從單打獨鬥變成加入幫派','學校只要管好自己的學生就好','社福、教育、勞動等部門從各自處理，轉為彼此合作','政府把所有工作外包給民間'],a:2,e:'本文指出各部門各管一塊、互踢皮球；「整合」就是讓社福、教育、勞動、司法一起接住少年。'},
+  {q:'結尾寫「社會有責任，讓這群少年，看見一絲希望」，最能看出作者的什麼立場？',o:['強調社會責任，而不是把問題全推給少年個人','認為這群少年已經沒有希望','主張政府不需要介入','只是隨口的結語，沒有特別意義'],a:0,e:'結尾把責任指向「社會」，並以「希望」收束，呼應全文從個案到制度的追問。'},
+  {q:'比較〈一點六米寬的樓梯〉、〈草莓與灰燼〉與本文，下列敘述何者正確？',o:['三篇都以虛構人物為主角','本文以實地採訪、官方數據與專家訪談為材料，進一步追問制度責任','三篇都以文言文寫成','本文作者是詩人，全文以抒情為主'],a:1,e:'〈一點六米寬的樓梯〉是作者親身在場觀察，〈草莓與灰燼〉是閱讀史料重建歷史現場；本文由記者團隊採訪、查數據、訪問專家，並追問制度。'},
+  {q:'班上有同學說：「他們會變成這樣，是自己不學好。」依本文觀點，下列回應何者最恰當？',o:['同意，個人要負全部責任','同意，所以社會不必提供任何協助','個人仍要為行為負責，但本文指出家庭失功能、貧窮與制度排除，讓他們缺少選擇，社會也有責任','不同意，少年完全不需要為自己的行為負責'],a:2,e:'本文不是說少年不必負責，而是指出他們的選擇被處境限制；較完整的看法是社會先提供保護與機會，個人才有能力做更好的選擇。'},
+  {q:'下列哪一種做法「最不」符合本文的精神？',o:['學校主動關心長期缺課的學生，並與社工合作','把行為問題多的學生轉走，以維持班級成績與秩序','提供中離生職業訓練與職場見習的機會','社工主動到街頭接觸少年'],a:1,e:'把難照顧的學生轉走，正是本文批評的「被退貨」；主動關心、跨單位合作、職訓與外展社工，都是「增能」與「整合」的做法。'},
+  {q:'如果身邊朋友的處境很像文中的少年，下列做法何者最恰當？',o:['陪伴傾聽，並鼓勵或陪同他向學校輔導室，或撥打 113、1925 等專線求助','在網路上公開他的家庭狀況，請大家幫忙','替他保守秘密，什麼都不做','告訴他這是他自己的問題'],a:0,e:'陪伴並連結專業資源最能真正幫上忙；公開別人的家庭狀況會造成二度傷害，什麼都不做或責怪他則會讓他更孤立。'},
+  {q:'下列對本文的評析，何者最為適切？',o:['本文以大量形容詞抒發作者的悲傷','本文只批評政府，沒有提出任何方向','本文只以一位受訪者的說法為全部依據','作者以個案引起關注、以數據證明問題普遍，再以多方訪談與國際經驗指出制度問題與方向'],a:3,e:'本文少用形容詞，而用細節與數據；訪問多位受訪者；也提出「從殘補到增能，從單打到整合」與香港經驗，不只是批評。'}]
+};
+function buildQuiz(root){
+  const qs=QUIZ[root.dataset.quiz];let score=0,done=0;
+  root.innerHTML=qs.map((it,k)=>`<div class="q" data-k="${k}"><p class="qt"><b>Q${k+1}</b>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div><p class="exp"></p></div>`).join('')
+    +`<div class="q-foot"><span class="score">得分 0 / ${qs.length}</span><button class="btn" data-reset>重新作答</button></div>`;
+  $$('.q',root).forEach(qd=>{const it=qs[qd.dataset.k];
+    $$('.opt',qd).forEach(b=>b.onclick=()=>{if(qd.classList.contains('answered'))return;qd.classList.add('answered');
+      const ok=+b.dataset.j===it.a;b.classList.add(ok?'right':'wrong');$$('.opt',qd)[it.a].classList.add('right');
+      const ex=$('.exp',qd);ex.textContent=(ok?'✔ 答對了！':'✘ 正解是 '+'ABCD'[it.a]+'。')+' '+it.e;ex.classList.add(ok?'ok':'no');
+      if(ok)score++;done++;$('.score',root).textContent=`得分 ${score} / ${qs.length}`+(done===qs.length&&score===qs.length?'  🎉 全對！':'');});});
+  $('[data-reset]',root).onclick=()=>buildQuiz(root);
+}
+$$('.quiz').forEach(buildQuiz);
+/* ================= 共用 ================= */
+function segTabs(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',()=>{$$('button',root).forEach(x=>x.classList.toggle('on',x===b));cb(b);}));}
+const escH=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* 分類題（新聞／報導文學、展示／說教）共用 */
+function buildSorter(list,scoreEl,items,choices){
+  let score=0,done=0;
+  list.innerHTML=items.map((it,k)=>`<div class="sort-item" data-k="${k}"><span class="st">${escH(it.t)}</span><span class="sb">${choices.map(c=>`<button data-c="${c}">${c}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
+  const upd=()=>{scoreEl.textContent=`答對 ${score} / ${items.length}`+(done===items.length&&score===items.length?'  🎉 全對！':'');};
+  $$('.sort-item',list).forEach(row=>{const it=items[row.dataset.k];
+    $$('button',row).forEach(b=>b.onclick=()=>{if(row.classList.contains('ok')||row.classList.contains('no'))return;
+      const ok=b.dataset.c===it.a;row.classList.add(ok?'ok':'no');b.style.fontWeight='900';
+      $('.fb',row).textContent=(ok?'✔ ':'✘ 答案是「'+it.a+'」。')+it.e;if(ok)score++;done++;upd();});});
+  upd();
+}
+/* 共用：翻面卡片、配對 */
+function flipCards(box,items,litLbl,symLbl){
+  box.innerHTML=items.map(m=>`<button class="imgc"><span class="ic">${m[0]}</span><span class="nm">${m[1]}</span><span class="lit">${litLbl}${m[2]}</span><span class="sym">${symLbl}${m[3]}</span></button>`).join('');
+  $$('.imgc',box).forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+}
+function buildPairs(Lbox,Rbox,out,PAIRS,okMsg,doneMsg,firstMsg){
+  let sel=null,cnt=0;
+  const L=shuffle(PAIRS.map((p,i)=>({t:p[0],i}))),R=shuffle(PAIRS.map((p,i)=>({t:p[1],i})));
+  Lbox.innerHTML=L.map(x=>`<button class="pi" data-i="${x.i}">${escH(x.t)}</button>`).join('');
+  Rbox.innerHTML=R.map(x=>`<button class="pi" data-i="${x.i}">${escH(x.t)}</button>`).join('');
+  out.innerHTML=`已配對 0 / ${PAIRS.length}`;
+  $$('.pi',Lbox).forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;$$('.pi',Lbox).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;});
+  $$('.pi',Rbox).forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;
+    if(!sel){out.innerHTML=firstMsg;return;}
+    if(sel.dataset.i===b.dataset.i){cnt++;const n=cnt;[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.insertAdjacentHTML('afterbegin',`<span class="pn">${n}</span>`);});
+      out.innerHTML=`<b class="g">✔ ${okMsg}</b>　${escH(PAIRS[+b.dataset.i][2])}<br>已配對 ${cnt} / ${PAIRS.length}`+(cnt===PAIRS.length?'　🎉 '+doneMsg:'');sel=null;}
+    else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);out.innerHTML='✘ 這兩項不是一組，再想一想。';}});
+}
+
+/* ================= V1：篇名解碼／深度報導可以這樣做嗎 ================= */
+(function(){
+  const T=[
+    ['🏚️','廢墟','建築崩壞後留下的殘骸','家庭功能瓦解、學校與社會的保護網破了洞，少年在崩壞中獨自長大'],
+    ['🧒','少年','年紀輕的人','12 歲到未滿 18 歲，和你們同年紀；他們的煩惱不是成績，而是生存'],
+    ['🔢','兩萬名','一個很大的數字','依高風險家庭通報資料推估的少年人數：這不是少數個案，而是一個群體（是推估，不是官方統計）'],
+    ['🌫️','被遺忘','被人忘記','社會只看見他們的偏差行為，看不見他們的處境；制度也常在他們 18 歲前後放手'],
+    ['🏠','高風險家庭','危險的家','因貧窮、吸毒、入獄、家暴或照顧者失功能，可能讓孩子無法得到適當照顧的家庭']];
+  flipCards($('#v1cards'),T,'字面：','本文：');
+  $('#v1openAll').onclick=()=>$$('#v1cards .imgc').forEach(c=>c.classList.add('open'));
+  $('#v1closeAll').onclick=()=>$$('#v1cards .imgc').forEach(c=>c.classList.remove('open'));
+  const ITEMS=[
+    {t:'用化名保護未成年的受訪少年',a:'可以',e:'保護未成年人的隱私與安全，是報導倫理的基本要求。'},
+    {t:'向勞保局調閱未滿 18 歲勞工的投保資料',a:'可以',e:'用官方資料查證，正是調查報導的功夫；本文就是這樣得到 31,456 名的數字。'},
+    {t:'把幾位少年的經歷拼成一個主角，假裝是同一個真人',a:'不可以',e:'合成人物而不說明就是造假，會讓整篇報導失去可信度。'},
+    {t:'為了更震撼，把「推估兩萬名」寫成「官方統計兩萬名」',a:'不可以',e:'數字的性質不能改動；推估就要說是推估。'},
+    {t:'同時訪問社工、法官、學者與官員，呈現不同立場',a:'可以',e:'多方訪談讓讀者看見問題全貌，避免單方面控訴。'},
+    {t:'用「被退貨」這種有畫面感的詞下小標',a:'可以',e:'意象化的小標是文學筆法，只要它描述的現象是真的。'},
+    {t:'未經同意刊出少年清楚的正臉照片與就讀學校',a:'不可以',e:'可能讓少年被認出、受到標籤與傷害；未成年受訪者的身分要特別保護。'}];
+  const go=()=>buildSorter($('#v1list'),$('#v1score'),shuffle(ITEMS),['可以','不可以']);
+  $('#v1again').onclick=go;go();
+  segTabs($('#v1tabs'),b=>{$('#v1title').hidden=b.dataset.m!=='title';$('#v1sort').hidden=b.dataset.m!=='sort';});
+})();
+
+/* ================= V2：七個段落導覽／少年檔案卡／小標配對 ================= */
+(function(){
+  const svg=$('#v2');let k=0;
+  const STEPS=[
+    {t:'開場：十三歲的小傑',band:0,rows:[['人物','13 歲的小傑被送進中途之家，瘦小、營養不良，乳牙還沒掉完'],['處境','七、八歲時家中大人吸毒販毒，他幫忙收拾針頭；6 個大人陸續入獄，只剩他一個人'],['寫法','以人帶事：先讓讀者認識一個人；「第一次被關心」發生在中途之家，形成強烈反差']]},
+    {t:'活下去，都是一場搏鬥',band:0,rows:[['人物','雲林斗六附近的 16 歲少年阿姚'],['處境','家庭照顧斷裂，在陣頭會館扛轎賺錢，曾傷人、進少年觀護所'],['重點','家沒有給的收入與「兄弟」，江湖給了；長大不是追夢，而是每天先求生存']]},
+    {t:'為金錢憂慮的百元少年',band:0,rows:[['人物','新北蘆洲、三重的「百元少年」；21 歲的嘉妤'],['處境','身上常常只有一百元；嘉妤 14 歲離家、高二懷孕，已有兩個孩子'],['重點','貧窮與早孕可能讓困境在下一代複製']]},
+    {t:'貧困而落入童工之門',band:0,rows:[['人物','凌晨搬菜、串蚵的少年少女；按摩店全職的佩芸；代噴農藥的土豆'],['處境','15 歲起代噴農藥，一天賺數千元，代價是中毒風險；臺灣缺乏完整的童工調查'],['寫法','用時間（凌晨）、身體（中毒）、金錢（日薪）的細節寫出童工的代價']]},
+    {t:'從中產思維和升學系統逸出',band:1,rows:[['數據','104 學年度國中中輟近 4,000 名、高中職中離超過 23,000 名'],['觀點','成大蘇文鈺教授：教育不該放棄後段的孩子'],['重點','「逸出」：以中產與升學為標準的學校，把不符合標準的孩子甩出去；矯正經費遠多於中輟教育經費']]},
+    {t:'被退貨的少年',band:1,rows:[['現象','安置機構「選孩子」，難照顧的少年被拒收、被轉來轉去'],['制度','少年法官指出安置少年轉學困難；職涯計畫每年只服務幾百人，又取消職場見習'],['重點','社福、教育、勞動各管一塊、互踢皮球；「退貨」揭露制度把孩子物化']]},
+    {t:'從殘補到增能，從單打到整合',band:2,rows:[['對照','香港外展社工主動上街找孩子，政府長期投入大筆經費'],['政策','政務委員提出社會安全網計畫：增加預算與社工人力（當時說法）'],['結尾','社會有責任，讓這群少年看見一絲希望']]}];
+  const BANDS=[['個人故事與共同困境',10,280,'#36e0ff'],['制度問題',290,400,'#ff9f43'],['解方',410,510,'#3ee08f']];
+  const PX=[45,110,175,240,320,370,460],PY=[210,185,160,135,110,85,60];
+  function draw(){
+    svg.innerHTML='';
+    BANDS.forEach(b=>{el('rect',{x:b[1],y:10,width:b[2]-b[1],height:280,rx:10,fill:b[3],opacity:.09},svg);txt(svg,(b[1]+b[2])/2,28,b[0],'lbl sm');});
+    el('path',{d:'M'+PX.map((x,i)=>x+' '+PY[i]).join(' L'),fill:'none',stroke:'#8fa7c9','stroke-width':2,'stroke-dasharray':'5 5'},svg);
+    txt(svg,20,272,'由小到大：個人 → 制度 → 解方','lbl sm','start');
+    PX.forEach((x,i)=>{const g=el('g',{class:'zone'+(i===k?' hl':''),style:'cursor:pointer'},svg);
+      el('circle',{cx:x,cy:PY[i],r:i===k?22:16,fill:i===k?'#ffd84d':BANDS[STEPS[i].band][3],opacity:i===k?1:.75,stroke:'#0b2147','stroke-width':2},g);
+      txt(g,x,PY[i]+1,String(i+1),'lbl');g.onclick=()=>{k=i;draw();};});
+    const s=STEPS[k];
+    $('#v2out').innerHTML=`<div class="tour-step"><div class="ttl">${k+1}．${escH(s.t)}</div>${s.rows.map(r=>`<div class="row"><b>${r[0]}</b>${escH(r[1])}</div>`).join('')}</div>`;
+    $('#v2prev').disabled=k===0;$('#v2next').disabled=k===STEPS.length-1;
+  }
+  $('#v2prev').onclick=()=>{if(k>0){k--;draw();}};
+  $('#v2next').onclick=()=>{if(k<STEPS.length-1){k++;draw();}};
+  draw();
+  const KIDS=[
+    ['🏠','小傑','13 歲，被送進中途之家','七、八歲時家中大人吸毒販毒，他幫忙收拾針頭；6 個大人陸續入獄，只剩他一人生活'],
+    ['🥁','阿姚','16 歲，雲林斗六附近','家庭照顧斷裂，在陣頭會館扛轎賺錢，曾傷人、進少年觀護所；江湖給了家沒給的收入與歸屬'],
+    ['🍼','嘉妤','21 歲，新北蘆洲、三重一帶','14 歲離家，高二懷孕，已有兩個孩子；貧窮與早孕可能在下一代複製'],
+    ['💆','佩芸','在按摩店做全職','為了生活提早全職工作，收入仍在基本工資附近'],
+    ['🧪','土豆','17 歲，15 歲開始代噴農藥','一天可賺數千元，代價是暴露在農藥中毒的風險裡']];
+  flipCards($('#v2cards'),KIDS,'處境：','細節：');
+  $('#v2openAll').onclick=()=>$$('#v2cards .imgc').forEach(c=>c.classList.add('open'));
+  $('#v2closeAll').onclick=()=>$$('#v2cards .imgc').forEach(c=>c.classList.remove('open'));
+  const PAIRS=[
+    ['活下去，都是一場搏鬥','阿姚在陣頭會館扛轎、進過觀護所','長大對他來說不是追夢，而是先求生存。'],
+    ['為金錢憂慮的百元少年','身上只有一百元；嘉妤早孕','一般學生煩惱成績，他們煩惱錢與下一餐。'],
+    ['貧困而落入童工之門','凌晨搬菜、串蚵、代噴農藥','法律禁止的危險工作，正是他們為了活下去而做的工作。'],
+    ['從中產思維和升學系統逸出','中輟、中離數字；矯正經費多於教育經費','孩子不是自己逃走，而是被體制甩出去。'],
+    ['被退貨的少年','安置機構選孩子、計畫縮水','制度把孩子當成可以退回的商品。'],
+    ['從殘補到增能，從單打到整合','香港經驗、社會安全網','報導不只控訴，也提出方向。']];
+  const go=()=>buildPairs($('#v2L'),$('#v2R'),$('#v2pout'),PAIRS,'配對成功','七個段落由個人故事一路推到制度與解方。','請先點左邊的其中一個小標。');
+  $('#v2preset').onclick=go;go();
+  segTabs($('#v2tabs'),b=>{['tour','kids','pair'].forEach(m=>$('#v2'+m).hidden=b.dataset.m!==m);});
+})();
+
+/* ================= V3：數據放大鏡／事實還是意見／手法配對 ================= */
+(function(){
+  const fmt=n=>n.toLocaleString('en-US');
+  const SETS=[
+    {n:'通報與開案',unit:'戶',bars:[['105 年度高風險家庭通報',27758,'#36e0ff'],['正式開案',11182,'#3ee08f']],
+     src:'衛福部（105 年度）',calc:'開案比例：11,182 ÷ 27,758 ≈ <b class="y">40%</b>，約四成。',lim:'未開案不代表沒有風險；林萬億也提到通報還有「黑數」（沒被通報到的家庭）。'},
+    {n:'少年勞工',unit:'名',bars:[['未滿 18 歲、有投保勞保',31456,'#ff9f43'],['其中未滿 16 歲',2921,'#ff7aa8']],unknown:'沒有投保的少年：算不到',
+     src:'勞保局（2016 年 9 月，報導調閱）',calc:'有投保的少年勞工中，未滿 16 歲約占 2,921 ÷ 31,456 ≈ <b class="y">9%</b>。',lim:'只算有投保的人；打零工、黑工沒有投保，實際人數只會更多——這就是「黑數」。'},
+    {n:'中輟與中離',unit:'名',bars:[['國中中輟（約）',4000,'#b48cff'],['高中職中離（超過）',23000,'#36e0ff']],
+     src:'教育部（104 學年度）',calc:'高中職中離約是國中中輟的 23,000 ÷ 4,000 ≈ <b class="y">5.8 倍</b>以上。',lim:'「近 4,000」「超過 23,000」都是約數；中離生離開學校後去了哪裡，資料很少。'},
+    {n:'經費比一比',unit:'億元',bars:[['少年矯正機關（每年）',7.7,'#ff7aa8'],['中輟教育投入',2,'#3ee08f']],
+     src:'報導整理',calc:'矯正經費約是中輟教育經費的 7.7 ÷ 2 ≈ <b class="y">3.9 倍</b>。',lim:'兩筆經費的計算範圍不同，只能看出「資源偏向事後矯正」的方向，不宜精確比較。'}];
+  let cur=0;
+  $('#v3sets').innerHTML=SETS.map((s,i)=>`<button data-k="${i}"${i?'':' class="on"'}>${s.n}</button>`).join('');
+  function draw(){
+    const s=SETS[cur],svg=$('#v3');svg.innerHTML='';
+    const max=Math.max(...s.bars.map(b=>b[1])),W=300,x0=190;
+    const rows=s.bars.length+(s.unknown?1:0),gap=Math.min(70,220/rows);
+    s.bars.forEach((b,i)=>{const y=30+i*gap,w=Math.max(4,b[1]/max*W);
+      txt(svg,x0-8,y+14,b[0],'lbl sm','end');
+      const r=el('rect',{x:x0,y,width:0,height:28,rx:5,fill:b[2]},svg);requestAnimationFrame(()=>{r.style.transition='width .6s';r.setAttribute('width',w);});
+      txt(svg,Math.min(x0+w+6,x0+W-4),y+14,fmt(b[1])+' '+s.unit,'lbl',w>W-60?'end':'start');});
+    if(s.unknown){const y=30+s.bars.length*gap;
+      txt(svg,x0-8,y+14,s.unknown,'lbl sm','end');
+      el('rect',{x:x0,y,width:W,height:28,rx:5,fill:'none',stroke:'#ff9f43','stroke-width':2,'stroke-dasharray':'6 5'},svg);
+      txt(svg,x0+W/2,y+14,'？ 黑數','lbl');}
+    txt(svg,x0,250,'長條依本組最大值等比例繪製','lbl sm','start');
+    $('#v3out').innerHTML=`<b>來源</b>：${s.src}<br>${s.calc}<br><span class="o">⚠ 限制：${s.lim}</span>`;
+  }
+  segTabs($('#v3sets'),b=>{cur=+b.dataset.k;draw();});draw();
+  const ITEMS=[
+    {t:'105 年度高風險家庭通報 27,758 戶',a:'數據',e:'有年份、數字與來源（衛福部），可以查證。'},
+    {t:'104 學年度高中職中離生超過 23,000 名',a:'數據',e:'來自教育部統計。'},
+    {t:'每年約有 900 位 15～17 歲的少女生育',a:'數據',e:'報導引用內政部戶政司統計。'},
+    {t:'13 歲的小傑乳牙還沒掉完，住在十人一間的上下鋪',a:'現場',e:'記者看見的具體細節，讓讀者「看見」人。'},
+    {t:'凌晨的果菜市場裡，少年把一箱箱菜搬上車',a:'現場',e:'用時間與動作描寫現場，是報導的文學性所在。'},
+    {t:'土豆背著藥桶，在田裡替人代噴農藥',a:'現場',e:'現場描寫：具體的工作與身體風險。'},
+    {t:'兒少關懷團體的創辦人指出，安置機構會「選孩子」',a:'受訪者說法',e:'這是受訪者依實務經驗提出的看法，報導註明了是誰說的。'},
+    {t:'成大教授認為，教育不應該放棄後三分之一的孩子',a:'受訪者說法',e:'學者的主張，屬於觀點，不是統計數字。'},
+    {t:'政務委員表示，將增加社會安全網預算與社工人力',a:'受訪者說法',e:'官員對政策的說明；是否做到，需要之後再追蹤查證。'}];
+  const go=()=>buildSorter($('#v3list'),$('#v3score'),shuffle(ITEMS),['數據','現場','受訪者說法']);
+  $('#v3again').onclick=go;go();
+  const PAIRS=[
+    ['以 13 歲小傑在中途之家開場','以人帶事','先認識一個人，再看見兩萬人。'],
+    ['引用衛福部、教育部、勞保局的統計','數據佐證','證明個案不是特例，而是普遍的問題。'],
+    ['訪問社工、少年法官、學者與政務委員','多方訪談','不同位置的人說話，讓讀者看見問題全貌。'],
+    ['介紹香港外展社工主動上街找孩子','國際對照','別人做得到，說明問題可以改善。'],
+    ['小標「被退貨的少年」','意象化小標','一個刺眼的詞，濃縮了作者對制度的判斷。'],
+    ['寫乳牙、針頭、凌晨的市場，不寫「好可憐」','冷靜敘述','讓細節自己說話，讀者自然會感受到。']];
+  const goP=()=>buildPairs($('#v3L'),$('#v3R'),$('#v3pout'),PAIRS,'配對成功','六種手法合起來：感性的故事＋理性的證據。','請先點左邊的其中一個例子。');
+  $('#v3preset').onclick=goP;goP();
+  segTabs($('#v3tabs'),b=>{['data','sort','pair'].forEach(m=>$('#v3'+m).hidden=b.dataset.m!==m);});
+})();
+
+/* ================= V4：站在誰的位置／微型報導 ================= */
+(function(){
+  const ROLES=[
+    {who:'🧒 少年（小傑）',see:'家裡的大人一個個入獄，只剩自己；到了中途之家，才第一次感覺被人關心。',q:'他最需要的是懲罰、同情，還是一個穩定的大人？誰能成為那個大人？'},
+    {who:'🧑‍💼 第一線社工',see:'個案很多、人力很少；有些孩子被安置機構拒收，只能一再轉介。',q:'社工一個人能做多少？什麼樣的制度能讓社工有力氣「主動找孩子」？'},
+    {who:'👩‍🏫 學校老師',see:'班上有學生常常缺課、上課睡覺，成績拉低全班平均。',q:'「把他轉走」和「把他留住」各要付出什麼代價？學校的 KPI 應該怎麼看待這樣的學生？'},
+    {who:'⚖️ 少年法官',see:'少年被安置後要轉學，常常卡在學校不願意收。',q:'司法、教育、社福三個系統怎樣才能接得起來，不讓少年掉在縫隙裡？'},
+    {who:'🏛️ 政府官員',see:'社會安全網要增加預算與社工；但各部門各有業務，常常各管一塊。',q:'「從單打到整合」具體要怎麼做？如果是你，第一件要改的是什麼？'},
+    {who:'🙋 讀者（你）',see:'讀完這篇報導，知道了兩萬名少年的存在。',q:'「被遺忘」的反面是「被看見」。你可以做的第一步是什麼？'}];
+  $('#v4who').innerHTML=ROLES.map((r,i)=>`<button data-r="${i}"${i?'':' class="on"'}>${r.who}</button>`).join('');
+  const show=i=>{const r=ROLES[i];$('#v4card').innerHTML=`<div class="role-card"><div class="who">${r.who}</div><p><b class="c">他看見的：</b>${escH(r.see)}</p><p class="q"><b>討論：</b>${escH(r.q)}</p></div>`;};
+  segTabs($('#v4who'),b=>show(+b.dataset.r));show(0);
+  const BAD=['可憐','好慘','不公平','心疼','感動','我覺得','我認為','真是','非常','太過分','偉大','令人敬佩','難過','可惜'];
+  const NUM=/[0-9０-９]|[一二兩三四五六七八九十百千萬]+(?:歲|元|年|個|位|小時|分鐘|點|天|次|份|張|人|公里|公斤)/g;
+  const QUOTE=/「[^」]{2,}」/g;
+  const TIME=/清晨|凌晨|早上|中午|下午|傍晚|晚上|深夜|[0-9０-９一二三四五六七八九十]+點/;
+  const ta=$('#v4txt');
+  function check(){
+    const s=ta.value,len=[...s.replace(/\s/g,'')].length;
+    const first=s.split(/[。！？\n]/)[0]||'';
+    const nums=(s.match(NUM)||[]).length,quotes=(s.match(QUOTE)||[]).length,hits=BAD.filter(w=>s.includes(w));
+    let html=escH(s);
+    html=html.replace(/「[^」]{2,}」/g,m=>`<mark class="sw2">${m}</mark>`);
+    hits.forEach(w=>{html=html.split(escH(w)).join(`<mark>${escH(w)}</mark>`);});
+    $('#v4prev').innerHTML=html||'<span class="hint">（在上面輸入文字，這裡會顯示標記結果：受訪者的話標藍、評論字眼標紅）</span>';
+    const ok=(c,t)=>`<span class="${c?'g':'o'}">${c?'✔':'□'} ${t}</span>`;
+    $('#v4out').innerHTML=`字數 <b>${len}</b>（目標約 300）<br>`+
+      ok(len&&TIME.test(first),'開頭有具體時間或場景')+'　'+ok(nums>0,`數字或事實 ${nums} 處`)+'　'+ok(quotes>0,`受訪者的話 ${quotes} 句`)+'　'+
+      `<span class="${hits.length?'r':'g'}">${hits.length?'✘':'✔'} 評論字眼 ${hits.length} 個</span>`+
+      (hits.length?`<br><span class="r">試著把「${hits.map(escH).join('」「')}」改成看得見的細節，讓讀者自己下結論。</span>`:'');
+  }
+  ta.oninput=check;
+  $('#v4demo').onclick=()=>{ta.value='清晨五點半，學校後門的早餐店已經亮燈。老闆娘把第一批蛋餅皮攤在鐵板上，旁邊的收音機小聲播著新聞。\n她說，這家店開了十八年，每天要準備大約三百份早餐。「學生最趕的是七點十分，我閉著眼睛都知道誰要加蛋。」\n我覺得她真的非常辛苦。';check();};
+  $('#v4clear').onclick=()=>{ta.value='';check();};
+  check();
+  segTabs($('#v4tabs'),b=>{$('#v4role').hidden=b.dataset.m!=='role';$('#v4write').hidden=b.dataset.m!=='write';});
+})();
+/* ================= Mind map ================= */
+const MINDMAP={"name":"廢墟裡的少年——兩萬名被遺忘的高風險家庭孩子們","children":[
+ {"name":"題解與作者","children":[
+  {"name":"報導文學／深度調查報導","children":[{"name":"採訪查證"},{"name":"說故事"},{"name":"追問制度與解方"}]},
+  {"name":"篇名","children":[{"name":"廢墟＝家庭與制度崩壞"},{"name":"兩萬名＝推估人數"},{"name":"被遺忘＝處境不被看見"}]},
+  {"name":"《報導者》與作者","children":[{"name":"非營利、讀者捐款"},{"name":"李雪莉、簡永達"},{"name":"2018 卓越新聞獎深度報導獎"}]}]},
+ {"name":"背景名詞","children":[
+  {"name":"高風險家庭","children":[{"name":"通報與開案"},{"name":"黑數"}]},
+  {"name":"安置與司法","children":[{"name":"安置機構、中途之家"},{"name":"少年觀護所"}]},
+  {"name":"教育與勞動","children":[{"name":"中輟與中離"},{"name":"童工"}]},
+  {"name":"社會安全網","children":[{"name":"殘補式"},{"name":"增能式"}]}]},
+ {"name":"少年群像","children":[
+  {"name":"小傑","children":[{"name":"吸毒家庭"},{"name":"中途之家"}]},
+  {"name":"阿姚","children":[{"name":"陣頭會館"},{"name":"少年觀護所"}]},
+  {"name":"百元少年、嘉妤","children":[{"name":"貧窮"},{"name":"早孕與世代複製"}]},
+  {"name":"佩芸、土豆","children":[{"name":"按摩店全職"},{"name":"代噴農藥"}]}]},
+ {"name":"制度問題","children":[
+  {"name":"升學系統：逸出"},{"name":"安置機構：被退貨"},{"name":"跨部門各自為政"},{"name":"矯正經費多於教育經費"}]},
+ {"name":"寫作手法","children":[
+  {"name":"以人帶事"},{"name":"數據佐證、註明來源"},{"name":"多方訪談"},{"name":"國際對照：香港"},{"name":"意象化小標、冷靜敘述"}]},
+ {"name":"主旨與思辨","children":[
+  {"name":"社會安全網的破洞"},{"name":"從殘補到增能，從單打到整合"},{"name":"個人責任與社會責任"},{"name":"讀數據的媒體素養"},{"name":"與第九、十課對讀"}]}]};
+(function(){
+  const box=$('#mindmap');if(!MINDMAP){box.textContent='（心智圖資料尚未載入）';return;}
+  const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+  const COLORS=['#ffd84d','#36e0ff','#ff9f43','#3ee08f','#ff7aa8','#b48cff'];
+  const node=n=>n.children&&n.children.length?`<details open><summary>${esc(n.name)}</summary>${
+      n.children.every(c=>!c.children||!c.children.length)?`<div class="mm-leaf">${n.children.map(c=>`<span>${esc(c.name)}</span>`).join('')}</div>`:n.children.map(node).join('')}</details>`
+    :`<div class="mm-leaf"><span>${esc(n.name)}</span></div>`;
+  box.innerHTML=`<div class="mm-root">${esc(MINDMAP.name)}</div><div class="mm-grid">${(MINDMAP.children||[]).map((b,i)=>
+    `<div class="mm-br" style="--bc:${COLORS[i%COLORS.length]}"><h4>${esc(b.name)}</h4>${(b.children||[]).map(node).join('')}</div>`).join('')}</div>`;
+  $('#mmOpen').onclick=()=>$$('#mindmap details').forEach(d=>d.open=true);
+  $('#mmClose').onclick=()=>$$('#mindmap details').forEach(d=>d.open=false);
+})();
+
+/* ================= Flashcards ================= */
+const CARDS_RAW=[
+{"f":"報導文學（深度調查報導）的特色是什麼？","b":"經過長時間採訪、調閱資料與查證，再用說故事的筆法寫成；事實要正確，也重視場景、人物與細節。"},
+{"f":"深度報導和一般即時新聞有什麼不同？","b":"一般新聞回答「發生了什麼」；深度報導進一步追問「為什麼會這樣、制度哪裡出問題、可以怎麼改」。"},
+{"f":"篇名中的「廢墟」比喻什麼？","b":"家庭功能瓦解、學校與社會的保護網破了洞，少年在崩壞中獨自長大。"},
+{"f":"篇名中的「兩萬名」是怎麼來的？","b":"報導依衛福部高風險家庭通報資料推估，生活在風險家庭中的少年超過兩萬名（推估值，不是官方統計）。"},
+{"f":"篇名中的「被遺忘」指什麼？","b":"社會只看見他們的偏差行為，看不見他們的處境；制度也常在他們 18 歲前後放手。"},
+{"f":"本文的主標題與副標題各有什麼作用？","b":"主標題用意象抓住讀者（廢墟裡的少年），副標題用數字說明議題規模（兩萬名、高風險家庭）：感性＋理性。"},
+{"f":"本文刊登在哪個媒體？何時刊出？","b":"《報導者》，2017 年 10 月 31 日；文字作者李雪莉、簡永達。"},
+{"f":"《報導者》是什麼樣的媒體？","b":"2015 年創立、由公益基金會支持，主要靠讀者小額捐款營運的非營利網路媒體，專做深度調查報導。"},
+{"f":"「廢墟裡的少年」專題獲得哪些新聞獎？","b":"2018 年卓越新聞獎深度報導獎、曾虛白新聞獎公共服務報導獎；攝影作品獲台海新聞攝影大賽人物新聞類金獎。"},
+{"f":"什麼是「高風險家庭」？","b":"因經濟困難、家人吸毒或入獄、家暴、照顧者失功能等原因，可能讓孩子無法得到適當照顧的家庭。"},
+{"f":"「通報」和「開案」有什麼不同？","b":"學校、醫院、警察等發現風險就通報；社工評估後確定需要服務才開案。"},
+{"f":"「中輟」和「中離」有什麼不同？","b":"國中小未經許可離開學校稱中輟；高中職階段離開學校稱中離。"},
+{"f":"「殘補式」與「增能式」福利有什麼不同？","b":"殘補式是出事了才補救；增能式是主動培養個人與家庭的能力，讓他們自己站起來。"},
+{"f":"本文以誰的故事開場？","b":"13 歲的小傑：被送進中途之家，說那是他第一次感覺被人關心；他小時候家中大人吸毒販毒，6 個大人陸續入獄。"},
+{"f":"阿姚的處境是什麼？","b":"雲林斗六附近的 16 歲少年，在陣頭會館扛轎賺錢，曾傷人、進少年觀護所；江湖給了家沒給的收入與歸屬。"},
+{"f":"「百元少年」是什麼意思？","b":"身上常常只有一百元、要煩惱下一餐與住處的少年；報導以新北蘆洲、三重一帶為例。"},
+{"f":"嘉妤的故事說明了什麼？","b":"她 14 歲離家、高二懷孕，21 歲已有兩個孩子：貧窮與早孕可能讓困境在下一代複製。"},
+{"f":"土豆從事什麼工作？代價是什麼？","b":"15 歲開始代噴農藥，一天可賺數千元，代價是暴露在農藥中毒的風險裡。"},
+{"f":"小標「從中產思維和升學系統逸出」的意思？","b":"以中產家庭與升學為標準設計的學校，讓不符合標準的孩子被甩出去；不是孩子單純自己逃走。"},
+{"f":"小標「被退貨的少年」指什麼？","b":"安置機構會「選孩子」，難照顧的少年被拒收、被轉來轉去，像商品一樣被退回。"},
+{"f":"「從殘補到增能，從單打到整合」是什麼意思？","b":"從出事後才補救，轉為主動培養能力；從社福、教育、勞動各自處理，轉為跨部門合作。"},
+{"f":"本文以哪裡的經驗作對照？","b":"香港：外展社工主動上街找孩子，政府長期投入大筆經費。用意是說明問題可以改善。"},
+{"f":"105 年度高風險家庭通報與開案各多少？","b":"通報 27,758 戶，正式開案 11,182 戶（衛福部），開案約四成。"},
+{"f":"「未滿 18 歲勞工 31,456 名」這個數字有什麼限制？","b":"只計算有投保勞保的人；沒有投保的少年算不到，實際人數可能更多。"},
+{"f":"報導如何比較矯正經費與中輟教育經費？","b":"少年矯正機關每年約 7.7 億元，中輟教育投入約 2 億元：資源偏向事後矯正，而不是事前拉回。"},
+{"f":"本文有哪些主要寫作手法？","b":"以人帶事、數據佐證、多方訪談、國際對照、意象化小標、冷靜敘述。"},
+{"f":"為什麼要「以人帶事」？","b":"具體人物與細節能引起讀者情感，讀者認識一個人之後，才會明白每個數字背後都是真實的人。"},
+{"f":"本文訪問了哪些身分的人？","b":"少年本人、第一線社工、少年法官、學者、政務委員與立委等，從不同位置呈現同一個問題。"},
+{"f":"本文的主旨是什麼？","b":"揭露兩萬名高風險家庭少年被遺忘的困境，指出這是社會安全網的破洞，呼籲社會從殘補走向增能、從單打走向整合，讓少年看見希望。"},
+{"f":"迷思：「他們就是不學好的問題少年。」錯在哪？","b":"只看到行為，沒看到處境；他們多半在家庭失功能與貧窮中被迫提早長大，社會也有責任。"},
+{"f":"迷思：「兩萬名是官方正式統計。」錯在哪？","b":"那是報導依通報資料推估的數字，而且通報還有黑數。"},
+{"f":"迷思：「報導文學就是寫得很感人的新聞。」錯在哪？","b":"報導文學的核心是採訪與查證；感人是結果，不是目的，不能為了感人而改動事實。"},
+{"f":"迷思：「作者只是在批評政府。」錯在哪？","b":"作者訪問了多方觀點，也以香港經驗提出「從殘補到增能」的方向：提出問題，也提出解方。"},
+{"f":"本文和第九課、第十課的取材有什麼不同？","b":"第九課是作者親身在場觀察；第十課是閱讀史料重建歷史現場；本文是記者團隊實地採訪、查官方數據、訪問專家。"}];
+/* NotebookLM 學習卡的數學式是 LaTeX，這裡轉成 Unicode 文字顯示。
+   下標（log₂、log_b a）與複雜的上標用標記 \u0001…\u0002（sub）、\u0003…\u0004（sup），顯示時由 cardHTML() 轉成 HTML。 */
+function tex2u(s){
+  const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','−':'⁻','-':'⁻','n':'ⁿ','x':'ˣ','m':'ᵐ','t':'ᵗ','a':'ᵃ','b':'ᵇ','k':'ᵏ','h':'ʰ','i':'ⁱ','u':'ᵘ','v':'ᵛ','y':'ʸ','p':'ᵖ'};
+  const supOK=t=>t.length<=2||/^[−\-+]?\d+$/.test(t);
+  const sup=t=>[...t].every(c=>SUP[c])&&supOK(t)?[...t].map(c=>SUP[c]).join(''):'\u0003'+t+'\u0004';
+  const simple=t=>/^[\w.]+$/.test(t);
+  return s.replace(/\$([^$]+)\$/g,(_,m)=>{
+    m=m.replace(/\\left|\\right/g,'').replace(/\\%/g,'%').replace(/\\mathbb\{R\}/g,'ℝ').replace(/\\mathbb\{Z\}/g,'ℤ')
+     .replace(/\\text\{([^{}]*)\}/g,'$1').replace(/\\Delta/g,'Δ').replace(/\\in\b/g,'∈').replace(/\}\\log/g,'} log').replace(/\\log/g,'log')
+     .replace(/\\neq/g,'≠').replace(/\\le(q)?/g,'≤').replace(/\\ge(q)?/g,'≥').replace(/\\times/g,'×').replace(/\\div/g,'÷')
+     .replace(/\\cdot/g,'·').replace(/\\implies/g,'⇒').replace(/\\Rightarrow/g,'⇒').replace(/\\to/g,'→').replace(/\\infty/g,'∞')
+     .replace(/\\approx/g,'≈').replace(/\\pm/g,'±').replace(/\\,|\\;|\\ /g,' ').replace(/-/g,'−');
+    for(let k=0;k<12;k++){const o=m;
+      m=m.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(_,a,b)=>(simple(a)?a:'('+a+')')+'/'+(simple(b)?b:'('+b+')'))
+         .replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,(_,n,x)=>[...n].map(c=>SUP[c]||c).join('')+'√'+(simple(x)?x:'('+x+')'))
+         .replace(/\\sqrt\{([^{}]*)\}/g,(_,x)=>'√'+(simple(x)?x:'('+x+')'))
+         .replace(/_\{([^{}]*)\}/g,'\u0001$1\u0002').replace(/_([0-9A-Za-z])/g,'\u0001$1\u0002')
+         .replace(/\^\{([^{}]*)\}/g,(_,t)=>sup(t)).replace(/\^([0-9a-z+−])/g,(_,c)=>SUP[c]||'^'+c);
+      if(m===o)break;}
+    return m.replace(/[{}]/g,'').replace(/\\/g,'');
+  });
+}
+/* 先跳脫 HTML（卡片裡有 1 < x < 5 這種字），再把標記換成 <sub>/<sup> */
+const cardHTML=s=>{const d=document.createElement('div');d.textContent=s;
+  return d.innerHTML.replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>').replace(/\u0003/g,'<sup class="ex">').replace(/\u0004/g,'</sup>');};
+const CARDS=CARDS_RAW.map(c=>({f:tex2u(c.f),b:tex2u(c.b)}));
+(function(){
+  const KEY='chi3-ruin-cards';let mark={};try{mark=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){mark={};}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mark));}catch(e){}};
+  let order=CARDS.map((_,i)=>i),filter='all',pos=0;
+  const fc=$('#fc');
+  const list=()=>filter==='all'?order:order.filter(i=>mark[i]!=='know');
+  function show(){
+    const L=list();
+    if(!CARDS.length){$('#fcFront').textContent='（學習卡資料尚未載入）';$('#fcStat').textContent='';return;}
+    if(!L.length){$('#fcFront').textContent='🎉 全部都會了！按「清除標記」或切回「全部」再練一次。';$('#fcBack').textContent='';fc.classList.remove('flip');statLine();return;}
+    pos=(pos+L.length)%L.length;const i=L[pos],c=CARDS[i];fc.classList.remove('flip');
+    const tag=`第 ${pos+1} / ${L.length} 張`+(mark[i]==='know'?'　✔ 會了':mark[i]==='again'?'　↻ 再複習':'');
+    $('#fcFront').innerHTML=cardHTML(c.f);$('#fcBack').innerHTML=cardHTML(c.b);$('#fcTagF').textContent=tag;$('#fcTagB').textContent=tag+'　答案';statLine();
+  }
+  function statLine(){const k=Object.values(mark).filter(v=>v==='know').length,a=Object.values(mark).filter(v=>v==='again').length;
+    $('#fcStat').textContent=`共 ${CARDS.length} 張｜我會了 ${k}｜再複習 ${a}｜未標記 ${CARDS.length-k-a}`;}
+  const flip=()=>fc.classList.toggle('flip');
+  fc.onclick=flip;$('#fcFlip').onclick=flip;
+  $('#fcPrev').onclick=()=>{pos--;show();};$('#fcNext').onclick=()=>{pos++;show();};
+  $('#fcShuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;show();};
+  const setMark=v=>{const L=list();if(!L.length)return;mark[L[pos]]=v;save();if(filter==='todo'&&v==='know'){show();}else{pos++;show();}};
+  $('#fcKnow').onclick=()=>setMark('know');$('#fcAgain').onclick=()=>setMark('again');
+  $('#fcReset').onclick=()=>{mark={};save();pos=0;show();};
+  segTabs($('#fcFilter'),b=>{filter=b.dataset.f;pos=0;show();});
+  fc.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){flip();e.preventDefault();}if(e.key==='ArrowRight'){pos++;show();}if(e.key==='ArrowLeft'){pos--;show();}});
+  show();
+})();
+
+/* ================= Tools panel ================= */
+(function(){
+  const tools=$('#tools'),head=$('#toolsHead');
+  /* 收合／展開：收合時只剩左側圖示列，頁面內容自動讓位（body.tools-min） */
+  const MINKEY='lesson-tools-min';
+  function setMin(m){tools.classList.toggle('min',m);document.body.classList.toggle('tools-min',m);
+    const b=$('#toolsMin');b.textContent=m?'»':'«';b.title=m?'展開教學工具':'收合成工具列';
+    try{localStorage.setItem(MINKEY,m?'1':'0');}catch(e){}}
+  let saved=null;try{saved=localStorage.getItem(MINKEY);}catch(e){}
+  setMin(saved!==null?saved==='1':innerWidth<900);
+  $$('.tool-tabs button').forEach(b=>b.onclick=()=>{$$('.tool-tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tool-pane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(tools.classList.contains('min'))setMin(false);});
+  $('#toolsMin').onclick=e=>{e.stopPropagation();setMin(!tools.classList.contains('min'));};
+
+  /* big overlay */
+  const big=$('#bigShow');let bigMode=null;
+  big.onclick=()=>{big.classList.remove('on','alarm');bigMode=null;};
+  function showBig(text,sub,mode){$('#bigNum').textContent=text;$('#bigSub').textContent=sub;big.classList.add('on');bigMode=mode;}
+
+  /* audio */
+  let ac=null;function beep(times=3){if(!$('#tSound').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<times;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(ac.destination);
+      const t0=ac.currentTime+i*0.45;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.4,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.35);o.start(t0);o.stop(t0+0.4);}}catch(e){}}
+
+  /* lottery */
+  let drawn=[],rolling=false;
+  function pool(){const a=+$('#lotFrom').value,b=+$('#lotTo').value,lo=Math.min(a,b),hi=Math.max(a,b);const arr=[];for(let i=lo;i<=hi;i++)if(!$('#lotNoRep').checked||!drawn.includes(i))arr.push(i);return arr;}
+  function hist(){$('#lotHist').innerHTML=drawn.map(n=>`<span>${n}</span>`).join('');$('#lotInfo').textContent=`已抽 ${drawn.length} 位，剩 ${pool().length} 位可抽`;}
+  $('#lotGo').onclick=()=>{if(rolling)return;const p=pool();if(!p.length){$('#lotNum').textContent='抽完';return;}
+    rolling=true;const num=$('#lotNum');const t0=performance.now();
+    const tick=()=>{num.textContent=p[Math.floor(Math.random()*p.length)];if(performance.now()-t0<1300){setTimeout(tick,60+(performance.now()-t0)/12);}
+      else{const pick=p[Math.floor(Math.random()*p.length)];num.textContent=pick;drawn.push(pick);hist();rolling=false;beep(1);
+        if($('#lotBig').checked)showBig(pick,'抽中座號 · 點任意處關閉','lot');}};
+    tick();};
+  $('#lotReset').onclick=()=>{drawn=[];$('#lotNum').textContent='?';hist();};
+  ['lotFrom','lotTo','lotNoRep'].forEach(id=>$('#'+id).onchange=hist);hist();
+
+  /* timer */
+  let total=180,remain=180000,endAt=0,running=false,iv=null;
+  const disp=$('#tDisp'),startBtn=$('#tStart');
+  const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+  function render(){disp.textContent=fmt(remain);if(bigMode==='timer')$('#bigNum').textContent=fmt(remain);}
+  function stop(){running=false;clearInterval(iv);startBtn.textContent=remain>0?'▶ 繼續':'▶ 開始';startBtn.classList.remove('stop');}
+  function set(sec){stop();total=Math.max(0,sec);remain=total*1000;disp.classList.remove('alarm');big.classList.remove('alarm');startBtn.textContent='▶ 開始';render();}
+  startBtn.onclick=()=>{if(running){remain=Math.max(0,endAt-Date.now());stop();render();return;}
+    if(remain<=0)remain=total*1000;if(remain<=0)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+    disp.classList.remove('alarm');big.classList.remove('alarm');
+    running=true;endAt=Date.now()+remain;startBtn.textContent='⏸ 暫停';startBtn.classList.add('stop');
+    iv=setInterval(()=>{remain=Math.max(0,endAt-Date.now());render();if(remain<=0){stop();disp.classList.add('alarm');if(bigMode==='timer'){big.classList.add('alarm');$('#bigSub').textContent='時間到！點任意處關閉';}beep(4);}},200);};
+  $('#tReset').onclick=()=>set(total);
+  $$('[data-s]').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const cur=running?Math.max(0,endAt-Date.now()):remain;const nv=Math.max(0,cur+(+b.dataset.d)*1000);
+    if(running){endAt=Date.now()+nv;remain=nv;}else{remain=nv;total=Math.ceil(nv/1000);}disp.classList.remove('alarm');render();});
+  $('#tBig').onclick=()=>showBig(fmt(remain),running?'計時中 · 點任意處關閉':'點任意處關閉','timer');
+
+  /* pen */
+  const cv=$('#ink'),ctx=cv.getContext('2d');let strokes=[],cur=null,active=false,color='#ff5a5a',mode='pen';
+  const COLORS=['#ff5a5a','#ffd84d','#36e0ff','#3ee08f','#ffffff','#000000'];
+  $('#penColors').innerHTML=COLORS.map((c,i)=>`<button class="sw ${i?'':'on'}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('');
+  $$('#penColors .sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;$$('#penColors .sw').forEach(x=>x.classList.toggle('on',x===b));if(mode==='er')setMode('pen');});
+  function setMode(m){mode=m;$$('#penModes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));}
+  $$('#penModes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);redraw();}
+  function redraw(){ctx.clearRect(0,0,innerWidth,innerHeight);const sx=scrollX,sy=scrollY;
+    for(const s of strokes){if(s.pts.length<1)continue;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.globalCompositeOperation=s.mode==='er'?'destination-out':'source-over';ctx.globalAlpha=s.mode==='hl'?0.35:1;
+      ctx.strokeStyle=s.color;ctx.lineWidth=s.mode==='hl'?s.size*3:(s.mode==='er'?s.size*4:s.size);
+      ctx.beginPath();ctx.moveTo(s.pts[0][0]-sx,s.pts[0][1]-sy);for(const p of s.pts)ctx.lineTo(p[0]-sx,p[1]-sy);if(s.pts.length===1)ctx.lineTo(s.pts[0][0]-sx+0.1,s.pts[0][1]-sy);ctx.stroke();ctx.restore();}}
+  let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;redraw();});};
+  addEventListener('resize',size);addEventListener('scroll',()=>{if(strokes.length)sched();},{passive:true});
+  cv.addEventListener('pointerdown',e=>{if(!active)return;cv.setPointerCapture(e.pointerId);cur={mode,color,size:+$('#penSize').value,pts:[[e.clientX+scrollX,e.clientY+scrollY]]};strokes.push(cur);sched();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push([e.clientX+scrollX,e.clientY+scrollY]);sched();});
+  const end=()=>{cur=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{scrollBy(0,e.deltaY);},{passive:true});
+  function setActive(on){active=on;cv.classList.toggle('active',on);document.body.classList.toggle('inking',on);
+    const b=$('#penToggle');b.textContent=on?'⏹ 結束畫筆':'✏️ 開始畫筆';b.classList.toggle('stop',on);}
+  $('#penToggle').onclick=()=>setActive(!active);
+  $('#penUndo').onclick=()=>{strokes.pop();redraw();};
+  $('#penClear').onclick=()=>{strokes=[];redraw();};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)setActive(false);lb.classList.remove('on');big.classList.remove('on','alarm');bigMode=null;}
+    if((e.ctrlKey||e.metaKey)&&e.key==='z'&&active){strokes.pop();redraw();e.preventDefault();}});
+  size();
+})();
+
+/* ================= Superscript exponents =================
+   把文字裡的 a^(m/n)、2^√2、2^1.41 自動改成真正的上標（HTML 用 <sup>，SVG 用縮小上移的 tspan）。
+   互動圖形每次重畫的文字也會被 MutationObserver 自動轉換。 */
+(function(){
+  const RE=/\^(\((?:[^()]|\([^()]*\))*\)|√?[0-9A-Za-z.]+)/g;
+  const SVGNS='http://www.w3.org/2000/svg';
+  function fix(t){
+    const s=t.nodeValue,p=t.parentNode;if(!s||s.indexOf('^')<0||!p)return;
+    if(p.closest&&p.closest('script,style,textarea,title'))return;
+    const svg=p instanceof SVGElement;const frag=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;
+    const plain=x=>{if(!x)return;if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.textContent=x;frag.appendChild(ts);}else frag.appendChild(document.createTextNode(x));};
+    while((m=RE.exec(s))){
+      plain(s.slice(last,m.index));
+      let e=m[1];if(e[0]==='('&&e[e.length-1]===')')e=e.slice(1,-1);
+      if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.setAttribute('baseline-shift','super');ts.setAttribute('font-size','72%');ts.textContent=e;frag.appendChild(ts);}
+      else{const su=document.createElement('sup');su.className='ex';su.textContent=e;frag.appendChild(su);}
+      last=RE.lastIndex;}
+    if(!last)return;plain(s.slice(last));p.replaceChild(frag,t);
+  }
+  function scan(root){
+    if(root.nodeType===3){fix(root);return;}
+    if(root.nodeType!==1)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf('^')>=0?1:3});
+    const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver(ms=>ms.forEach(mu=>{if(mu.type==='characterData')fix(mu.target);else mu.addedNodes.forEach(scan);}))
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+
+/* nav highlight */
+(function(){const links=$$('nav.top a');const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+  $$('.unit').forEach(s=>io.observe(s));})();
+</script>
+</body>
+</html>
